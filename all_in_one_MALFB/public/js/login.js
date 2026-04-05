@@ -17,6 +17,20 @@ document.addEventListener('DOMContentLoaded', function () {
         moduleNameDisplay.textContent = 'Unknown Module';
     }
 
+    // Display the selected department
+    const selectedDepartment = sessionStorage.getItem('selectedDepartment');
+    const departmentNameDisplay = document.getElementById('departmentNameDisplay');
+
+    if (selectedDepartment) {
+        departmentNameDisplay.textContent = selectedDepartment;
+    } else {
+        departmentNameDisplay.textContent = 'Not Selected';
+        // Redirect back to departments page if no department selected
+        console.warn('No department selected. Redirecting to departments...');
+        window.location.href = 'departments.html';
+        return;
+    }
+
     // Handle login form submission
     const loginForm = document.getElementById('loginForm');
     const errorMessage = document.getElementById('errorMessage');
@@ -56,7 +70,8 @@ document.addEventListener('DOMContentLoaded', function () {
         // Simulate login request
         setTimeout(function () {
             // TODO: Replace with actual authentication API call
-            console.log('Login attempt:', { email, password, remember });
+            const selectedDepartment = sessionStorage.getItem('selectedDepartment');
+            console.log('Login attempt:', { email, password, remember, department: selectedDepartment });
 
             // Store login info in sessionStorage
             if (remember) {
@@ -65,11 +80,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
             sessionStorage.setItem('userEmail', email);
             sessionStorage.setItem('loginTime', new Date().toISOString());
+            sessionStorage.setItem('userDepartment', selectedDepartment);
 
             // Get selected module and navigate
             const selectedModuleName = sessionStorage.getItem('selectedModule') || 'Project Management';
             const moduleRoute = getModuleRoute(selectedModuleName);
-            
+
             if (moduleRoute) {
                 window.location.href = moduleRoute.path;
             } else {

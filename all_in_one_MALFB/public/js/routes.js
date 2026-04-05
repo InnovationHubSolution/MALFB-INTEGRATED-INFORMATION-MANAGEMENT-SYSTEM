@@ -182,14 +182,15 @@ function navigateHome() {
 }
 
 /**
- * Navigate to login with optional module selection
+ * Navigate to departments page with optional module selection
  * @param {string} moduleName - Optional module name to pre-select
  */
 function navigateToLogin(moduleName) {
     if (moduleName) {
         sessionStorage.setItem('selectedModule', moduleName);
     }
-    window.location.href = MALFB_ROUTES.LOGIN.path;
+    // Navigate to departments page first
+    window.location.href = 'departments.html';
 }
 
 /**

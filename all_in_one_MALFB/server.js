@@ -25,6 +25,10 @@ app.get('/login.html', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'login.html'));
 });
 
+app.get('/departments.html', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'departments.html'));
+});
+
 // API endpoint for login (placeholder)
 app.post('/api/auth/login', (req, res) => {
     const { email, password, remember } = req.body;
