@@ -12,11 +12,87 @@ document.addEventListener('DOMContentLoaded', function () {
  * Initialize the application
  */
 function initializeApp() {
+    // Apply department-based access control
+    applyDepartmentAccess();
+
     // Set default view
     showView('dashboard');
 
     // Store initial state
     sessionStorage.setItem('businessPlanLoaded', 'true');
+}
+
+/**
+ * Apply department-based access control
+ * Directors can only view their own department's data
+ */
+function applyDepartmentAccess() {
+    const userDepartment = sessionStorage.getItem('userDepartment');
+    const userRole = sessionStorage.getItem('userRole');
+    
+    // Map department names to tab identifiers
+    const deptMap = {
+        'Corporate': 'corporate',
+        'Agriculture': 'dard',
+        'DARD': 'dard',
+        'Livestock': 'livestock',
+        'Forests': 'forests',
+        'Forestry': 'forests',
+        'Biosecurity': 'biosecurity'
+    };
+
+    const userDeptKey = deptMap[userDepartment];
+    const isDirector = userRole && (userRole.includes('Director') || userRole.includes('director'));
+    const isAdmin = userRole && (userRole.includes('Admin') || userRole.includes('admin') || userRole.includes('Super'));
+
+    // If user is a director (not admin), filter departments
+    if (isDirector && !isAdmin && userDeptKey) {
+        // Hide all department tabs except the user's department
+        const deptTabs = document.querySelectorAll('.dept-tab');
+        deptTabs.forEach(tab => {
+            const tabText = tab.textContent.toLowerCase();
+            const isUserDept = tabText.includes(userDeptKey) || 
+                             (userDeptKey === 'dard' && tabText.includes('dard')) ||
+                             (userDeptKey === 'livestock' && tabText.includes('livestock')) ||
+                             (userDeptKey === 'forests' && tabText.includes('forests')) ||
+                             (userDeptKey === 'biosecurity' && tabText.includes('biosecurity')) ||
+                             (userDeptKey === 'corporate' && tabText.includes('corporate'));
+            
+            if (!isUserDept) {
+                tab.style.display = 'none';
+            } else {
+                // Auto-select the user's department tab
+                tab.classList.add('active');
+                // Trigger the department view
+                if (tab.hasAttribute('onclick')) {
+                    setTimeout(() => {
+                        setDept(userDeptKey);
+                    }, 100);
+                }
+            }
+        });
+
+        // Add restriction notice
+        addAccessNotice(userDepartment);
+    }
+}
+
+/**
+ * Add access restriction notice for department directors
+ */
+function addAccessNotice(department) {
+    const dashboardView = document.getElementById('view-dashboard');
+    if (dashboardView && !document.getElementById('accessNotice')) {
+        const notice = document.createElement('div');
+        notice.id = 'accessNotice';
+        notice.className = 'alert info';
+        notice.style.marginBottom = '20px';
+        notice.innerHTML = `
+            <span>ℹ️</span>
+            <span><strong>Department Access:</strong> You are viewing data for <strong>${department}</strong> department only. Contact your administrator for cross-department access.</span>
+        `;
+        dashboardView.insertBefore(notice, dashboardView.firstChild);
+    }
 }
 
 /**

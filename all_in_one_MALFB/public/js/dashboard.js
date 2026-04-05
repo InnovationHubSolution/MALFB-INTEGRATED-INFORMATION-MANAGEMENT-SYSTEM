@@ -64,6 +64,26 @@ document.addEventListener('DOMContentLoaded', function () {
         document.getElementById('ministerBar').classList.remove('d-none');
     }
 
+    // ── Show department restriction notice for Directors ────────────────────
+    const isDirector = userRole && (userRole.includes('Director') || userRole.includes('director'));
+    const isAdmin = userRole && (userRole.includes('Admin') || userRole.includes('admin') || userRole.includes('System'));
+    
+    if (isDirector && !isAdmin && userDept) {
+        // Add department access notice
+        const welcomeBanner = document.querySelector('.welcome-banner');
+        if (welcomeBanner && !document.getElementById('deptAccessNotice')) {
+            const notice = document.createElement('div');
+            notice.id = 'deptAccessNotice';
+            notice.className = 'alert-info';
+            notice.style.cssText = 'margin: 20px 0; padding: 12px 16px; background: rgba(52, 152, 219, 0.1); border-left: 4px solid #3498db; border-radius: 4px; font-size: 14px;';
+            notice.innerHTML = `
+                <strong>🔒 Department Access:</strong> You are viewing modules for <strong>${userDept}</strong> only. 
+                Data within modules is filtered to your department. Contact your System Administrator for additional access.
+            `;
+            welcomeBanner.parentNode.insertBefore(notice, welcomeBanner.nextSibling);
+        }
+    }
+
     // ── Build module cards ───────────────────────────────────────────────────
     const grid = document.getElementById('modulesGrid');
     const allModules = getAllModules();
@@ -78,9 +98,35 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const hasAllAccess = permissions.includes('*');
 
-    const visibleModules = allModules.filter(function (mod) {
+    // Filter modules based on permissions
+    let visibleModules = allModules.filter(function (mod) {
         return hasAllAccess || permissions.includes(mod.name);
     });
+
+    // Additional department-based filtering for directors
+    const isDirector = userRole && (userRole.includes('Director') || userRole.includes('director'));
+    const isAdmin = userRole && (userRole.includes('Admin') || userRole.includes('admin') || userRole.includes('System'));
+    
+    // Directors (non-admin) should only see their department's modules
+    if (isDirector && !isAdmin && userDept && !hasAllAccess) {
+        visibleModules = visibleModules.filter(function (mod) {
+            // Match department name
+            if (mod.department === userDept) return true;
+            
+            // Partial matching for common department names
+            const deptLower = userDept.toLowerCase();
+            const modDeptLower = mod.department.toLowerCase();
+            
+            // Allow cross-department modules (Corporate, Executive)
+            if (mod.department === 'Corporate' || mod.department === 'Executive' || 
+                mod.department === 'Cross-Department') {
+                return true;
+            }
+            
+            // Check if module department matches user department
+            return modDeptLower.includes(deptLower) || deptLower.includes(modDeptLower);
+        });
+    }
 
     if (visibleModules.length === 0) {
         grid.innerHTML = `
