@@ -77,8 +77,8 @@ document.addEventListener('DOMContentLoaded', function () {
             notice.className = 'alert-info';
             notice.style.cssText = 'margin: 20px 0; padding: 12px 16px; background: rgba(52, 152, 219, 0.1); border-left: 4px solid #3498db; border-radius: 4px; font-size: 14px;';
             notice.innerHTML = `
-                <strong>🔒 Department Access:</strong> You are viewing modules for <strong>${userDept}</strong> only. 
-                Data within modules is filtered to your department. Contact your System Administrator for additional access.
+                <strong>🔒 Department Access:</strong> You are viewing modules assigned to your role in <strong>${userDept}</strong>. 
+                Module permissions are managed by the System Administrator. Contact them to request additional access.
             `;
             welcomeBanner.parentNode.insertBefore(notice, welcomeBanner.nextSibling);
         }
@@ -98,31 +98,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const hasAllAccess = permissions.includes('*');
 
-    // Filter modules based on permissions
+    // Filter modules based on permissions only
+    // Directors see all modules they have permission for (permissions control access)
     let visibleModules = allModules.filter(function (mod) {
         return hasAllAccess || permissions.includes(mod.name);
     });
-
-    // Directors (non-admin) should only see their department's modules
-    if (isDirector && !isAdmin && userDept && !hasAllAccess) {
-        visibleModules = visibleModules.filter(function (mod) {
-            // Match department name
-            if (mod.department === userDept) return true;
-
-            // Partial matching for common department names
-            const deptLower = userDept.toLowerCase();
-            const modDeptLower = mod.department.toLowerCase();
-
-            // Allow cross-department modules (Corporate, Executive)
-            if (mod.department === 'Corporate' || mod.department === 'Executive' ||
-                mod.department === 'Cross-Department') {
-                return true;
-            }
-
-            // Check if module department matches user department
-            return modDeptLower.includes(deptLower) || deptLower.includes(modDeptLower);
-        });
-    }
 
     if (visibleModules.length === 0) {
         grid.innerHTML = `
