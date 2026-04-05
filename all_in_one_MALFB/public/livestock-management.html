@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Livestock Management - MALFB</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/livestock.css">
+</head>
+<body>
+    <script src="js/routes.js"></script>
+    <script src="js/navigation.js"></script>
+    
+    <div class="main-content">
+        <!-- Navigation and header will be inserted here -->
+
+        <div class="livestock-header">
+            <h2>🐄 Livestock Management System</h2>
+            <p class="livestock-subheader">Comprehensive livestock breeding, health, and production tracking</p>
+        </div>
+
+        <div class="livestock-logo-section">
+            <div class="livestock-logo">🐄🐑🐐🦬</div>
+            <h3 class="livestock-dept-name">Livestock Department</h3>
+            <p class="livestock-dept-subtitle">Ministry of Agriculture, Livestock, Forestry & Biosecurity</p>
+        </div>
+
+        <div class="livestock-grid">
+            <div class="livestock-card cattle">
+                <div class="livestock-card-icon">🐄</div>
+                <h3>Cattle Management</h3>
+                <p>Breeding programs, health records, and production tracking</p>
+            </div>
+            <div class="livestock-card sheep">
+                <div class="livestock-card-icon">🐑</div>
+                <h3>Sheep Management</h3>
+                <p>Flock management and wool production</p>
+            </div>
+            <div class="livestock-card goat">
+                <div class="livestock-card-icon">🐐</div>
+                <h3>Goat Management</h3>
+                <p>Dairy production and meat quality tracking</p>
+            </div>
+            <div class="livestock-card pig">
+                <div class="livestock-card-icon">🐖</div>
+                <h3>Pig Management</h3>
+                <p>Herd health and production metrics</p>
+            </div>
+            <div class="livestock-card poultry">
+                <div class="livestock-card-icon">🐔</div>
+                <h3>Poultry Management</h3>
+                <p>Egg production and meat quality</p>
+            </div>
+            <div class="livestock-card health">
+                <div class="livestock-card-icon">💊</div>
+                <h3>Health Services</h3>
+                <p>Veterinary records and vaccinations</p>
+            </div>
+        </div>
+
+        <div class="dev-info" style="margin-top: 40px;">
+            <h3 style="margin-top: 0;">Department Information</h3>
+            <p><strong>Module:</strong> Livestock Management</p>
+            <p><strong>Department:</strong> Livestock</p>
+            <p><strong>Route:</strong> <code>/livestock-management.html</code></p>
+            <p><strong>Status:</strong> Development Ready</p>
+            <p style="margin-top: 20px; font-style: italic;">This module tracks livestock breeding, health records, production metrics, and veterinary services across all livestock types managed by MALFB.</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeModuleNavigation('Livestock Management', {
+                requiresAuth: true,
+                showLogout: true
+            });
+
+            // Add click handlers to livestock cards
+            document.querySelectorAll('.livestock-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const category = this.querySelector('h3').textContent;
+                    console.log('Selected livestock category:', category);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

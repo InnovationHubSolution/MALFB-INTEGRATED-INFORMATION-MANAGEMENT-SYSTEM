@@ -90,6 +90,15 @@ const MALFB_ROUTES = {
             description: 'Farm-to-Public Institution Food Supply Tracking System',
             requiresAuth: true,
             department: 'Finance'
+        },
+        LIVESTOCK_MANAGEMENT: {
+            path: '/livestock-management.html',
+            name: 'Livestock Management',
+            display: 'Livestock Management',
+            icon: '🐄',
+            description: 'Livestock breeding, health, and production tracking',
+            requiresAuth: true,
+            department: 'Livestock'
         }
     }
 };
