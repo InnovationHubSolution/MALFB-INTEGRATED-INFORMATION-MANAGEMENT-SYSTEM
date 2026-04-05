@@ -1,321 +1,465 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MALFB Executive Todo Dashboard</title>
-    <link rel="stylesheet" href="/css/malfb-executive-todo.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MALFB Executive Todo Dashboard</title>
+  <link rel="stylesheet" href="/css/malfb-executive-todo.css">
 </head>
+
 <body>
+  <!-- Auth guard must load FIRST to protect the page -->
+  <script src="js/auth-guard.js"></script>
+  <script src="js/routes.js"></script>
 
-<div class="app">
-<div class="sidebar">
-  <div class="sb-brand">
-    <div class="sb-logo">MALFB — Executive IMS</div>
-    <div class="sb-sub">Decision Tracking System</div>
-  </div>
-  <div class="sb-role" id="sb-role-box">
-    <div class="sb-role-label">Logged in as</div>
-    <div class="sb-role-name" id="sb-role-name">Ms. Sarah Kalotiti</div>
-    <div class="sb-role-dept" id="sb-role-dept">Executive Secretary — MALFB</div>
-  </div>
-  <div class="sb-nav">
-    <div class="sb-section">Overview</div>
-    <div class="sb-item active" data-view="dashboard" onclick="switchView('dashboard')"><div class="sb-dot" style="background:#E8A020"></div>Dashboard</div>
-    <div class="sb-item" data-view="meetings" onclick="switchView('meetings')"><div class="sb-dot" style="background:#2471A3"></div>Meetings</div>
-    <div class="sb-section" id="sb-tasks-label">Tasks</div>
-    <div class="sb-item" data-view="tasks-all" onclick="switchView('tasks-all')" id="nav-all-tasks"><div class="sb-dot" style="background:#0D7A7A"></div>All Tasks <span class="sb-badge">12</span></div>
-    <div class="sb-item" data-view="my-tasks" onclick="switchView('my-tasks')"><div class="sb-dot" style="background:#1A6B3C"></div>My Tasks <span class="sb-badge sb-badge-amber" id="my-tasks-count">3</span></div>
-    <div class="sb-item" data-view="overdue" onclick="switchView('overdue')"><div class="sb-dot" style="background:#C0392B"></div>Overdue <span class="sb-badge">4</span></div>
-    <div class="sb-section">Reports</div>
-    <div class="sb-item" data-view="performance" onclick="switchView('performance')"><div class="sb-dot" style="background:#534AB7"></div>Officer Performance</div>
-    <div class="sb-item" data-view="email-log" onclick="switchView('email-log')"><div class="sb-dot" style="background:#3B6D11"></div>Email Notifications</div>
-  </div>
-  <div class="sb-footer">
-    <div class="sb-footer-text">Prepared by InnovatelHub Solutions</div>
-    <div class="sb-footer-text" style="margin-top:2px">MALFB-IMS · Module 04</div>
-  </div>
-</div>
-
-<div class="main">
-  <div class="topbar">
-    <div class="topbar-title" id="topbar-title">Dashboard Overview</div>
-    <div class="topbar-right">
-      <div style="font-size:10px;color:var(--color-text-secondary)">View as:</div>
-      <div class="role-switcher">
-        <div class="role-btn active" onclick="switchRole('secretary')">Exec Secretary</div>
-        <div class="role-btn" onclick="switchRole('eo')">EO</div>
-        <div class="role-btn" onclick="switchRole('pa')">1st PA</div>
-        <div class="role-btn" onclick="switchRole('dg')">DG</div>
+  <div class="app">
+    <div class="sidebar">
+      <div class="sb-brand">
+        <div class="sb-logo">MALFB — Executive IMS</div>
+        <div class="sb-sub">Decision Tracking System</div>
       </div>
-      <div class="notif-dot" title="4 unread notifications"></div>
-    </div>
-  </div>
-
-  <div class="content">
-
-  <!-- DASHBOARD -->
-  <div class="view active" id="view-dashboard">
-    <div class="alert-banner" id="overdue-alert">
-      <div class="alert-dot"></div>
-      <div class="alert-text"><strong>4 tasks are overdue</strong> — Director of Agriculture (2), Director of Fisheries (1), Director of Forestry (1). Escalation emails sent to DG.</div>
-    </div>
-    <div class="kpi-grid">
-      <div class="kpi"><div class="kpi-label">Total Active Tasks</div><div class="kpi-val kpi-navy" id="kpi-active">12</div><div class="kpi-sub">Across 3 departments</div></div>
-      <div class="kpi"><div class="kpi-label">Overdue</div><div class="kpi-val kpi-red" id="kpi-overdue">4</div><div class="kpi-sub" id="kpi-overdue-sub">2 escalated to DG</div></div>
-      <div class="kpi"><div class="kpi-label">Due This Week</div><div class="kpi-val kpi-amber" id="kpi-week">5</div><div class="kpi-sub">Deadline approaching</div></div>
-      <div class="kpi"><div class="kpi-label">Completed This Month</div><div class="kpi-val kpi-green" id="kpi-done">18</div><div class="kpi-sub" id="kpi-done-sub">Avg 4.2 days to complete</div></div>
-    </div>
-
-    <div class="row2">
-      <div class="card">
-        <div class="card-h"><span class="card-title">Recent tasks</span><span class="card-link" onclick="switchView('tasks-all')">View all</span></div>
-        <div id="task-list"></div>
+      <div class="sb-role" id="sb-role-box">
+        <div class="sb-role-label">Logged in as</div>
+        <div class="sb-role-name" id="sb-role-name">Ms. Sarah Kalotiti</div>
+        <div class="sb-role-dept" id="sb-role-dept">Executive Secretary — MALFB</div>
       </div>
-      <div class="card">
-        <div class="card-h"><span class="card-title">Upcoming meetings</span><span class="card-link" onclick="switchView('meetings')">View all</span></div>
-        <div class="meeting-row">
-          <div class="meeting-date"><div class="meeting-dd">12</div><div class="meeting-mm">May</div></div>
-          <div class="meeting-info"><div class="meeting-title">Executive Management Committee</div><div class="meeting-meta">Chaired by DG · 08:30 — Conference Room A</div></div>
-          <span class="badge b-critical">Today</span>
+      <div class="sb-nav">
+        <div class="sb-section">Overview</div>
+        <div class="sb-item active" data-view="dashboard" onclick="switchView('dashboard')">
+          <div class="sb-dot" style="background:#E8A020"></div>Dashboard
         </div>
-        <div class="meeting-row">
-          <div class="meeting-date"><div class="meeting-dd">15</div><div class="meeting-mm">May</div></div>
-          <div class="meeting-info"><div class="meeting-title">Agricultural Policy Review</div><div class="meeting-meta">Chaired by Dir. Agriculture · 10:00</div></div>
-          <span class="badge b-pending">3 days</span>
+        <div class="sb-item" data-view="meetings" onclick="switchView('meetings')">
+          <div class="sb-dot" style="background:#2471A3"></div>Meetings
         </div>
-        <div class="meeting-row">
-          <div class="meeting-date"><div class="meeting-dd">20</div><div class="meeting-mm">May</div></div>
-          <div class="meeting-info"><div class="meeting-title">Ministerial Briefing — Q2 2026</div><div class="meeting-meta">Chaired by Minister · 09:00 — Ministry Boardroom</div></div>
-          <span class="badge b-ack">8 days</span>
+        <div class="sb-section" id="sb-tasks-label">Tasks</div>
+        <div class="sb-item" data-view="tasks-all" onclick="switchView('tasks-all')" id="nav-all-tasks">
+          <div class="sb-dot" style="background:#0D7A7A"></div>All Tasks <span class="sb-badge">12</span>
         </div>
-        <div class="meeting-row">
-          <div class="meeting-date"><div class="meeting-dd">28</div><div class="meeting-mm">May</div></div>
-          <div class="meeting-info"><div class="meeting-title">DG Weekly Directors Meeting</div><div class="meeting-meta">Chaired by DG · 08:00 — DG Office</div></div>
-          <span class="badge b-ack">16 days</span>
+        <div class="sb-item" data-view="my-tasks" onclick="switchView('my-tasks')">
+          <div class="sb-dot" style="background:#1A6B3C"></div>My Tasks <span class="sb-badge sb-badge-amber"
+            id="my-tasks-count">3</span>
         </div>
+        <div class="sb-item" data-view="overdue" onclick="switchView('overdue')">
+          <div class="sb-dot" style="background:#C0392B"></div>Overdue <span class="sb-badge">4</span>
+        </div>
+        <div class="sb-section">Reports</div>
+        <div class="sb-item" data-view="performance" onclick="switchView('performance')">
+          <div class="sb-dot" style="background:#534AB7"></div>Officer Performance
+        </div>
+        <div class="sb-item" data-view="email-log" onclick="switchView('email-log')">
+          <div class="sb-dot" style="background:#3B6D11"></div>Email Notifications
+        </div>
+      </div>
+      <div class="sb-footer">
+        <div class="sb-footer-text">Prepared by InnovatelHub Solutions</div>
+        <div class="sb-footer-text" style="margin-top:2px">MALFB-IMS · Module 04</div>
       </div>
     </div>
 
-    <div class="row2">
-      <div class="card">
-        <div class="card-h"><span class="card-title">Escalation register</span><span class="card-link" onclick="switchView('overdue')">View overdue</span></div>
-        <div class="escalation-item">
-          <div class="esc-level esc-2">2</div>
-          <div style="flex:1;min-width:0">
-            <div style="font-size:11px;font-weight:500">Budget submission to Treasury</div>
-            <div style="font-size:10px;color:var(--color-text-secondary)">Dir. Agriculture · 9 days overdue · Minister notified</div>
+    <div class="main">
+      <div class="topbar">
+        <div class="topbar-title" id="topbar-title">Dashboard Overview</div>
+        <div class="topbar-right">
+          <div style="font-size:10px;color:var(--color-text-secondary)">View as:</div>
+          <div class="role-switcher">
+            <div class="role-btn active" onclick="switchRole('secretary')">Exec Secretary</div>
+            <div class="role-btn" onclick="switchRole('eo')">EO</div>
+            <div class="role-btn" onclick="switchRole('pa')">1st PA</div>
+            <div class="role-btn" onclick="switchRole('dg')">DG</div>
           </div>
-          <span class="badge b-critical">Critical</span>
-        </div>
-        <div class="escalation-item">
-          <div class="esc-level esc-1">1</div>
-          <div style="flex:1;min-width:0">
-            <div style="font-size:11px;font-weight:500">Fisheries licensing report submission</div>
-            <div style="font-size:10px;color:var(--color-text-secondary)">Dir. Fisheries · 5 days overdue · DG notified</div>
-          </div>
-          <span class="badge b-high">High</span>
-        </div>
-        <div class="escalation-item">
-          <div class="esc-level esc-1">1</div>
-          <div style="flex:1;min-width:0">
-            <div style="font-size:11px;font-weight:500">Forestry permit audit findings</div>
-            <div style="font-size:10px;color:var(--color-text-secondary)">Dir. Forestry · 4 days overdue · DG notified</div>
-          </div>
-          <span class="badge b-high">High</span>
+          <div class="notif-dot" title="4 unread notifications"></div>
         </div>
       </div>
-      <div class="card">
-        <div class="card-h"><span class="card-title">Task status breakdown</span></div>
-        <div style="display:flex;flex-direction:column;gap:8px">
-          <div>
-            <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px"><span>Completed</span><span style="color:#1A6B3C;font-weight:500">18</span></div>
-            <div class="progress-bar"><div class="progress-fill" style="background:#1A6B3C;width:60%"></div></div>
+
+      <div class="content">
+
+        <!-- DASHBOARD -->
+        <div class="view active" id="view-dashboard">
+          <div class="alert-banner" id="overdue-alert">
+            <div class="alert-dot"></div>
+            <div class="alert-text"><strong>4 tasks are overdue</strong> — Director of Agriculture (2), Director of
+              Fisheries (1), Director of Forestry (1). Escalation emails sent to DG.</div>
           </div>
-          <div>
-            <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px"><span>In progress</span><span style="color:#0D7A7A;font-weight:500">5</span></div>
-            <div class="progress-bar"><div class="progress-fill" style="background:#0D7A7A;width:17%"></div></div>
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="kpi-label">Total Active Tasks</div>
+              <div class="kpi-val kpi-navy" id="kpi-active">12</div>
+              <div class="kpi-sub">Across 3 departments</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Overdue</div>
+              <div class="kpi-val kpi-red" id="kpi-overdue">4</div>
+              <div class="kpi-sub" id="kpi-overdue-sub">2 escalated to DG</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Due This Week</div>
+              <div class="kpi-val kpi-amber" id="kpi-week">5</div>
+              <div class="kpi-sub">Deadline approaching</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Completed This Month</div>
+              <div class="kpi-val kpi-green" id="kpi-done">18</div>
+              <div class="kpi-sub" id="kpi-done-sub">Avg 4.2 days to complete</div>
+            </div>
           </div>
-          <div>
-            <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px"><span>Pending / Acknowledged</span><span style="color:#D4A843;font-weight:500">7</span></div>
-            <div class="progress-bar"><div class="progress-fill" style="background:#D4A843;width:23%"></div></div>
+
+          <div class="row2">
+            <div class="card">
+              <div class="card-h"><span class="card-title">Recent tasks</span><span class="card-link"
+                  onclick="switchView('tasks-all')">View all</span></div>
+              <div id="task-list"></div>
+            </div>
+            <div class="card">
+              <div class="card-h"><span class="card-title">Upcoming meetings</span><span class="card-link"
+                  onclick="switchView('meetings')">View all</span></div>
+              <div class="meeting-row">
+                <div class="meeting-date">
+                  <div class="meeting-dd">12</div>
+                  <div class="meeting-mm">May</div>
+                </div>
+                <div class="meeting-info">
+                  <div class="meeting-title">Executive Management Committee</div>
+                  <div class="meeting-meta">Chaired by DG · 08:30 — Conference Room A</div>
+                </div>
+                <span class="badge b-critical">Today</span>
+              </div>
+              <div class="meeting-row">
+                <div class="meeting-date">
+                  <div class="meeting-dd">15</div>
+                  <div class="meeting-mm">May</div>
+                </div>
+                <div class="meeting-info">
+                  <div class="meeting-title">Agricultural Policy Review</div>
+                  <div class="meeting-meta">Chaired by Dir. Agriculture · 10:00</div>
+                </div>
+                <span class="badge b-pending">3 days</span>
+              </div>
+              <div class="meeting-row">
+                <div class="meeting-date">
+                  <div class="meeting-dd">20</div>
+                  <div class="meeting-mm">May</div>
+                </div>
+                <div class="meeting-info">
+                  <div class="meeting-title">Ministerial Briefing — Q2 2026</div>
+                  <div class="meeting-meta">Chaired by Minister · 09:00 — Ministry Boardroom</div>
+                </div>
+                <span class="badge b-ack">8 days</span>
+              </div>
+              <div class="meeting-row">
+                <div class="meeting-date">
+                  <div class="meeting-dd">28</div>
+                  <div class="meeting-mm">May</div>
+                </div>
+                <div class="meeting-info">
+                  <div class="meeting-title">DG Weekly Directors Meeting</div>
+                  <div class="meeting-meta">Chaired by DG · 08:00 — DG Office</div>
+                </div>
+                <span class="badge b-ack">16 days</span>
+              </div>
+            </div>
           </div>
-          <div>
-            <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px"><span>Overdue</span><span style="color:#C0392B;font-weight:500">4</span></div>
-            <div class="progress-bar"><div class="progress-fill" style="background:#C0392B;width:13%"></div></div>
+
+          <div class="row2">
+            <div class="card">
+              <div class="card-h"><span class="card-title">Escalation register</span><span class="card-link"
+                  onclick="switchView('overdue')">View overdue</span></div>
+              <div class="escalation-item">
+                <div class="esc-level esc-2">2</div>
+                <div style="flex:1;min-width:0">
+                  <div style="font-size:11px;font-weight:500">Budget submission to Treasury</div>
+                  <div style="font-size:10px;color:var(--color-text-secondary)">Dir. Agriculture · 9 days overdue ·
+                    Minister notified</div>
+                </div>
+                <span class="badge b-critical">Critical</span>
+              </div>
+              <div class="escalation-item">
+                <div class="esc-level esc-1">1</div>
+                <div style="flex:1;min-width:0">
+                  <div style="font-size:11px;font-weight:500">Fisheries licensing report submission</div>
+                  <div style="font-size:10px;color:var(--color-text-secondary)">Dir. Fisheries · 5 days overdue · DG
+                    notified</div>
+                </div>
+                <span class="badge b-high">High</span>
+              </div>
+              <div class="escalation-item">
+                <div class="esc-level esc-1">1</div>
+                <div style="flex:1;min-width:0">
+                  <div style="font-size:11px;font-weight:500">Forestry permit audit findings</div>
+                  <div style="font-size:10px;color:var(--color-text-secondary)">Dir. Forestry · 4 days overdue · DG
+                    notified</div>
+                </div>
+                <span class="badge b-high">High</span>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-h"><span class="card-title">Task status breakdown</span></div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px">
+                    <span>Completed</span><span style="color:#1A6B3C;font-weight:500">18</span></div>
+                  <div class="progress-bar">
+                    <div class="progress-fill" style="background:#1A6B3C;width:60%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px"><span>In
+                      progress</span><span style="color:#0D7A7A;font-weight:500">5</span></div>
+                  <div class="progress-bar">
+                    <div class="progress-fill" style="background:#0D7A7A;width:17%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px"><span>Pending
+                      / Acknowledged</span><span style="color:#D4A843;font-weight:500">7</span></div>
+                  <div class="progress-bar">
+                    <div class="progress-fill" style="background:#D4A843;width:23%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px">
+                    <span>Overdue</span><span style="color:#C0392B;font-weight:500">4</span></div>
+                  <div class="progress-bar">
+                    <div class="progress-fill" style="background:#C0392B;width:13%"></div>
+                  </div>
+                </div>
+              </div>
+              <div style="margin-top:12px;padding-top:10px;border-top:0.5px solid var(--color-border-tertiary)">
+                <div style="font-size:10px;color:var(--color-text-secondary);margin-bottom:6px">Avg response time by
+                  department</div>
+                <div style="font-size:11px;display:flex;justify-content:space-between;margin-bottom:4px">
+                  <span>Agriculture</span><span class="days-chip days-red">9.2 days</span></div>
+                <div style="font-size:11px;display:flex;justify-content:space-between;margin-bottom:4px">
+                  <span>Fisheries</span><span class="days-chip days-amber">5.8 days</span></div>
+                <div style="font-size:11px;display:flex;justify-content:space-between"><span>Forestry</span><span
+                    class="days-chip days-amber">6.1 days</span></div>
+              </div>
+            </div>
           </div>
         </div>
-        <div style="margin-top:12px;padding-top:10px;border-top:0.5px solid var(--color-border-tertiary)">
-          <div style="font-size:10px;color:var(--color-text-secondary);margin-bottom:6px">Avg response time by department</div>
-          <div style="font-size:11px;display:flex;justify-content:space-between;margin-bottom:4px"><span>Agriculture</span><span class="days-chip days-red">9.2 days</span></div>
-          <div style="font-size:11px;display:flex;justify-content:space-between;margin-bottom:4px"><span>Fisheries</span><span class="days-chip days-amber">5.8 days</span></div>
-          <div style="font-size:11px;display:flex;justify-content:space-between"><span>Forestry</span><span class="days-chip days-amber">6.1 days</span></div>
+
+        <!-- ALL TASKS -->
+        <div class="view" id="view-tasks-all">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap">
+            <div class="input-mock" style="width:200px;margin:0">Search tasks...</div>
+            <select
+              style="font-size:11px;padding:5px 8px;border:0.5px solid var(--color-border-secondary);border-radius:6px;background:var(--color-background-secondary)">
+              <option>All statuses</option>
+              <option>Overdue</option>
+              <option>Pending</option>
+              <option>In Progress</option>
+              <option>Completed</option>
+            </select>
+            <select
+              style="font-size:11px;padding:5px 8px;border:0.5px solid var(--color-border-secondary);border-radius:6px;background:var(--color-background-secondary)">
+              <option>All priorities</option>
+              <option>Critical</option>
+              <option>High</option>
+              <option>Medium</option>
+            </select>
+            <select
+              style="font-size:11px;padding:5px 8px;border:0.5px solid var(--color-border-secondary);border-radius:6px;background:var(--color-background-secondary)">
+              <option>All officers</option>
+              <option>Dir. Agriculture</option>
+              <option>Dir. Fisheries</option>
+              <option>Dir. Forestry</option>
+            </select>
+            <button class="btn-primary" style="margin-left:auto;font-size:11px;padding:6px 12px" id="new-task-btn"
+              onclick="switchView('new-task')">+ New task</button>
+          </div>
+          <div class="card" style="padding:0">
+            <div style="padding:10px 14px;border-bottom:0.5px solid var(--color-border-tertiary)">
+              <div
+                style="display:grid;grid-template-columns:70px 1.8fr 1.2fr 90px 80px 100px 80px;gap:8px;font-size:9px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.5px">
+                <span>Task No.</span><span>Description</span><span>Assigned
+                  to</span><span>Deadline</span><span>Priority</span><span>Status</span><span>Days</span>
+              </div>
+            </div>
+            <div id="all-tasks-list"></div>
+          </div>
         </div>
+
+        <!-- MY TASKS (assignee view) -->
+        <div class="view" id="view-my-tasks">
+          <div class="stat-row">
+            <div class="stat-card">
+              <div class="stat-num kpi-red" id="my-overdue">1</div>
+              <div class="stat-label">Overdue</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num kpi-amber" id="my-pending">2</div>
+              <div class="stat-label">Pending</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num kpi-green">5</div>
+              <div class="stat-label">Completed</div>
+            </div>
+          </div>
+          <div id="my-tasks-list"></div>
+        </div>
+
+        <!-- MEETINGS -->
+        <div class="view" id="view-meetings">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+            <div style="font-size:11px;color:var(--color-text-secondary)">5 meetings recorded — April to May 2026</div>
+            <button class="btn-primary" style="font-size:11px;padding:6px 12px">+ Record meeting</button>
+          </div>
+          <div class="card" style="padding:0">
+            <div style="padding:10px 14px;border-bottom:0.5px solid var(--color-border-tertiary)">
+              <div
+                style="display:grid;grid-template-columns:100px 1.8fr 0.9fr 0.8fr 0.7fr 0.7fr;gap:8px;font-size:9px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.5px">
+                <span>Date</span><span>Meeting title</span><span>Chaired
+                  by</span><span>Type</span><span>Decisions</span><span>Tasks open</span>
+              </div>
+            </div>
+            <div id="meetings-list"></div>
+          </div>
+        </div>
+
+        <!-- OVERDUE -->
+        <div class="view" id="view-overdue">
+          <div class="alert-banner" style="margin-bottom:14px">
+            <div class="alert-dot"></div>
+            <div class="alert-text">4 tasks overdue — escalation emails automatically dispatched. Weekly reminder cycle
+              active for tasks overdue 7+ days.</div>
+          </div>
+          <div class="card" style="padding:0">
+            <div style="padding:10px 14px;border-bottom:0.5px solid var(--color-border-tertiary)">
+              <div
+                style="display:grid;grid-template-columns:70px 1.8fr 1.1fr 90px 80px 90px 80px;gap:8px;font-size:9px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.5px">
+                <span>Task No.</span><span>Description</span><span>Assigned to</span><span>Deadline</span><span>Days
+                  over</span><span>Escalation</span><span>Priority</span>
+              </div>
+            </div>
+            <div id="overdue-list"></div>
+          </div>
+        </div>
+
+        <!-- PERFORMANCE -->
+        <div class="view" id="view-performance">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+            <div style="font-size:11px;color:var(--color-text-secondary)">Officer task performance — May 2026</div>
+            <div style="display:flex;gap:6px">
+              <button class="btn-secondary" style="font-size:11px;padding:5px 10px">Export PDF</button>
+              <button class="btn-secondary" style="font-size:11px;padding:5px 10px">Export Excel</button>
+            </div>
+          </div>
+          <div class="card" style="padding:0">
+            <div style="padding:10px 14px;border-bottom:0.5px solid var(--color-border-tertiary)">
+              <div
+                style="display:grid;grid-template-columns:1.6fr 0.6fr 0.6fr 0.6fr 0.8fr 0.9fr 0.9fr 0.7fr;gap:6px;font-size:9px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.5px">
+                <span>Officer /
+                  Department</span><span>Assigned</span><span>Complete</span><span>Overdue</span><span>Rate
+                  %</span><span>Avg ack (days)</span><span>Avg complete</span><span>Escalated</span>
+              </div>
+            </div>
+            <div id="performance-list"></div>
+          </div>
+        </div>
+
+        <!-- EMAIL LOG -->
+        <div class="view" id="view-email-log">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+            <div style="font-size:11px;color:var(--color-text-secondary)">22 notifications sent in the last 7 days</div>
+            <select
+              style="font-size:11px;padding:5px 8px;border:0.5px solid var(--color-border-secondary);border-radius:6px;background:var(--color-background-secondary)">
+              <option>All types</option>
+              <option>Task assigned</option>
+              <option>Overdue</option>
+              <option>Escalation</option>
+              <option>Reminder</option>
+            </select>
+          </div>
+          <div class="card" style="padding:0">
+            <div style="padding:10px 14px;border-bottom:0.5px solid var(--color-border-tertiary)">
+              <div
+                style="display:grid;grid-template-columns:110px 1.5fr 1.2fr 1.1fr 80px;gap:8px;font-size:9px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.5px">
+                <span>Sent at</span><span>Type</span><span>Recipient</span><span>Task</span><span>Status</span>
+              </div>
+            </div>
+            <div id="email-log-list"></div>
+          </div>
+        </div>
+
+        <!-- NEW TASK FORM -->
+        <div class="view" id="view-new-task">
+          <div style="display:grid;grid-template-columns:1fr 380px;gap:14px">
+            <div class="card">
+              <div class="card-h"><span class="card-title">Create new task</span><button class="btn-secondary"
+                  style="font-size:11px;padding:4px 10px" onclick="switchView('tasks-all')">Cancel</button></div>
+              <label class="form-label">Meeting reference</label>
+              <div class="input-mock">EMC-2026-042 — Executive Management Committee (12 May 2026)</div>
+              <label class="form-label">Decision reference</label>
+              <div class="input-mock">DEC-2026-042-001 — Approval of Q2 agricultural extension budget</div>
+              <label class="form-label">Task description <span style="color:#C0392B">*</span></label>
+              <div
+                style="background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);border-radius:6px;padding:8px 10px;font-size:11px;color:var(--color-text-secondary);min-height:60px;margin-bottom:8px">
+                Prepare and submit the detailed Q2 2026 budget breakdown for the agricultural extension program to the
+                Ministry of Finance by the specified deadline...</div>
+              <div class="form-grid">
+                <div>
+                  <label class="form-label">Assign to officer <span style="color:#C0392B">*</span></label>
+                  <div class="input-mock" style="margin:0">Director of Agriculture</div>
+                </div>
+                <div>
+                  <label class="form-label">Deadline <span style="color:#C0392B">*</span></label>
+                  <div class="input-mock" style="margin:0">20 May 2026</div>
+                </div>
+              </div>
+              <div class="form-grid">
+                <div>
+                  <label class="form-label">Priority</label>
+                  <div class="input-mock" style="margin:0;color:#854F0B">HIGH</div>
+                </div>
+                <div>
+                  <label class="form-label">Department</label>
+                  <div class="input-mock" style="margin:0">Agriculture Department</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;margin-top:4px">
+                <button class="btn-primary">Save &amp; send email notification</button>
+                <button class="btn-secondary">Save as draft</button>
+              </div>
+              <div style="margin-top:8px;font-size:10px;color:var(--color-text-secondary)">A TASK_ASSIGNED email will be
+                dispatched to the officer within 60 seconds of saving.</div>
+            </div>
+            <div>
+              <div class="card-h" style="margin-bottom:8px"><span class="section-hdr" style="margin:0">Email
+                  preview</span></div>
+              <div class="email-preview">
+                <div class="email-header">
+                  <div class="email-header-text">MALFB Executive Decision Tracker</div>
+                  <div class="email-header-sub">Ministry of Agriculture, Livestock, Forestry &amp; Biosecurity</div>
+                </div>
+                <div class="email-body">
+                  <div style="font-size:10px;color:var(--color-text-secondary);margin-bottom:8px">To:
+                    director.agriculture@malfb.gov.vu &nbsp;|&nbsp; CC: dg@malfb.gov.vu</div>
+                  <div style="font-size:12px;font-weight:500;color:#0F2535;margin-bottom:8px">ACTION REQUIRED — New Task
+                    Assigned</div>
+                  <div style="font-size:11px;color:var(--color-text-secondary);margin-bottom:8px">Dear Director of
+                    Agriculture,<br>You have been assigned a task from the Executive Management Committee meeting.</div>
+                  <div class="email-field"><span class="email-field-label">Task No.</span><span
+                      style="font-family:var(--font-mono);font-size:11px">TASK-2026-042-001</span></div>
+                  <div class="email-field"><span class="email-field-label">Description</span><span
+                      style="font-size:11px">Q2 budget breakdown — agricultural extension</span></div>
+                  <div class="email-field"><span class="email-field-label">Assigned by</span><span
+                      style="font-size:11px">Director General, MALFB</span></div>
+                  <div class="email-field"><span class="email-field-label">Priority</span><span class="badge b-high"
+                      style="font-size:9px">HIGH</span></div>
+                  <div class="email-field"><span class="email-field-label">Deadline</span><span
+                      style="font-size:11px;color:#854F0B;font-weight:500">20 May 2026 (8 days)</span></div>
+                  <div class="email-cta">VIEW TASK &amp; ACKNOWLEDGE</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
     </div>
   </div>
 
-  <!-- ALL TASKS -->
-  <div class="view" id="view-tasks-all">
-    <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap">
-      <div class="input-mock" style="width:200px;margin:0">Search tasks...</div>
-      <select style="font-size:11px;padding:5px 8px;border:0.5px solid var(--color-border-secondary);border-radius:6px;background:var(--color-background-secondary)"><option>All statuses</option><option>Overdue</option><option>Pending</option><option>In Progress</option><option>Completed</option></select>
-      <select style="font-size:11px;padding:5px 8px;border:0.5px solid var(--color-border-secondary);border-radius:6px;background:var(--color-background-secondary)"><option>All priorities</option><option>Critical</option><option>High</option><option>Medium</option></select>
-      <select style="font-size:11px;padding:5px 8px;border:0.5px solid var(--color-border-secondary);border-radius:6px;background:var(--color-background-secondary)"><option>All officers</option><option>Dir. Agriculture</option><option>Dir. Fisheries</option><option>Dir. Forestry</option></select>
-      <button class="btn-primary" style="margin-left:auto;font-size:11px;padding:6px 12px" id="new-task-btn" onclick="switchView('new-task')">+ New task</button>
-    </div>
-    <div class="card" style="padding:0">
-      <div style="padding:10px 14px;border-bottom:0.5px solid var(--color-border-tertiary)">
-        <div style="display:grid;grid-template-columns:70px 1.8fr 1.2fr 90px 80px 100px 80px;gap:8px;font-size:9px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.5px">
-          <span>Task No.</span><span>Description</span><span>Assigned to</span><span>Deadline</span><span>Priority</span><span>Status</span><span>Days</span>
-        </div>
-      </div>
-      <div id="all-tasks-list"></div>
-    </div>
-  </div>
-
-  <!-- MY TASKS (assignee view) -->
-  <div class="view" id="view-my-tasks">
-    <div class="stat-row">
-      <div class="stat-card"><div class="stat-num kpi-red" id="my-overdue">1</div><div class="stat-label">Overdue</div></div>
-      <div class="stat-card"><div class="stat-num kpi-amber" id="my-pending">2</div><div class="stat-label">Pending</div></div>
-      <div class="stat-card"><div class="stat-num kpi-green">5</div><div class="stat-label">Completed</div></div>
-    </div>
-    <div id="my-tasks-list"></div>
-  </div>
-
-  <!-- MEETINGS -->
-  <div class="view" id="view-meetings">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
-      <div style="font-size:11px;color:var(--color-text-secondary)">5 meetings recorded — April to May 2026</div>
-      <button class="btn-primary" style="font-size:11px;padding:6px 12px">+ Record meeting</button>
-    </div>
-    <div class="card" style="padding:0">
-      <div style="padding:10px 14px;border-bottom:0.5px solid var(--color-border-tertiary)">
-        <div style="display:grid;grid-template-columns:100px 1.8fr 0.9fr 0.8fr 0.7fr 0.7fr;gap:8px;font-size:9px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.5px">
-          <span>Date</span><span>Meeting title</span><span>Chaired by</span><span>Type</span><span>Decisions</span><span>Tasks open</span>
-        </div>
-      </div>
-      <div id="meetings-list"></div>
-    </div>
-  </div>
-
-  <!-- OVERDUE -->
-  <div class="view" id="view-overdue">
-    <div class="alert-banner" style="margin-bottom:14px">
-      <div class="alert-dot"></div>
-      <div class="alert-text">4 tasks overdue — escalation emails automatically dispatched. Weekly reminder cycle active for tasks overdue 7+ days.</div>
-    </div>
-    <div class="card" style="padding:0">
-      <div style="padding:10px 14px;border-bottom:0.5px solid var(--color-border-tertiary)">
-        <div style="display:grid;grid-template-columns:70px 1.8fr 1.1fr 90px 80px 90px 80px;gap:8px;font-size:9px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.5px">
-          <span>Task No.</span><span>Description</span><span>Assigned to</span><span>Deadline</span><span>Days over</span><span>Escalation</span><span>Priority</span>
-        </div>
-      </div>
-      <div id="overdue-list"></div>
-    </div>
-  </div>
-
-  <!-- PERFORMANCE -->
-  <div class="view" id="view-performance">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-      <div style="font-size:11px;color:var(--color-text-secondary)">Officer task performance — May 2026</div>
-      <div style="display:flex;gap:6px">
-        <button class="btn-secondary" style="font-size:11px;padding:5px 10px">Export PDF</button>
-        <button class="btn-secondary" style="font-size:11px;padding:5px 10px">Export Excel</button>
-      </div>
-    </div>
-    <div class="card" style="padding:0">
-      <div style="padding:10px 14px;border-bottom:0.5px solid var(--color-border-tertiary)">
-        <div style="display:grid;grid-template-columns:1.6fr 0.6fr 0.6fr 0.6fr 0.8fr 0.9fr 0.9fr 0.7fr;gap:6px;font-size:9px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.5px">
-          <span>Officer / Department</span><span>Assigned</span><span>Complete</span><span>Overdue</span><span>Rate %</span><span>Avg ack (days)</span><span>Avg complete</span><span>Escalated</span>
-        </div>
-      </div>
-      <div id="performance-list"></div>
-    </div>
-  </div>
-
-  <!-- EMAIL LOG -->
-  <div class="view" id="view-email-log">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-      <div style="font-size:11px;color:var(--color-text-secondary)">22 notifications sent in the last 7 days</div>
-      <select style="font-size:11px;padding:5px 8px;border:0.5px solid var(--color-border-secondary);border-radius:6px;background:var(--color-background-secondary)"><option>All types</option><option>Task assigned</option><option>Overdue</option><option>Escalation</option><option>Reminder</option></select>
-    </div>
-    <div class="card" style="padding:0">
-      <div style="padding:10px 14px;border-bottom:0.5px solid var(--color-border-tertiary)">
-        <div style="display:grid;grid-template-columns:110px 1.5fr 1.2fr 1.1fr 80px;gap:8px;font-size:9px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.5px">
-          <span>Sent at</span><span>Type</span><span>Recipient</span><span>Task</span><span>Status</span>
-        </div>
-      </div>
-      <div id="email-log-list"></div>
-    </div>
-  </div>
-
-  <!-- NEW TASK FORM -->
-  <div class="view" id="view-new-task">
-    <div style="display:grid;grid-template-columns:1fr 380px;gap:14px">
-      <div class="card">
-        <div class="card-h"><span class="card-title">Create new task</span><button class="btn-secondary" style="font-size:11px;padding:4px 10px" onclick="switchView('tasks-all')">Cancel</button></div>
-        <label class="form-label">Meeting reference</label>
-        <div class="input-mock">EMC-2026-042 — Executive Management Committee (12 May 2026)</div>
-        <label class="form-label">Decision reference</label>
-        <div class="input-mock">DEC-2026-042-001 — Approval of Q2 agricultural extension budget</div>
-        <label class="form-label">Task description <span style="color:#C0392B">*</span></label>
-        <div style="background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);border-radius:6px;padding:8px 10px;font-size:11px;color:var(--color-text-secondary);min-height:60px;margin-bottom:8px">Prepare and submit the detailed Q2 2026 budget breakdown for the agricultural extension program to the Ministry of Finance by the specified deadline...</div>
-        <div class="form-grid">
-          <div>
-            <label class="form-label">Assign to officer <span style="color:#C0392B">*</span></label>
-            <div class="input-mock" style="margin:0">Director of Agriculture</div>
-          </div>
-          <div>
-            <label class="form-label">Deadline <span style="color:#C0392B">*</span></label>
-            <div class="input-mock" style="margin:0">20 May 2026</div>
-          </div>
-        </div>
-        <div class="form-grid">
-          <div>
-            <label class="form-label">Priority</label>
-            <div class="input-mock" style="margin:0;color:#854F0B">HIGH</div>
-          </div>
-          <div>
-            <label class="form-label">Department</label>
-            <div class="input-mock" style="margin:0">Agriculture Department</div>
-          </div>
-        </div>
-        <div style="display:flex;gap:8px;margin-top:4px">
-          <button class="btn-primary">Save &amp; send email notification</button>
-          <button class="btn-secondary">Save as draft</button>
-        </div>
-        <div style="margin-top:8px;font-size:10px;color:var(--color-text-secondary)">A TASK_ASSIGNED email will be dispatched to the officer within 60 seconds of saving.</div>
-      </div>
-      <div>
-        <div class="card-h" style="margin-bottom:8px"><span class="section-hdr" style="margin:0">Email preview</span></div>
-        <div class="email-preview">
-          <div class="email-header">
-            <div class="email-header-text">MALFB Executive Decision Tracker</div>
-            <div class="email-header-sub">Ministry of Agriculture, Livestock, Forestry &amp; Biosecurity</div>
-          </div>
-          <div class="email-body">
-            <div style="font-size:10px;color:var(--color-text-secondary);margin-bottom:8px">To: director.agriculture@malfb.gov.vu &nbsp;|&nbsp; CC: dg@malfb.gov.vu</div>
-            <div style="font-size:12px;font-weight:500;color:#0F2535;margin-bottom:8px">ACTION REQUIRED — New Task Assigned</div>
-            <div style="font-size:11px;color:var(--color-text-secondary);margin-bottom:8px">Dear Director of Agriculture,<br>You have been assigned a task from the Executive Management Committee meeting.</div>
-            <div class="email-field"><span class="email-field-label">Task No.</span><span style="font-family:var(--font-mono);font-size:11px">TASK-2026-042-001</span></div>
-            <div class="email-field"><span class="email-field-label">Description</span><span style="font-size:11px">Q2 budget breakdown — agricultural extension</span></div>
-            <div class="email-field"><span class="email-field-label">Assigned by</span><span style="font-size:11px">Director General, MALFB</span></div>
-            <div class="email-field"><span class="email-field-label">Priority</span><span class="badge b-high" style="font-size:9px">HIGH</span></div>
-            <div class="email-field"><span class="email-field-label">Deadline</span><span style="font-size:11px;color:#854F0B;font-weight:500">20 May 2026 (8 days)</span></div>
-            <div class="email-cta">VIEW TASK &amp; ACKNOWLEDGE</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  </div>
-</div>
-</div>
-
-<script src="/js/malfb-executive-todo.js"></script>
+  <script src="/js/malfb-executive-todo.js"></script>
 </body>
+
 </html>

@@ -1,15 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Executive Tasks - MALFB</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
+    <!-- Auth guard must load FIRST to protect the page -->
+    <script src="js/auth-guard.js"></script>
     <script src="js/routes.js"></script>
     <script src="js/navigation.js"></script>
-    
+
     <div class="main-content">
         <!-- Navigation and header will be inserted here -->
     </div>
@@ -20,15 +24,18 @@
             text-align: center;
             color: #666;
         }
+
         .module-placeholder h2 {
             color: #1C3A4E;
             margin-bottom: 20px;
         }
+
         .module-placeholder p {
             font-size: 14px;
             line-height: 1.6;
             margin-bottom: 10px;
         }
+
         .dev-info {
             background: #F5F7F9;
             border: 1px solid #D0D8E0;
@@ -40,6 +47,7 @@
             margin-left: auto;
             margin-right: auto;
         }
+
         .dev-info code {
             background: #EEE;
             padding: 2px 6px;
@@ -52,7 +60,7 @@
         <h2>Executive Tasks Module</h2>
         <p>This module is under development.</p>
         <p>Manage executive-level tasks and assignments</p>
-        
+
         <div class="dev-info">
             <h3 style="margin-top: 0;">Developer Information</h3>
             <p><strong>Module ID:</strong> EXECUTIVE_TASKS</p>
@@ -60,12 +68,13 @@
             <p><strong>Department:</strong> Executive</p>
             <p><strong>Status:</strong> Planning</p>
             <p><strong>Related Module:</strong> <code>MALFB Executive Todo</code> (/malfb-executive-todo.html)</p>
-            <p style="margin-top: 20px; font-style: italic;">To implement this module, add your HTML content to this file or replace with your implementation. Consider integrating with the MALFB Executive Todo module.</p>
+            <p style="margin-top: 20px; font-style: italic;">To implement this module, add your HTML content to this
+                file or replace with your implementation. Consider integrating with the MALFB Executive Todo module.</p>
         </div>
     </div>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             initializeModuleNavigation('Executive Tasks', {
                 requiresAuth: true,
                 showLogout: true
@@ -73,4 +82,5 @@
         });
     </script>
 </body>
+
 </html>

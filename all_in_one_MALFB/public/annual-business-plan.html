@@ -9,6 +9,9 @@
 </head>
 
 <body>
+    <!-- Auth guard must load FIRST to protect the page -->
+    <script src="js/auth-guard.js"></script>
+    <script src="js/routes.js"></script>
 
     <!-- TOP BAR -->
     <div class="topbar">
@@ -830,22 +833,28 @@
                                 <div style="display:flex;flex-direction:column;gap:6px">
                                     <div
                                         style="display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:5px 0;border-bottom:1px solid var(--gray3)">
-                                        <span>✅ 47C Coconut</span><span class="badge b-green">Submitted</span></div>
+                                        <span>✅ 47C Coconut</span><span class="badge b-green">Submitted</span>
+                                    </div>
                                     <div
                                         style="display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:5px 0;border-bottom:1px solid var(--gray3)">
-                                        <span>✅ 47N Vegetables</span><span class="badge b-green">Submitted</span></div>
+                                        <span>✅ 47N Vegetables</span><span class="badge b-green">Submitted</span>
+                                    </div>
                                     <div
                                         style="display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:5px 0;border-bottom:1px solid var(--gray3)">
-                                        <span>⏳ 47B Kava</span><span class="badge b-amber">Draft</span></div>
+                                        <span>⏳ 47B Kava</span><span class="badge b-amber">Draft</span>
+                                    </div>
                                     <div
                                         style="display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:5px 0;border-bottom:1px solid var(--gray3)">
-                                        <span>❌ 47D Cacao</span><span class="badge b-red">Overdue</span></div>
+                                        <span>❌ 47D Cacao</span><span class="badge b-red">Overdue</span>
+                                    </div>
                                     <div
                                         style="display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:5px 0;border-bottom:1px solid var(--gray3)">
-                                        <span>❌ 89B Cattle</span><span class="badge b-red">Overdue</span></div>
+                                        <span>❌ 89B Cattle</span><span class="badge b-red">Overdue</span>
+                                    </div>
                                     <div
                                         style="display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:5px 0">
-                                        <span>❌ 72C Timber</span><span class="badge b-red">Not submitted</span></div>
+                                        <span>❌ 72C Timber</span><span class="badge b-red">Not submitted</span>
+                                    </div>
                                 </div>
                                 <div
                                     style="margin-top:12px;padding:8px;background:var(--gray1);border-radius:6px;font-size:11px;color:var(--gray4)">

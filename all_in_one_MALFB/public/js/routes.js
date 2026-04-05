@@ -12,6 +12,13 @@ const MALFB_ROUTES = {
         icon: '🏠',
         requiresAuth: false
     },
+    DEPARTMENTS: {
+        path: '/departments.html',
+        name: 'Departments',
+        display: 'Select Department',
+        icon: '🏛️',
+        requiresAuth: false
+    },
     LOGIN: {
         path: '/login.html',
         name: 'Login',
@@ -182,6 +189,13 @@ function navigateHome() {
 }
 
 /**
+ * Navigate to departments page
+ */
+function navigateToDepartments() {
+    window.location.href = MALFB_ROUTES.DEPARTMENTS.path;
+}
+
+/**
  * Navigate to departments page with optional module selection
  * @param {string} moduleName - Optional module name to pre-select
  */
@@ -190,7 +204,7 @@ function navigateToLogin(moduleName) {
         sessionStorage.setItem('selectedModule', moduleName);
     }
     // Navigate to departments page first
-    window.location.href = 'departments.html';
+    navigateToDepartments();
 }
 
 /**
@@ -218,6 +232,9 @@ function logout() {
     sessionStorage.removeItem('userEmail');
     sessionStorage.removeItem('loginTime');
     sessionStorage.removeItem('selectedModule');
+    sessionStorage.removeItem('selectedDepartment');
+    sessionStorage.removeItem('userDepartment');
+    console.log('User logged out');
     navigateHome();
 }
 
@@ -232,6 +249,7 @@ if (typeof module !== 'undefined' && module.exports) {
         getAllDepartments,
         navigateToModule,
         navigateHome,
+        navigateToDepartments,
         navigateToLogin,
         isAuthRequired,
         isAuthenticated,
