@@ -14,6 +14,71 @@
     <div class="main-content">
         <!-- Navigation and header will be inserted here -->
 
+        <style>
+            .livestock-topbar {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 15px 30px;
+                background: #fff;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+                margin-bottom: 20px;
+            }
+
+            .livestock-topbar-actions {
+                display: flex;
+                gap: 15px;
+                align-items: center;
+            }
+
+            .btn-dashboard {
+                background: #2E7D50;
+                color: #fff;
+                border: none;
+                padding: 8px 16px;
+                border-radius: 4px;
+                cursor: pointer;
+                font-size: 13px;
+                font-weight: 500;
+                transition: all 0.3s;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+            }
+
+            .btn-dashboard:hover {
+                background: #1A6B3C;
+                transform: translateY(-1px);
+            }
+
+            .btn-logout {
+                background: #C0392B;
+                color: #fff;
+                border: none;
+                padding: 8px 16px;
+                border-radius: 4px;
+                cursor: pointer;
+                font-size: 13px;
+                font-weight: 500;
+                transition: all 0.3s;
+            }
+
+            .btn-logout:hover {
+                background: #A93226;
+                transform: translateY(-1px);
+            }
+        </style>
+
+        <div class="livestock-topbar">
+            <h3 style="margin: 0; color: #1C3A4E;">🐄 Livestock Management</h3>
+            <div class="livestock-topbar-actions">
+                <button class="btn-dashboard" onclick="window.location.href='dashboard.html'">
+                    <span>🏠</span> All Modules
+                </button>
+                <button class="btn-logout" onclick="logout()">🚪 Logout</button>
+            </div>
+        </div>
+
         <div class="livestock-header">
             <h2>🐄 Livestock Management System</h2>
             <p class="livestock-subheader">Comprehensive livestock breeding, health, and production tracking</p>

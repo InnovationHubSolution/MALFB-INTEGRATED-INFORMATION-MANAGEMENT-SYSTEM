@@ -314,3 +314,168 @@
     font-family: 'Courier New', monospace;
     color: var(--livestock-darker);
 }
+
+/* ========== MOBILE RESPONSIVE STYLES ========== */
+
+/* Tablet (992px and below) */
+@media (max-width: 992px) {
+    .livestock-topbar {
+        padding: 12px 20px;
+    }
+
+    .livestock-topbar h3 {
+        font-size: 16px;
+    }
+
+    .livestock-header h2 {
+        font-size: 24px;
+    }
+
+    .livestock-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+        padding: 20px;
+    }
+
+    .livestock-card {
+        padding: 16px;
+    }
+
+    .livestock-card-icon {
+        font-size: 2em;
+    }
+}
+
+/* Mobile (768px and below) */
+@media (max-width: 768px) {
+    .livestock-topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 12px 16px;
+    }
+
+    .livestock-topbar h3 {
+        font-size: 14px;
+    }
+
+    .livestock-topbar-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .btn-dashboard, .btn-logout {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+
+    .livestock-header {
+        padding: 20px;
+    }
+
+    .livestock-header h2 {
+        font-size: 20px;
+    }
+
+    .livestock-subheader {
+        font-size: 13px;
+    }
+
+    .livestock-logo {
+        font-size: 3em;
+    }
+
+    .livestock-dept-name {
+        font-size: 18px;
+    }
+
+    .livestock-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .livestock-card {
+        padding: 16px;
+    }
+
+    .dev-info {
+        margin: 20px 16px;
+        padding: 16px;
+    }
+}
+
+/* Small Mobile (480px and below) */
+@media (max-width: 480px) {
+    .livestock-topbar {
+        padding: 10px 12px;
+    }
+
+    .livestock-topbar h3 {
+        font-size: 13px;
+    }
+
+    .btn-dashboard, .btn-logout {
+        padding: 5px 10px;
+        font-size: 11px;
+    }
+
+    .livestock-header h2 {
+        font-size: 18px;
+    }
+
+    .livestock-subheader {
+        font-size: 12px;
+    }
+
+    .livestock-logo {
+        font-size: 2.5em;
+    }
+
+    .livestock-dept-name {
+        font-size: 16px;
+    }
+
+    .livestock-dept-subtitle {
+        font-size: 11px;
+    }
+
+    .livestock-grid {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .livestock-card {
+        padding: 14px;
+    }
+
+    .livestock-card-icon {
+        font-size: 1.8em;
+    }
+
+    .livestock-card h3 {
+        font-size: 14px;
+    }
+
+    .livestock-card p {
+        font-size: 11px;
+    }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+    .btn-dashboard:hover,
+    .btn-logout:hover,
+    .livestock-card:hover {
+        transform: none;
+    }
+
+    .livestock-card {
+        cursor: default;
+    }
+
+    .btn-dashboard:active,
+    .btn-logout:active {
+        transform: scale(0.98);
+    }
+}

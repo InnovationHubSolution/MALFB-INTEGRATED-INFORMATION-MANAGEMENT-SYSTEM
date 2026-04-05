@@ -99,6 +99,24 @@ const MALFB_ROUTES = {
             description: 'Livestock breeding, health, and production tracking',
             requiresAuth: true,
             department: 'Livestock'
+        },
+        EXECUTIVE_TASKS: {
+            path: '/executive-tasks.html',
+            name: 'Executive Tasks',
+            display: 'Executive Tasks',
+            icon: '📋',
+            description: 'Executive-level task management and assignments',
+            requiresAuth: true,
+            department: 'Executive'
+        },
+        NFI_INVENTORY: {
+            path: '/nfi-inventory.html',
+            name: 'NFI Inventory',
+            display: 'NFI Inventory',
+            icon: '📦',
+            description: 'Non-Food Items inventory management and tracking',
+            requiresAuth: true,
+            department: 'Supply Chain'
         }
     }
 };
