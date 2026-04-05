@@ -67,18 +67,32 @@ document.addEventListener('DOMContentLoaded', function () {
         submitButton.textContent = 'Logging in...';
         submitButton.disabled = true;
 
-        // Simulate login request
+        // Authenticate user
         setTimeout(function () {
-            // TODO: Replace with actual authentication API call
             const selectedDepartment = sessionStorage.getItem('selectedDepartment');
-            console.log('Login attempt:', { email, password, remember, department: selectedDepartment });
+
+            // Validate credentials
+            const user = validateCredentials(email, password, selectedDepartment);
+
+            if (!user) {
+                // Authentication failed
+                submitButton.textContent = originalText;
+                submitButton.disabled = false;
+                showError('Invalid email or password for ' + selectedDepartment);
+                return;
+            }
+
+            // Authentication successful
+            console.log('Login successful:', { email: user.email, name: user.name, role: user.role, department: user.department });
 
             // Store login info in sessionStorage
             if (remember) {
                 localStorage.setItem('rememberEmail', email);
             }
 
-            sessionStorage.setItem('userEmail', email);
+            sessionStorage.setItem('userEmail', user.email);
+            sessionStorage.setItem('userName', user.name);
+            sessionStorage.setItem('userRole', user.role);
             sessionStorage.setItem('loginTime', new Date().toISOString());
             sessionStorage.setItem('userDepartment', selectedDepartment);
 
@@ -98,7 +112,7 @@ document.addEventListener('DOMContentLoaded', function () {
             loginForm.reset();
             submitButton.textContent = originalText;
             submitButton.disabled = false;
-        }, 1500);
+        }, 800);
     });
 
     // Pre-fill email if remembered
