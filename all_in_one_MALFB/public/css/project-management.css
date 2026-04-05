@@ -976,4 +976,102 @@ body {
     .cat-grid {
         grid-template-columns: 1fr;
     }
+
+    /* Additional small screen optimizations */
+    .sb-item {
+        padding: 8px 14px;
+        font-size: 11px;
+    }
+
+    .sb-section {
+        padding: 6px 14px;
+        font-size: 8px;
+    }
+
+    .topbar {
+        padding: 10px 12px;
+    }
+
+    .topbar-title {
+        font-size: 13px;
+    }
+
+    .user-chip {
+        font-size: 9px;
+        padding: 4px 8px;
+    }
+
+    .pg-title {
+        font-size: 14px;
+    }
+
+    .kpi-val {
+        font-size: 18px;
+    }
+
+    .kpi-label {
+        font-size: 8px;
+    }
+
+    .card-title {
+        font-size: 12px;
+    }
+
+    .proj-card,
+    .task-row {
+        padding: 10px;
+        font-size: 10px;
+    }
+
+    .badge {
+        font-size: 8px;
+        padding: 3px 6px;
+    }
+
+    /* Make tables scrollable */
+    .view {
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 600px;
+        font-size: 9px;
+    }
+
+    th,
+    td {
+        padding: 6px;
+    }
+
+    /* Compact topbar buttons */
+    .topbar-right button {
+        padding: 6px 10px !important;
+        font-size: 11px !important;
+        margin-left: 4px !important;
+    }
+
+    .user-chip {
+        display: none;
+    }
+
+    .sys-badge {
+        font-size: 9px;
+    }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+    .sb-item:active {
+        background: rgba(0, 0, 0, 0.05);
+    }
+
+    .proj-card:active,
+    .task-row:active {
+        transform: scale(0.99);
+    }
+
+    .btn:active {
+        transform: scale(0.97);
+    }
+}
 }

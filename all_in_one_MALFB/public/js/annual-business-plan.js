@@ -56,7 +56,15 @@ function showView(viewId) {
 
     // Update sidebar active state
     const sidebarItems = document.querySelectorAll('.sb-item');
-    sidebarItems.forEach(item => item.classList.remove('active'));
+    sidebarItems.forEach(item => {
+        item.classList.remove('active');
+
+        // Check if this sidebar item's onclick matches the current view
+        const onclickAttr = item.getAttribute('onclick');
+        if (onclickAttr && onclickAttr.includes(`showView('${viewId}')`)) {
+            item.classList.add('active');
+        }
+    });
 
     // Scroll top nav to selected item
     if (topNavItems[navMap[viewId]]) {

@@ -8,15 +8,8 @@ const MALFB_ROUTES = {
     HOME: {
         path: '/',
         name: 'Home',
-        display: 'MALFB Dashboard',
+        display: 'MALFB Home',
         icon: '🏠',
-        requiresAuth: false
-    },
-    DEPARTMENTS: {
-        path: '/departments.html',
-        name: 'Departments',
-        display: 'Select Department',
-        icon: '🏛️',
         requiresAuth: false
     },
     LOGIN: {
@@ -25,6 +18,21 @@ const MALFB_ROUTES = {
         display: 'Login',
         icon: '🔐',
         requiresAuth: false
+    },
+    DASHBOARD: {
+        path: '/dashboard.html',
+        name: 'Dashboard',
+        display: 'My Dashboard',
+        icon: '🗂️',
+        requiresAuth: true
+    },
+    ADMIN: {
+        path: '/admin.html',
+        name: 'Admin Panel',
+        display: 'System Admin Panel',
+        icon: '⚙️',
+        requiresAuth: true,
+        adminOnly: true
     },
 
     // Core Modules
@@ -76,10 +84,10 @@ const MALFB_ROUTES = {
         },
         FSI: {
             path: '/fsi.html',
-            name: 'FSI',
-            display: 'FSI',
+            name: 'FPIFSTS',
+            display: 'FPIFSTS',
             icon: '💼',
-            description: 'Financial Strategic Intelligence',
+            description: 'Farm-to-Public Institution Food Supply Tracking System',
             requiresAuth: true,
             department: 'Finance'
         }
@@ -150,43 +158,65 @@ function getAllDepartments() {
 }
 
 /**
- * Navigate to a module after login
- * @param {string} moduleName - The name or display name of the module
+ * Navigate to the unified login page.
+ */
+function navigateToLogin() {
+    window.location.href = MALFB_ROUTES.LOGIN.path;
+}
+
+/**
+ * Navigate to the user dashboard.
+ */
+function navigateToDashboard() {
+    window.location.href = MALFB_ROUTES.DASHBOARD.path;
+}
+
+/**
+ * Navigate to the System Admin panel.
+ */
+function navigateToAdmin() {
+    window.location.href = MALFB_ROUTES.ADMIN.path;
+}
+
+/**
+ * Navigate to a specific module by name.
+ * @param {string} moduleName - The module name or display name
  */
 function navigateToModule(moduleName) {
-    const module = getModuleRoute(moduleName);
-    if (module) {
-        window.location.href = module.path;
+    const route = getModuleRoute(moduleName);
+    if (route) {
+        sessionStorage.setItem('selectedModule', route.name);
+        window.location.href = route.path;
     } else {
-        console.error(`Module not found: ${moduleName}`);
-        window.location.href = MALFB_ROUTES.HOME.path;
+        console.warn('Module not found:', moduleName);
+        navigateToDashboard();
     }
 }
 
 /**
- * Navigate to home page
+ * Navigate to home page.
  */
 function navigateHome() {
-    window.location.href = MALFB_ROUTES.HOME.path;
-}
-
-/**
- * Navigate to departments page
- */
-function navigateToDepartments() {
-    window.location.href = MALFB_ROUTES.DEPARTMENTS.path;
-}
-
-/**
- * Navigate to departments page with optional module selection
- * @param {string} moduleName - Optional module name to pre-select
- */
-function navigateToLogin(moduleName) {
-    if (moduleName) {
-        sessionStorage.setItem('selectedModule', moduleName);
+    // After login, home = dashboard
+    if (sessionStorage.getItem('userEmail')) {
+        navigateToDashboard();
+    } else {
+        navigateToLogin();
     }
-    // Navigate to departments page first
-    navigateToDepartments();
+}
+
+/**
+ * Log the current user out and return to login page.
+ */
+function logout() {
+    sessionStorage.removeItem('userEmail');
+    sessionStorage.removeItem('userName');
+    sessionStorage.removeItem('userRole');
+    sessionStorage.removeItem('userDepartment');
+    sessionStorage.removeItem('userId');
+    sessionStorage.removeItem('userPermissions');
+    sessionStorage.removeItem('loginTime');
+    navigateToLogin();
 }
 
 /**
@@ -199,42 +229,18 @@ function isAuthRequired() {
     return module ? module.requiresAuth : false;
 }
 
+// ── Legacy compatibility ──────────────────────────────────────────────────────
+/** @deprecated Use navigateToLogin() */
+function navigateToDepartments() { navigateToLogin(); }
+
 /**
- * Check if user is authenticated
- * @returns {boolean} True if user has active session
+ * Check if the current user is authenticated.
+ * @returns {boolean} True if authenticated
  */
 function isAuthenticated() {
+    if (window.MALFB_AUTH && typeof window.MALFB_AUTH.isAuthenticated === 'function') {
+        return window.MALFB_AUTH.isAuthenticated();
+    }
     return !!sessionStorage.getItem('userEmail');
 }
 
-/**
- * Log out user
- */
-function logout() {
-    sessionStorage.removeItem('userEmail');
-    sessionStorage.removeItem('loginTime');
-    sessionStorage.removeItem('selectedModule');
-    sessionStorage.removeItem('selectedDepartment');
-    sessionStorage.removeItem('userDepartment');
-    console.log('User logged out');
-    navigateHome();
-}
-
-// Export for use in other modules
-if (typeof module !== 'undefined' && module.exports) {
-    module.exports = {
-        MALFB_ROUTES,
-        getAllModules,
-        getModuleRoute,
-        getModuleRouteByPath,
-        getModulesByDepartment,
-        getAllDepartments,
-        navigateToModule,
-        navigateHome,
-        navigateToDepartments,
-        navigateToLogin,
-        isAuthRequired,
-        isAuthenticated,
-        logout
-    };
-}

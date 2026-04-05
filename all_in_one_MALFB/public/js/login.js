@@ -1,167 +1,107 @@
 /**
- * MALFB - Login Page Script
- * Handles login form submission and module display
+ * MALFB - Unified Login Script
+ * Single login page — no department pre-selection required.
+ * After successful auth, redirects to dashboard.html.
  */
 
 document.addEventListener('DOMContentLoaded', function () {
-    // Display the selected module name
-    const selectedModule = sessionStorage.getItem('selectedModule');
-    const moduleNameDisplay = document.getElementById('moduleNameDisplay');
-    const moduleInfo = getModuleRoute(selectedModule);
-
-    if (moduleInfo) {
-        moduleNameDisplay.textContent = moduleInfo.display;
-    } else if (selectedModule) {
-        moduleNameDisplay.textContent = selectedModule;
-    } else {
-        moduleNameDisplay.textContent = 'Unknown Module';
-    }
-
-    // Display the selected department
-    const selectedDepartment = sessionStorage.getItem('selectedDepartment');
-    const departmentNameDisplay = document.getElementById('departmentNameDisplay');
-
-    if (selectedDepartment) {
-        departmentNameDisplay.textContent = selectedDepartment;
-    } else {
-        departmentNameDisplay.textContent = 'Not Selected';
-        // Redirect back to departments page if no department selected
-        console.warn('No department selected. Redirecting to departments...');
-        window.location.href = 'departments.html';
+    // If already logged in, go straight to dashboard
+    if (sessionStorage.getItem('userEmail') && sessionStorage.getItem('loginTime')) {
+        window.location.href = 'dashboard.html';
         return;
     }
 
-    // Handle login form submission
     const loginForm = document.getElementById('loginForm');
-    const errorMessage = document.getElementById('errorMessage');
+    const errorAlert = document.getElementById('errorAlert');
+    const errorText = document.getElementById('errorText');
+    const loginBtn = document.getElementById('loginBtn');
+    const togglePwd = document.getElementById('togglePwd');
+    const toggleIcon = document.getElementById('togglePwdIcon');
+    const passwordInput = document.getElementById('password');
 
-    loginForm.addEventListener('submit', function (e) {
-        e.preventDefault();
+    // ── Password visibility toggle ──────────────────────────────────────────
+    if (togglePwd) {
+        togglePwd.addEventListener('click', function () {
+            const isHidden = passwordInput.type === 'password';
+            passwordInput.type = isHidden ? 'text' : 'password';
+            toggleIcon.className = isHidden ? 'bi bi-eye-slash' : 'bi bi-eye';
+        });
+    }
 
-        const email = document.getElementById('email').value.trim();
-        const password = document.getElementById('password').value;
-        const remember = document.getElementById('remember').checked;
-
-        // Basic validation
-        if (!email || !password) {
-            showError('Please fill in all fields');
-            return;
-        }
-
-        if (!isValidEmail(email)) {
-            showError('Please enter a valid email address');
-            return;
-        }
-
-        if (password.length < 6) {
-            showError('Password must be at least 6 characters long');
-            return;
-        }
-
-        // Hide error message
-        errorMessage.style.display = 'none';
-
-        // Show loading state
-        const submitButton = loginForm.querySelector('button[type="submit"]');
-        const originalText = submitButton.textContent;
-        submitButton.textContent = 'Logging in...';
-        submitButton.disabled = true;
-
-        // Authenticate user
-        setTimeout(function () {
-            const selectedDepartment = sessionStorage.getItem('selectedDepartment');
-
-            // Validate credentials
-            const user = validateCredentials(email, password, selectedDepartment);
-
-            if (!user) {
-                // Authentication failed
-                submitButton.textContent = originalText;
-                submitButton.disabled = false;
-                showError('Invalid email or password for ' + selectedDepartment);
-                return;
-            }
-
-            // Authentication successful
-            console.log('Login successful:', { email: user.email, name: user.name, role: user.role, department: user.department });
-
-            // Store login info in sessionStorage
-            if (remember) {
-                localStorage.setItem('rememberEmail', email);
-            }
-
-            sessionStorage.setItem('userEmail', user.email);
-            sessionStorage.setItem('userName', user.name);
-            sessionStorage.setItem('userRole', user.role);
-            sessionStorage.setItem('loginTime', new Date().toISOString());
-            sessionStorage.setItem('userDepartment', selectedDepartment);
-
-            // Get selected module and navigate
-            const selectedModuleName = sessionStorage.getItem('selectedModule') || 'Project Management';
-            const moduleRoute = getModuleRoute(selectedModuleName);
-
-            if (moduleRoute) {
-                window.location.href = moduleRoute.path;
-            } else {
-                // Fallback to default module
-                console.warn(`Module route not found for: ${selectedModuleName}`);
-                window.location.href = MALFB_ROUTES.MODULES.PROJECT_MANAGEMENT.path;
-            }
-
-            // Reset form
-            loginForm.reset();
-            submitButton.textContent = originalText;
-            submitButton.disabled = false;
-        }, 800);
-    });
-
-    // Pre-fill email if remembered
-    const rememberedEmail = localStorage.getItem('rememberEmail');
+    // ── Pre-fill remembered email ───────────────────────────────────────────
+    const rememberedEmail = localStorage.getItem('malfb_rememberEmail');
     if (rememberedEmail) {
         document.getElementById('email').value = rememberedEmail;
         document.getElementById('remember').checked = true;
     }
 
-    function showError(message) {
-        errorMessage.textContent = message;
-        errorMessage.style.display = 'block';
+    // ── Form submission ─────────────────────────────────────────────────────
+    loginForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        hideError();
+
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+        const remember = document.getElementById('remember').checked;
+
+        // Client-side validation
+        if (!email || !password) {
+            showError('Please enter your email and password.');
+            return;
+        }
+
+        if (!isValidEmail(email)) {
+            showError('Please enter a valid email address.');
+            return;
+        }
+
+        // Show loading state
+        loginBtn.disabled = true;
+        loginBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status"></span>Signing in...';
+
+        // Simulate async auth (replace with real API call in production)
+        setTimeout(function () {
+            const user = validateLogin(email, password);
+
+            if (!user) {
+                loginBtn.disabled = false;
+                loginBtn.innerHTML = '<i class="bi bi-box-arrow-in-right me-2"></i>Login';
+                showError('Incorrect email or password. Please try again.');
+                return;
+            }
+
+            // Persist "remember email" preference
+            if (remember) {
+                localStorage.setItem('malfb_rememberEmail', email);
+            } else {
+                localStorage.removeItem('malfb_rememberEmail');
+            }
+
+            // Store session data
+            sessionStorage.setItem('userEmail', user.email);
+            sessionStorage.setItem('userName', user.name);
+            sessionStorage.setItem('userRole', user.role);
+            sessionStorage.setItem('userDepartment', user.department);
+            sessionStorage.setItem('userId', user.id);
+            sessionStorage.setItem('userPermissions', JSON.stringify(user.permissions));
+            sessionStorage.setItem('loginTime', new Date().toISOString());
+
+            // Redirect to dashboard
+            window.location.href = 'dashboard.html';
+        }, 600);
+    });
+
+    // ── Helpers ─────────────────────────────────────────────────────────────
+    function showError(msg) {
+        errorText.textContent = msg;
+        errorAlert.classList.remove('d-none');
+    }
+
+    function hideError() {
+        errorAlert.classList.add('d-none');
     }
 
     function isValidEmail(email) {
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        return emailRegex.test(email);
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     }
-
-    // Add show/hide password toggle functionality
-    const passwordInput = document.getElementById('password');
-    const togglePasswordBtn = document.createElement('button');
-    togglePasswordBtn.type = 'button';
-    togglePasswordBtn.className = 'toggle-password-btn';
-    togglePasswordBtn.textContent = '👁️';
-    togglePasswordBtn.style.position = 'absolute';
-    togglePasswordBtn.style.right = '10px';
-    togglePasswordBtn.style.top = '50%';
-    togglePasswordBtn.style.transform = 'translateY(-50%)';
-    togglePasswordBtn.style.background = 'none';
-    togglePasswordBtn.style.border = 'none';
-    togglePasswordBtn.style.cursor = 'pointer';
-    togglePasswordBtn.style.fontSize = '1.2rem';
-
-    // Password toggle can be enabled by uncommenting below
-    /*
-    const passwordGroup = passwordInput.parentElement;
-    passwordGroup.style.position = 'relative';
-    passwordGroup.appendChild(togglePasswordBtn);
-
-    togglePasswordBtn.addEventListener('click', function(e) {
-        e.preventDefault();
-        if (passwordInput.type === 'password') {
-            passwordInput.type = 'text';
-            togglePasswordBtn.textContent = '🙈';
-        } else {
-            passwordInput.type = 'password';
-            togglePasswordBtn.textContent = '👁️';
-        }
-    });
-    */
 });

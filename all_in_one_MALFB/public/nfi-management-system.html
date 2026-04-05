@@ -12,6 +12,7 @@
   <!-- Auth guard must load FIRST to protect the page -->
   <script src="js/auth-guard.js"></script>
   <script src="js/routes.js"></script>
+  <script src="js/navigation.js"></script>
 
   <div class="app">
     <div class="sidebar">
@@ -86,6 +87,10 @@
         </button>
       </nav>
       <div class="sidebar-footer">
+        <button onclick="window.location.href='dashboard.html'"
+          style="background:#2E7D50;color:#fff;border:none;padding:10px 20px;border-radius:6px;cursor:pointer;font-size:13px;font-weight:500;width:100%;margin-bottom:8px;transition:all 0.3s;"
+          onmouseover="this.style.background='#1A6B3C';this.style.transform='translateY(-1px)'"
+          onmouseout="this.style.background='#2E7D50';this.style.transform='translateY(0)'">🏠 All Modules</button>
         <button onclick="logout()"
           style="background:#C0392B;color:#fff;border:none;padding:10px 20px;border-radius:6px;cursor:pointer;font-size:13px;font-weight:500;width:100%;margin-bottom:12px;transition:background 0.3s;"
           onmouseover="this.style.background='#A93226'" onmouseout="this.style.background='#C0392B'">🚪 Logout</button>
@@ -1109,6 +1114,10 @@
         document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
         btn.classList.add('active');
       }
+    }
+
+    function sendPrompt(message) {
+      alert('Action: ' + message);
     }
   </script>
 

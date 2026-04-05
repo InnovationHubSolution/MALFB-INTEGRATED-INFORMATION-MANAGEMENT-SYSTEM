@@ -12,6 +12,7 @@
     <!-- Auth guard must load FIRST to protect the page -->
     <script src="js/auth-guard.js"></script>
     <script src="js/routes.js"></script>
+    <script src="js/navigation.js"></script>
 
     <!-- TOP BAR -->
     <div class="topbar">
@@ -35,6 +36,11 @@
                 <div class="user-av">DG</div>
                 <span>Director General</span>
             </div>
+            <button onclick="window.location.href='dashboard.html'"
+                style="background:#2E7D50;color:#fff;border:none;padding:8px 16px;border-radius:4px;cursor:pointer;font-size:13px;font-weight:500;margin-left:12px;transition:all 0.3s;"
+                onmouseover="this.style.background='#1A6B3C';this.style.transform='translateY(-1px)'"
+                onmouseout="this.style.background='#2E7D50';this.style.transform='translateY(0)'">🏠 All
+                Modules</button>
             <button onclick="logout()"
                 style="background:#C0392B;color:#fff;border:none;padding:8px 16px;border-radius:4px;cursor:pointer;font-size:13px;font-weight:500;margin-left:12px;transition:background 0.3s;"
                 onmouseover="this.style.background='#A93226'" onmouseout="this.style.background='#C0392B'">🚪

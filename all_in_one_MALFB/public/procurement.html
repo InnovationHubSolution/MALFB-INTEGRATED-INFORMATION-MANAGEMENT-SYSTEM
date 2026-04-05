@@ -12,6 +12,7 @@
     <!-- Auth guard must load FIRST to protect the page -->
     <script src="js/auth-guard.js"></script>
     <script src="js/routes.js"></script>
+    <script src="js/navigation.js"></script>
     <!-- TOP BAR -->
     <div class="tb">
         <div class="tb-l">
@@ -20,6 +21,8 @@
         </div>
         <div class="tb-r">
             <span class="tb-user">👤 Lena Vurobaravu</span>
+            <button class="btn btn-sm" onclick="window.location.href='dashboard.html'"
+                style="background:#2E7D50;color:#fff">📋 All Modules</button>
             <button class="btn btn-sm" onclick="goHome()" style="background:var(--navy);color:#fff">🏠 Home</button>
             <button class="btn btn-sm" onclick="logout()" style="background:var(--red);color:#fff">🚪 Logout</button>
         </div>

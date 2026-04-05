@@ -1,0 +1,144 @@
+/**
+ * MALFB - Dashboard Script
+ * Populates the post-login dashboard with modules the current user can access.
+ */
+
+document.addEventListener('DOMContentLoaded', function () {
+    const userName = sessionStorage.getItem('userName') || 'User';
+    const userRole = sessionStorage.getItem('userRole') || '';
+    const userDept = sessionStorage.getItem('userDepartment') || '';
+    const loginTimeRaw = sessionStorage.getItem('loginTime');
+
+    // ── Fill header / welcome banner ────────────────────────────────────────
+    const initials = userName.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);
+    document.getElementById('userAvatar').textContent = initials;
+    document.getElementById('userNameDisplay').textContent = userName;
+    document.getElementById('userRoleDisplay').textContent = userRole;
+    document.getElementById('welcomeName').textContent = userName.split(' ')[0];
+    document.getElementById('deptDisplay').textContent = userDept;
+
+    // ── Department logo (shown for dept-scoped roles) ────────────────────────
+    const DEPT_LOGOS = {
+        'Department of Biosecurity': 'images/logos/biosecurity-logo.png',
+        'Department of Forestry': 'images/logos/forestry-logo.png',
+        'Department of Agriculture': 'images/logos/agriculture-logo.png',
+        'Department of Livestock': 'images/logos/livestock-logo.png'
+    };
+
+    const logoPath = DEPT_LOGOS[userDept];
+    if (logoPath) {
+        // Watermark on welcome banner
+        const wrap = document.getElementById('deptLogoWrap');
+        const img = document.getElementById('deptLogoImg');
+        img.src = logoPath;
+        img.alt = userDept + ' Logo';
+        wrap.classList.remove('d-none');
+        // Update subtitle to include department name
+        const subtitle = document.getElementById('welcomeSubtitle');
+        if (subtitle) subtitle.textContent = userDept;
+
+        // Dept logo in top nav bar
+        const navDeptLogo = document.getElementById('navDeptLogo');
+        const navDivider = document.getElementById('navDivider');
+        if (navDeptLogo) {
+            navDeptLogo.src = logoPath;
+            navDeptLogo.alt = userDept + ' Logo';
+            navDeptLogo.classList.remove('d-none');
+        }
+        if (navDivider) navDivider.style.display = 'block';
+    }
+
+    if (loginTimeRaw) {
+        const dt = new Date(loginTimeRaw);
+        document.getElementById('loginTimeDisplay').textContent =
+            'Logged in ' + dt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    // ── Show admin bar for System Admin ─────────────────────────────────────
+    if (userRole === 'System Administrator') {
+        document.getElementById('adminBar').classList.remove('d-none');
+    }
+
+    // ── Show view-only bar for Minister ──────────────────────────────────────
+    if (userRole === 'Minister') {
+        document.getElementById('ministerBar').classList.remove('d-none');
+    }
+
+    // ── Build module cards ───────────────────────────────────────────────────
+    const grid = document.getElementById('modulesGrid');
+    const allModules = getAllModules();
+
+    // Get permission list from session (set by login.js)
+    let permissions = [];
+    try {
+        permissions = JSON.parse(sessionStorage.getItem('userPermissions') || '[]');
+    } catch (e) {
+        permissions = [];
+    }
+
+    const hasAllAccess = permissions.includes('*');
+
+    const visibleModules = allModules.filter(function (mod) {
+        return hasAllAccess || permissions.includes(mod.name);
+    });
+
+    if (visibleModules.length === 0) {
+        grid.innerHTML = `
+            <div class="empty-state" style="grid-column:1/-1">
+                <i class="bi bi-lock-fill"></i>
+                <h4>No modules assigned</h4>
+                <p>Contact your System Administrator to request access to modules.</p>
+            </div>`;
+        return;
+    }
+
+    visibleModules.forEach(function (mod) {
+        const card = document.createElement('a');
+        card.href = mod.path;
+        card.className = 'module-card';
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('aria-label', 'Open ' + mod.display);
+        // For abbreviated module names, expose full name as native tooltip
+        if (mod.display !== mod.description) {
+            card.setAttribute('title', mod.description);
+        }
+
+        card.innerHTML = `
+            <div class="module-icon-wrap">${mod.icon}</div>
+            <h5>${mod.display}</h5>
+            <p>${mod.description}</p>
+            <span class="module-badge">${mod.department}</span>`;
+
+        card.addEventListener('click', function (e) {
+            e.preventDefault();
+            // Store selected module so module pages know what was opened
+            sessionStorage.setItem('selectedModule', mod.name);
+            window.location.href = mod.path;
+        });
+
+        card.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                card.click();
+            }
+        });
+
+        grid.appendChild(card);
+    });
+});
+
+/**
+ * Logout the current user and return to login page.
+ */
+function doLogout() {
+    if (window.MALFB_AUTH && typeof window.MALFB_AUTH.logout === 'function') {
+        window.MALFB_AUTH.logout();
+    } else {
+        ['userEmail', 'userName', 'userRole', 'userDepartment',
+            'userId', 'userPermissions', 'loginTime', 'selectedModule'].forEach(function (k) {
+                sessionStorage.removeItem(k);
+            });
+        window.location.href = 'login.html';
+    }
+}

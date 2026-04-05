@@ -931,3 +931,196 @@ body {
 .proc-row:hover {
     background: var(--g1);
 }
+
+/* ══════════════════════════════════════════════════════════════════════
+   MOBILE RESPONSIVE STYLES
+   ══════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 992px) {
+    .layout {
+        grid-template-columns: 200px 1fr;
+    }
+
+    .sidebar {
+        width: 200px;
+    }
+}
+
+@media (max-width: 768px) {
+    .layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+    }
+
+    .sidebar {
+        width: 100%;
+        max-height: 50vh;
+        overflow-y: auto;
+    }
+
+    .sb-brand {
+        padding: 14px 16px;
+    }
+
+    .sb-logo {
+        font-size: 13px;
+    }
+
+    .sb-sub {
+        font-size: 8px;
+    }
+
+    .sb-section {
+        padding: 8px 16px;
+        font-size: 8px;
+    }
+
+    .sb-item {
+        padding: 10px 16px;
+        font-size: 12px;
+    }
+
+    .topbar {
+        padding: 12px 16px;
+        flex-wrap: wrap;
+    }
+
+    .topbar-title {
+        font-size: 15px;
+        width: 100%;
+        margin-bottom: 8px;
+    }
+
+    .topbar-right {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .user-chip {
+        font-size: 10px;
+        padding: 5px 10px;
+    }
+
+    .main {
+        padding: 16px 12px;
+    }
+
+    .pg-title {
+        font-size: 16px;
+    }
+
+    .pg-sub {
+        font-size: 11px;
+    }
+
+    .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .kpi-val {
+        font-size: 20px;
+    }
+
+    .kpi-label {
+        font-size: 9px;
+    }
+
+    .kpi-sub {
+        font-size: 8px;
+    }
+
+    .card {
+        padding: 14px;
+    }
+
+    .card-title {
+        font-size: 13px;
+    }
+
+    .proc-row {
+        padding: 8px;
+        gap: 8px;
+        font-size: 11px;
+    }
+
+    .btn {
+        padding: 8px 14px;
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 480px) {
+    .kpi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        padding: 10px 12px;
+    }
+
+    .topbar-title {
+        font-size: 13px;
+    }
+
+    .main {
+        padding: 12px 8px;
+    }
+
+    .pg-title {
+        font-size: 14px;
+    }
+
+    .card {
+        padding: 12px;
+    }
+
+    .proc-row {
+        flex-wrap: wrap;
+        font-size: 10px;
+    }
+
+    /* Make tables scrollable */
+    .view {
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 600px;
+        font-size: 10px;
+    }
+
+    th,
+    td {
+        padding: 6px 8px;
+    }
+
+    /* Compact buttons on mobile */
+    .tb-r {
+        gap: 4px;
+    }
+
+    .tb-r .btn {
+        padding: 5px 8px;
+        font-size: 10px;
+    }
+
+    .tb-user {
+        display: none;
+    }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+    .sb-item:active {
+        background: var(--g2);
+    }
+
+    .proc-row:active {
+        background: var(--g2);
+    }
+
+    .btn:active {
+        transform: scale(0.97);
+    }
+}

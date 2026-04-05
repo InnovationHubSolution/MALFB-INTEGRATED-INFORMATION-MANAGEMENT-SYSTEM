@@ -895,3 +895,226 @@ body {
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
+
+/* ══════════════════════════════════════════════════════════════════════
+   MOBILE RESPONSIVE STYLES
+   ══════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 992px) {
+  .app {
+    grid-template-columns: 220px 1fr;
+  }
+
+  .sidebar {
+    width: 220px;
+  }
+
+  .sb-logo {
+    font-size: 12px;
+  }
+
+  .sb-sub {
+    font-size: 8px;
+  }
+}
+
+@media (max-width: 768px) {
+  .app {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .sidebar {
+    width: 100%;
+    max-height: 60vh;
+    overflow-y: auto;
+    position: relative;
+  }
+
+  .sb-brand {
+    padding: 16px;
+  }
+
+  .sb-logo {
+    font-size: 11px;
+  }
+
+  .sb-sub {
+    font-size: 7px;
+  }
+
+  .sb-role {
+    padding: 10px;
+    margin: 10px 12px;
+  }
+
+  .sb-role-label {
+    font-size: 7px;
+  }
+
+  .sb-role-name {
+    font-size: 11px;
+  }
+
+  .sb-role-dept {
+    font-size: 8px;
+  }
+
+  .sb-nav {
+    padding: 10px 0;
+  }
+
+  .sb-section {
+    padding: 8px 16px;
+    font-size: 8px;
+  }
+
+  .sb-item {
+    padding: 10px 16px;
+    font-size: 11px;
+  }
+
+  .sb-footer {
+    padding: 12px 16px;
+  }
+
+  .sb-footer-text {
+    font-size: 7px;
+  }
+
+  .topbar {
+    padding: 12px 16px;
+    flex-wrap: wrap;
+  }
+
+  .topbar-title {
+    font-size: 14px;
+    width: 100%;
+    margin-bottom: 8px;
+  }
+
+  .topbar-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .role-switcher {
+    gap: 4px;
+  }
+
+  .role-btn {
+    padding: 4px 8px;
+    font-size: 9px;
+  }
+
+  .content {
+    padding: 16px 12px;
+  }
+
+  .alert-banner {
+    padding: 10px 12px;
+    font-size: 10px;
+  }
+
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .kpi-label {
+    font-size: 9px;
+  }
+
+  .kpi-val {
+    font-size: 22px;
+  }
+
+  .kpi-sub {
+    font-size: 8px;
+  }
+
+  .task-row,
+  .my-task-card {
+    padding: 10px;
+  }
+
+  .task-num {
+    font-size: 8px;
+  }
+
+  .task-desc {
+    font-size: 11px;
+  }
+
+  .task-meta {
+    font-size: 9px;
+  }
+
+  .badge {
+    font-size: 9px;
+    padding: 3px 8px;
+  }
+
+  .days-chip {
+    font-size: 9px;
+    padding: 2px 6px;
+  }
+}
+
+@media (max-width: 480px) {
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar {
+    padding: 10px 12px;
+  }
+
+  .topbar-title {
+    font-size: 12px;
+  }
+
+  .role-btn {
+    padding: 3px 6px;
+    font-size: 8px;
+  }
+
+  .content {
+    padding: 12px 8px;
+  }
+
+  .task-list,
+  .meeting-list {
+    gap: 8px;
+  }
+
+  /* Make tables scrollable */
+  .view {
+    overflow-x: auto;
+  }
+
+  table {
+    min-width: 600px;
+    font-size: 10px;
+  }
+
+  /* Compact topbar buttons on mobile */
+  .topbar button {
+    padding: 6px 10px !important;
+    font-size: 11px !important;
+    margin-left: 4px !important;
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+
+  .sb-item:active,
+  .role-btn:active {
+    background: rgba(0, 0, 0, 0.1);
+  }
+
+  .task-row:active {
+    transform: scale(0.99);
+  }
+}

@@ -667,3 +667,226 @@ tbody td {
   color: var(--color-text-secondary);
   margin-top: 2px;
 }
+
+/* ══════════════════════════════════════════════════════════════════════
+   MOBILE RESPONSIVE STYLES
+   ══════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 992px) {
+  .layout {
+    grid-template-columns: 200px 1fr;
+  }
+
+  .sidebar {
+    width: 200px;
+  }
+}
+
+@media (max-width: 768px) {
+  .layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .sidebar {
+    width: 100%;
+    max-height: 50vh;
+    overflow-y: auto;
+  }
+
+  .sb-brand {
+    padding: 14px 16px;
+  }
+
+  .sb-logo {
+    font-size: 13px;
+  }
+
+  .sb-sub {
+    font-size: 8px;
+  }
+
+  .sb-section {
+    padding: 8px 16px;
+    font-size: 8px;
+  }
+
+  .sb-item {
+    padding: 10px 16px;
+    font-size: 12px;
+  }
+
+  .sb-badge {
+    font-size: 8px;
+    padding: 2px 5px;
+  }
+
+  .topbar {
+    padding: 12px 16px;
+    flex-wrap: wrap;
+  }
+
+  .topbar-title {
+    font-size: 15px;
+    width: 100%;
+    margin-bottom: 8px;
+  }
+
+  .topbar-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .user-chip {
+    font-size: 10px;
+    padding: 5px 10px;
+  }
+
+  .main {
+    padding: 16px 12px;
+  }
+
+  .pg-title {
+    font-size: 16px;
+  }
+
+  .pg-sub {
+    font-size: 11px;
+  }
+
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .kpi-val {
+    font-size: 20px;
+  }
+
+  .kpi-label {
+    font-size: 9px;
+  }
+
+  .card {
+    padding: 14px;
+  }
+
+  .card-title {
+    font-size: 13px;
+  }
+
+  .nfi-card,
+  .donor-card,
+  .task-row {
+    padding: 12px;
+    font-size: 11px;
+  }
+
+  .nfi-num,
+  .donor-name {
+    font-size: 12px;
+  }
+
+  .nfi-desc {
+    font-size: 10px;
+  }
+
+  .badge {
+    font-size: 9px;
+    padding: 3px 7px;
+  }
+
+  .btn {
+    padding: 8px 14px;
+    font-size: 11px;
+  }
+
+  .tl-date {
+    font-size: 9px;
+  }
+
+  .tl-text {
+    font-size: 11px;
+  }
+
+  .tl-sub {
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 480px) {
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar {
+    padding: 10px 12px;
+  }
+
+  .topbar-title {
+    font-size: 13px;
+  }
+
+  .main {
+    padding: 12px 8px;
+  }
+
+  .pg-title {
+    font-size: 14px;
+  }
+
+  .card {
+    padding: 12px;
+  }
+
+  .nfi-card,
+  .donor-card,
+  .task-row {
+    padding: 10px;
+    font-size: 10px;
+  }
+
+  .nfi-grid,
+  .donor-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  /* Make tables scrollable */
+  .view {
+    overflow-x: auto;
+  }
+
+  table {
+    min-width: 600px;
+    font-size: 10px;
+  }
+
+  th,
+  td {
+    padding: 6px 8px;
+  }
+
+  /* Sidebar footer buttons stack on mobile */
+  .sidebar-footer button {
+    padding: 8px 16px !important;
+    font-size: 11px !important;
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .sb-item:active {
+    background: rgba(0, 0, 0, 0.05);
+  }
+
+  .nfi-card:active,
+  .donor-card:active,
+  .task-row:active {
+    transform: scale(0.99);
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+}
