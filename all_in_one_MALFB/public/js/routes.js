@@ -82,6 +82,15 @@ const MALFB_ROUTES = {
             description: 'Financial Strategic Intelligence',
             requiresAuth: true,
             department: 'Finance'
+        },
+        LIVESTOCK_MANAGEMENT: {
+            path: '/livestock-management.html',
+            name: 'Livestock Management',
+            display: 'Livestock Management',
+            icon: '🐄',
+            description: 'Livestock breeding, health, and production tracking',
+            requiresAuth: true,
+            department: 'Livestock'
         }
     }
 };
