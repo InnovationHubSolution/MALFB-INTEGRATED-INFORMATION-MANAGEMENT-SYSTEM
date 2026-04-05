@@ -776,3 +776,193 @@ body {
     }
 }
 }
+/* ============================================
+   EDITABLE FIELDS & DATA ENTRY STYLES
+   ============================================ */
+
+.editable {
+    position: relative;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.editable:hover {
+    background: rgba(52, 152, 219, 0.05);
+}
+
+.editable .edit-mode {
+    width: 100%;
+    padding: 4px 6px;
+    border: 2px solid #3498db;
+    border-radius: 3px;
+    font-size: 13px;
+    font-family: inherit;
+}
+
+.editable .edit-mode:focus {
+    outline: none;
+    border-color: #2ecc71;
+    box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.1);
+}
+
+.editable-col {
+    background: rgba(46, 125, 50, 0.03);
+    font-weight: 500;
+}
+
+.btn-export,
+.btn-edit {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-export {
+    background: #16a085;
+    color: white;
+}
+
+.btn-export:hover {
+    background: #138d75;
+    transform: translateY(-1px);
+}
+
+.btn-edit {
+    background: #3498db;
+    color: white;
+}
+
+.btn-edit:hover {
+    background: #2980b9;
+    transform: translateY(-1px);
+}
+
+/* Notification animations */
+@keyframes slideIn {
+    from {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOut {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+}
+
+.notification {
+    animation: slideIn 0.3s ease;
+}
+
+/* Row highlighting */
+.row-admin {
+    background: rgba(149, 165, 166, 0.05);
+}
+
+/* Progress bar in table */
+.progress-bar {
+    position: relative;
+    width: 100%;
+    height: 24px;
+    background: #ecf0f1;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #2ecc71 0%, #27ae60 100%);
+    transition: width 0.3s ease;
+}
+
+.progress-bar span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 11px;
+    font-weight: 600;
+    color: #2c3e50;
+    text-shadow: 0 0 2px rgba(255,255,255,0.8);
+}
+
+/* Status badges */
+.status-badge {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-success {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status-warning {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status-danger {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.status-info {
+    background: #d1ecf1;
+    color: #0c5460;
+}
+
+/* Card header flex layout */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.card-header > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Mobile responsive for edit buttons */
+@media (max-width: 768px) {
+    .btn-export,
+    .btn-edit {
+        padding: 6px 12px;
+        font-size: 11px;
+    }
+    
+    .card-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .card-header > div {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
