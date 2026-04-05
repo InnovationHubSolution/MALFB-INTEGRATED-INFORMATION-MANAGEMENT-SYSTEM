@@ -109,6 +109,18 @@
             margin-bottom: 15px;
         }
 
+        .department-logo {
+            width: 120px;
+            height: 120px;
+            margin-bottom: 15px;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .department-card:hover .department-logo {
+            transform: scale(1.05) rotate(2deg);
+        }
+
         .department-card h3 {
             color: #1C3A4E;
             font-size: 1.1em;
@@ -181,25 +193,25 @@
             <!-- Departments Grid -->
             <div class="departments-grid">
                 <div class="department-card" onclick="selectDepartment('Department of Biosecurity')">
-                    <div class="department-icon">🛡️</div>
+                    <img src="images/logos/biosecurity.svg" alt="Biosecurity Logo" class="department-logo">
                     <h3>Department of</h3>
                     <h3>Biosecurity</h3>
                 </div>
 
                 <div class="department-card" onclick="selectDepartment('Department of Forestry')">
-                    <div class="department-icon">🌲</div>
+                    <img src="images/logos/forestry.svg" alt="Forestry Logo" class="department-logo">
                     <h3>Department of</h3>
                     <h3>Forestry</h3>
                 </div>
 
                 <div class="department-card" onclick="selectDepartment('Department of Agriculture')">
-                    <div class="department-icon">🌾</div>
+                    <img src="images/logos/agriculture.svg" alt="Agriculture Logo" class="department-logo">
                     <h3>Department of</h3>
                     <h3>Agriculture</h3>
                 </div>
 
                 <div class="department-card" onclick="selectDepartment('Department of Livestock')">
-                    <div class="department-icon">🐄</div>
+                    <img src="images/logos/livestock.svg" alt="Livestock Logo" class="department-logo">
                     <h3>Department of</h3>
                     <h3>Livestock</h3>
                 </div>

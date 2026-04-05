@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Circular background -->
+  <circle cx="100" cy="100" r="95" fill="#FFA726" stroke="#E65100" stroke-width="3"/>
+  
+  <!-- Outer text circle - upper half -->
+  <path id="textPath1" d="M 30,100 A 70,70 0 0,1 170,100" fill="none"/>
+  <text font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#1565C0">
+    <textPath href="#textPath1" startOffset="50%" text-anchor="middle">
+      DEPARTEMENT DE LIVESTOCK
+    </textPath>
+  </text>
+  
+  <!-- Outer text circle - lower half -->
+  <path id="textPath2" d="M 170,100 A 70,70 0 0,1 30,100" fill="none"/>
+  <text font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#1565C0">
+    <textPath href="#textPath2" startOffset="50%" text-anchor="middle">
+      VANUATU
+    </textPath>
+  </text>
+  
+  <!-- Cow icon in center -->
+  <g transform="translate(100, 105)">
+    <!-- Body -->
+    <ellipse cx="0" cy="0" rx="30" ry="20" fill="#FFFFFF" stroke="#424242" stroke-width="2"/>
+    
+    <!-- Head -->
+    <ellipse cx="-25" cy="-8" rx="15" ry="12" fill="#FFFFFF" stroke="#424242" stroke-width="2"/>
+    
+    <!-- Spots -->
+    <ellipse cx="-10" cy="-3" rx="6" ry="5" fill="#424242"/>
+    <ellipse cx="8" cy="2" rx="7" ry="6" fill="#424242"/>
+    <ellipse cx="15" cy="-5" rx="5" ry="4" fill="#424242"/>
+    
+    <!-- Legs -->
+    <rect x="-20" y="15" width="4" height="15" fill="#FFFFFF" stroke="#424242" stroke-width="1.5"/>
+    <rect x="-8" y="15" width="4" height="15" fill="#FFFFFF" stroke="#424242" stroke-width="1.5"/>
+    <rect x="5" y="15" width="4" height="15" fill="#FFFFFF" stroke="#424242" stroke-width="1.5"/>
+    <rect x="17" y="15" width="4" height="15" fill="#FFFFFF" stroke="#424242" stroke-width="1.5"/>
+    
+    <!-- Ears -->
+    <ellipse cx="-32" cy="-12" rx="4" ry="6" fill="#FFB74D" stroke="#424242" stroke-width="1"/>
+    <ellipse cx="-18" cy="-12" rx="4" ry="6" fill="#FFB74D" stroke="#424242" stroke-width="1"/>
+    
+    <!-- Eyes -->
+    <circle cx="-28" cy="-8" r="2" fill="#424242"/>
+    
+    <!-- Tail -->
+    <path d="M 28,2 Q 35,5 35,12 L 32,15" stroke="#424242" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

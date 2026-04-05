@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Circular background -->
+  <circle cx="100" cy="100" r="95" fill="#42A5F5" stroke="#0D47A1" stroke-width="3"/>
+  
+  <!-- Outer text circle - upper half -->
+  <path id="textPath1" d="M 30,100 A 70,70 0 0,1 170,100" fill="none"/>
+  <text font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#1565C0">
+    <textPath href="#textPath1" startOffset="50%" text-anchor="middle">
+      DEPARTEMENT DE BIOSÉCURITÉ
+    </textPath>
+  </text>
+  
+  <!-- Outer text circle - lower half -->
+  <path id="textPath2" d="M 170,100 A 70,70 0 0,1 30,100" fill="none"/>
+  <text font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#1565C0">
+    <textPath href="#textPath2" startOffset="50%" text-anchor="middle">
+      VANUATU
+    </textPath>
+  </text>
+  
+  <!-- Shield with biosecurity symbols in center -->
+  <g transform="translate(100, 105)">
+    <!-- Main shield -->
+    <path d="M 0,-35 L -28,-25 L -28,10 Q -28,30 0,40 Q 28,30 28,10 L 28,-25 Z" 
+          fill="#FFFFFF" stroke="#1565C0" stroke-width="3"/>
+    
+    <!-- Inner shield accent -->
+    <path d="M 0,-30 L -23,-22 L -23,8 Q -23,25 0,34 Q 23,25 23,8 L 23,-22 Z" 
+          fill="none" stroke="#1976D2" stroke-width="1.5"/>
+    
+    <!-- Checkmark symbol -->
+    <path d="M -12,0 L -5,10 L 15,-15" stroke="#4CAF50" stroke-width="5" 
+          fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    
+    <!-- DNA helix symbol (left) -->
+    <g transform="translate(-10, -5) scale(0.7)">
+      <circle cx="0" cy="-8" r="3" fill="#FF5722"/>
+      <circle cx="0" cy="0" r="3" fill="#2196F3"/>
+      <circle cx="0" cy="8" r="3" fill="#FF5722"/>
+      <path d="M 0,-8 Q 5,-4 0,0 Q -5,4 0,8" stroke="#1565C0" stroke-width="1.5" fill="none"/>
+    </g>
+    
+    <!-- Leaf symbol (right) -->
+    <g transform="translate(12, -8) scale(0.8)">
+      <path d="M 0,0 Q 8,-5 10,5 Q 5,10 0,8 Z" fill="#4CAF50" stroke="#2E7D32" stroke-width="1"/>
+      <path d="M 0,0 L 8,5" stroke="#2E7D32" stroke-width="0.8"/>
+    </g>
+    
+    <!-- Cross symbol (medical/protection) -->
+    <g transform="translate(10, 12) scale(0.6)">
+      <rect x="-2" y="-6" width="4" height="12" fill="#E53935"/>
+      <rect x="-6" y="-2" width="12" height="4" fill="#E53935"/>
+    </g>
+  </g>
+</svg>
