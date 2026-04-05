@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FSI - MALFB</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <script src="js/routes.js"></script>
+    <script src="js/navigation.js"></script>
+    
+    <div class="main-content">
+        <!-- Navigation and header will be inserted here -->
+    </div>
+
+    <style>
+        .module-placeholder {
+            padding: 40px;
+            text-align: center;
+            color: #666;
+        }
+        .module-placeholder h2 {
+            color: #1C3A4E;
+            margin-bottom: 20px;
+        }
+        .module-placeholder p {
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        .dev-info {
+            background: #F5F7F9;
+            border: 1px solid #D0D8E0;
+            border-radius: 4px;
+            padding: 20px;
+            margin-top: 30px;
+            text-align: left;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .dev-info code {
+            background: #EEE;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+    </style>
+
+    <div class="module-placeholder">
+        <h2>FSI Module</h2>
+        <p>This module is under development.</p>
+        <p>Financial Strategic Intelligence</p>
+        
+        <div class="dev-info">
+            <h3 style="margin-top: 0;">Developer Information</h3>
+            <p><strong>Module ID:</strong> FSI</p>
+            <p><strong>Route:</strong> <code>/fsi.html</code></p>
+            <p><strong>Department:</strong> Finance</p>
+            <p><strong>Status:</strong> Planning</p>
+            <p><strong>Description:</strong> Financial Strategic Intelligence module for analyzing and reporting financial data</p>
+            <p style="margin-top: 20px; font-style: italic;">To implement this module, add your HTML content to this file or replace with your implementation.</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeModuleNavigation('FSI', {
+                requiresAuth: true,
+                showLogout: true
+            });
+        });
+    </script>
+</body>
+</html>

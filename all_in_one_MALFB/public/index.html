@@ -25,47 +25,7 @@
 
             <!-- Modules Grid -->
             <div class="modules-grid">
-                <!-- Module 1: NFI Inventory -->
-                <div class="module-card" onclick="redirectToLogin('NFI Inventory')">
-                    <div class="module-icon">📦</div>
-                    <h4>NFI Inventory</h4>
-                    <p>Manage and track inventory items</p>
-                </div>
-
-                <!-- Module 2: Procurement -->
-                <div class="module-card" onclick="redirectToLogin('Procurement')">
-                    <div class="module-icon">🛒</div>
-                    <h4>Procurement</h4>
-                    <p>Handle procurement requests and orders</p>
-                </div>
-
-                <!-- Module 3: Project Management -->
-                <div class="module-card" onclick="redirectToLogin('Project Management')">
-                    <div class="module-icon">📊</div>
-                    <h4>Project Management</h4>
-                    <p>Track projects and milestones</p>
-                </div>
-
-                <!-- Module 4: Executive Tasks -->
-                <div class="module-card" onclick="redirectToLogin('Executive Tasks')">
-                    <div class="module-icon">⚡</div>
-                    <h4>Executive Tasks</h4>
-                    <p>Manage executive-level tasks</p>
-                </div>
-
-                <!-- Module 5: Annual Business Plan Tracker -->
-                <div class="module-card" onclick="redirectToLogin('Annual Business Plan Tracker')">
-                    <div class="module-icon">📈</div>
-                    <h4>Annual Business Plan Tracker</h4>
-                    <p>Track business plan progress</p>
-                </div>
-
-                <!-- Module 6: FSI -->
-                <div class="module-card" onclick="redirectToLogin('FSI')">
-                    <div class="module-icon">💼</div>
-                    <h4>FSI</h4>
-                    <p>Financial Strategic Intelligence</p>
-                </div>
+                <!-- Modules will be populated dynamically by app.js -->
             </div>
         </div>
 
@@ -75,6 +35,9 @@
         </footer>
     </div>
 
+    <!-- Include routing configuration first -->
+    <script src="js/routes.js"></script>
+    <!-- Then include app script -->
     <script src="js/app.js"></script>
 </body>
 

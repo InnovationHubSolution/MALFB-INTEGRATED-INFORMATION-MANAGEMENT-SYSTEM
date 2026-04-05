@@ -7,8 +7,11 @@ document.addEventListener('DOMContentLoaded', function () {
     // Display the selected module name
     const selectedModule = sessionStorage.getItem('selectedModule');
     const moduleNameDisplay = document.getElementById('moduleNameDisplay');
+    const moduleInfo = getModuleRoute(selectedModule);
 
-    if (selectedModule) {
+    if (moduleInfo) {
+        moduleNameDisplay.textContent = moduleInfo.display;
+    } else if (selectedModule) {
         moduleNameDisplay.textContent = selectedModule;
     } else {
         moduleNameDisplay.textContent = 'Unknown Module';
@@ -63,24 +66,17 @@ document.addEventListener('DOMContentLoaded', function () {
             sessionStorage.setItem('userEmail', email);
             sessionStorage.setItem('loginTime', new Date().toISOString());
 
-            // Redirect to appropriate module
-            const module = sessionStorage.getItem('selectedModule') || 'Project Management';
-            let redirectUrl = '/project-management.html'; // Default
-
-            // Map module names to URLs
-            const moduleRoutes = {
-                'Project Management': '/project-management.html',
-                'NFI Inventory': '/nfi-inventory.html',
-                'NFI Management System': '/nfi-management-system.html',
-                'Procurement': '/procurement.html',
-                'Executive Tasks': '/executive-tasks.html',
-                'MALFB Executive Todo': '/malfb-executive-todo.html',
-                'Annual Business Plan Tracker': '/annual-business-plan.html',
-                'FSI': '/fsi.html'
-            };
-
-            redirectUrl = moduleRoutes[module] || '/project-management.html';
-            window.location.href = redirectUrl;
+            // Get selected module and navigate
+            const selectedModuleName = sessionStorage.getItem('selectedModule') || 'Project Management';
+            const moduleRoute = getModuleRoute(selectedModuleName);
+            
+            if (moduleRoute) {
+                window.location.href = moduleRoute.path;
+            } else {
+                // Fallback to default module
+                console.warn(`Module route not found for: ${selectedModuleName}`);
+                window.location.href = MALFB_ROUTES.MODULES.PROJECT_MANAGEMENT.path;
+            }
 
             // Reset form
             loginForm.reset();
@@ -121,14 +117,14 @@ document.addEventListener('DOMContentLoaded', function () {
     togglePasswordBtn.style.cursor = 'pointer';
     togglePasswordBtn.style.fontSize = '1.2rem';
 
-    // Only add toggle if we're using newer browsers
-    // Uncommenting the following will add a password toggle button
+    // Password toggle can be enabled by uncommenting below
     /*
     const passwordGroup = passwordInput.parentElement;
     passwordGroup.style.position = 'relative';
     passwordGroup.appendChild(togglePasswordBtn);
 
-    togglePasswordBtn.addEventListener('click', function() {
+    togglePasswordBtn.addEventListener('click', function(e) {
+        e.preventDefault();
         if (passwordInput.type === 'password') {
             passwordInput.type = 'text';
             togglePasswordBtn.textContent = '🙈';
