@@ -47,15 +47,6 @@ const MALFB_ROUTES = {
             requiresAuth: true,
             department: 'Operations'
         },
-        NFI_INVENTORY: {
-            path: '/nfi-inventory.html',
-            name: 'NFI Inventory',
-            display: 'NFI Inventory',
-            icon: '📦',
-            description: 'Manage and track inventory items',
-            requiresAuth: true,
-            department: 'Supply Chain'
-        },
         NFI_MANAGEMENT_SYSTEM: {
             path: '/nfi-management-system.html',
             name: 'NFI Management System',
@@ -73,15 +64,6 @@ const MALFB_ROUTES = {
             description: 'Track business plan progress',
             requiresAuth: true,
             department: 'Planning'
-        },
-        EXECUTIVE_TASKS: {
-            path: '/executive-tasks.html',
-            name: 'Executive Tasks',
-            display: 'Executive Tasks',
-            icon: '⚡',
-            description: 'Manage executive-level tasks',
-            requiresAuth: true,
-            department: 'Executive'
         },
         MALFB_EXECUTIVE_TODO: {
             path: '/malfb-executive-todo.html',
