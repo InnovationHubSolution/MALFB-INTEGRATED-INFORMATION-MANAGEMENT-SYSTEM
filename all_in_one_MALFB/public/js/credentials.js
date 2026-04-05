@@ -280,10 +280,20 @@ function getUsers() {
 
 /**
  * Save the user list to localStorage (System Admin only).
+ * Syncs across tabs/windows via MALFB_DATA.
  * @param {Array} users
  */
 function saveUsers(users) {
-    localStorage.setItem('malfb_users', JSON.stringify({ _version: USERS_STORE_VERSION, users: users }));
+    const data = { _version: USERS_STORE_VERSION, users: users };
+    localStorage.setItem('malfb_users', JSON.stringify(data));
+    
+    // Sync to MALFB_DATA for cross-tab communication
+    if (window.MALFB_DATA) {
+        window.MALFB_DATA.set('malfb_users_data', data, {
+            module: 'Admin',
+            user: sessionStorage.getItem('userName') || 'System'
+        });
+    }
 }
 
 /**
