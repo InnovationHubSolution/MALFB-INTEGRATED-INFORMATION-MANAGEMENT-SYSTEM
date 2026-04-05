@@ -4,109 +4,78 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ICMTSL Kava Coop - Cooperative Management System</title>
-    <link rel="stylesheet" href="/css/style.css">
+    <title>MALFB - Integrated Information Management System</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
-    <!-- Navigation Bar -->
-    <nav>
-        <div class="navbar-container">
-            <a href="/" class="navbar-brand">
-                <span>🥥</span>
-                <span>ICMTSL Kava Coop</span>
-            </a>
-            <div class="navbar-links">
-                <a href="#features">Features</a>
-                <a href="#download">Download</a>
-                <a href="#about">About</a>
-            </div>
-            <a href="#download" class="download-btn">
-                <span>📥</span>
-                <span>Download APK</span>
-            </a>
-        </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-content">
-            <h1>Kava Coop Management System</h1>
-            <p>Streamline your cooperative's operations with our comprehensive mobile and web application.</p>
-            <div class="hero-buttons">
-                <a href="#download" class="btn btn-primary">
-                    <span>📥</span>
-                    <span>Download APK</span>
-                </a>
-                <a href="#features" class="btn btn-secondary">Learn More</a>
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header">
+            <div class="header-content">
+                <h1 class="logo">MALFB</h1>
+                <h2 class="title">Integrated Information Management System</h2>
+                <p class="subtitle">Developer Guide · Complete Technical Reference</p>
             </div>
         </div>
-    </section>
 
-    <!-- Features Section -->
-    <section class="features" id="features">
-        <div class="features-container">
-            <h2>Key Features</h2>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <h3>💰 Payment Management</h3>
-                    <p>Track member payments, balances, and transaction history with ease.</p>
+        <!-- Main Content -->
+        <div class="main-content">
+            <h3 class="modules-heading">Select a Module</h3>
+
+            <!-- Modules Grid -->
+            <div class="modules-grid">
+                <!-- Module 1: NFI Inventory -->
+                <div class="module-card" onclick="redirectToLogin('NFI Inventory')">
+                    <div class="module-icon">📦</div>
+                    <h4>NFI Inventory</h4>
+                    <p>Manage and track inventory items</p>
                 </div>
-                <div class="feature-card">
-                    <h3>📊 Sales Tracking</h3>
-                    <p>Record kava consumption and daily sales data in real-time.</p>
+
+                <!-- Module 2: Procurement -->
+                <div class="module-card" onclick="redirectToLogin('Procurement')">
+                    <div class="module-icon">🛒</div>
+                    <h4>Procurement</h4>
+                    <p>Handle procurement requests and orders</p>
                 </div>
-                <div class="feature-card">
-                    <h3>👥 Member Management</h3>
-                    <p>Manage member profiles, contact information, and account details.</p>
+
+                <!-- Module 3: Project Management -->
+                <div class="module-card" onclick="redirectToLogin('Project Management')">
+                    <div class="module-icon">📊</div>
+                    <h4>Project Management</h4>
+                    <p>Track projects and milestones</p>
                 </div>
-                <div class="feature-card">
-                    <h3>🔄 Sync & Backup</h3>
-                    <p>Automatic backup and sync capabilities across devices.</p>
+
+                <!-- Module 4: Executive Tasks -->
+                <div class="module-card" onclick="redirectToLogin('Executive Tasks')">
+                    <div class="module-icon">⚡</div>
+                    <h4>Executive Tasks</h4>
+                    <p>Manage executive-level tasks</p>
                 </div>
-                <div class="feature-card">
-                    <h3>📈 Reports</h3>
-                    <p>Generate comprehensive reports on transactions and member activity.</p>
+
+                <!-- Module 5: Annual Business Plan Tracker -->
+                <div class="module-card" onclick="redirectToLogin('Annual Business Plan Tracker')">
+                    <div class="module-icon">📈</div>
+                    <h4>Annual Business Plan Tracker</h4>
+                    <p>Track business plan progress</p>
                 </div>
-                <div class="feature-card">
-                    <h3>🔐 Secure Access</h3>
-                    <p>PIN-protected access ensures your data stays safe and secure.</p>
+
+                <!-- Module 6: FSI -->
+                <div class="module-card" onclick="redirectToLogin('FSI')">
+                    <div class="module-icon">💼</div>
+                    <h4>FSI</h4>
+                    <p>Financial Strategic Intelligence</p>
                 </div>
             </div>
         </div>
-    </section>
 
-    <!-- Download Section -->
-    <section class="download-section" id="download">
-        <div class="download-section-content">
-            <h2>Ready to Get Started?</h2>
-            <p>Download the ICMTSL Kava Coop app now and start managing your cooperative efficiently.</p>
-            <a href="/downloads/kava_app.apk" class="download-link">
-                <span>📥</span>
-                <span>Download APK</span>
-            </a>
-            <p style="margin-top: 1.5rem; font-size: 0.9rem; opacity: 0.7;">
-                Available for Android devices. iOS version coming soon.
-            </p>
-        </div>
-    </section>
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 MALFB - Integrated Information Management System. All rights reserved.</p>
+        </footer>
+    </div>
 
-    <!-- About Section -->
-    <section style="padding: 4rem 2rem; max-width: 1200px; margin: 0 auto;" id="about">
-        <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 2rem; color: #5A6B3D;">About ICMTSL Kava Coop
-        </h2>
-        <p style="text-align: center; color: #666; font-size: 1.1rem; line-height: 1.8;">
-            ICMTSL Kava Coop is a modern cooperative management system designed specifically for kava cooperatives.
-            Our application helps streamline operations, track transactions, and manage members efficiently.
-            Built with simplicity and reliability in mind, our system works seamlessly whether you're connected to the
-            internet or not.
-        </p>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <p>&copy; 2024-2025 ICMTSL Kava Coop. All rights reserved.</p>
-    </footer>
+    <script src="js/app.js"></script>
 </body>
 
 </html>
