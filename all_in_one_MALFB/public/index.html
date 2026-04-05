@@ -72,13 +72,20 @@
             display: flex;
             align-items: center;
             gap: 14px;
+            background: transparent;
         }
 
         .top-bar-brand img {
-            height: 42px;
+            height: 55px;
             width: auto;
             object-fit: contain;
             opacity: 1;
+            background: transparent;
+            border-radius: 0;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+            /* Remove circular background by clipping to inner content */
+            clip-path: circle(40% at 50% 50%);
+            transform: scale(1.6);
         }
 
         .top-bar-brand-text h2 {
