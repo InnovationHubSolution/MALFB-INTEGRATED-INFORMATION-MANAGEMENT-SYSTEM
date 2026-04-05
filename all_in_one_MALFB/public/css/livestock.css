@@ -3,10 +3,14 @@
    ======================================== */
 
 :root {
-    --livestock-primary: #8B6F47;      /* Brown/Tan */
-    --livestock-secondary: #A0826D;    /* Medium Brown */
-    --livestock-light: #D2B48C;        /* Light Tan */
-    --livestock-darker: #654321;       /* Dark Brown */
+    --livestock-primary: #8B6F47;
+    /* Brown/Tan */
+    --livestock-secondary: #A0826D;
+    /* Medium Brown */
+    --livestock-light: #D2B48C;
+    /* Light Tan */
+    --livestock-darker: #654321;
+    /* Dark Brown */
     --cattle-color: #8B6F47;
     --sheep-color: #A9A9A9;
     --goat-color: #9F8C6E;
@@ -60,7 +64,7 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background-image: 
+    background-image:
         repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(139, 111, 71, 0.03) 35px, rgba(139, 111, 71, 0.03) 70px);
     pointer-events: none;
 }
@@ -207,9 +211,12 @@
 /* ========== ANIMATIONS ========== */
 
 @keyframes gentle-pulse {
-    0%, 100% {
+
+    0%,
+    100% {
         transform: scale(1);
     }
+
     50% {
         transform: scale(1.05);
     }
@@ -364,7 +371,8 @@
         justify-content: space-between;
     }
 
-    .btn-dashboard, .btn-logout {
+    .btn-dashboard,
+    .btn-logout {
         padding: 6px 12px;
         font-size: 12px;
     }
@@ -415,7 +423,8 @@
         font-size: 13px;
     }
 
-    .btn-dashboard, .btn-logout {
+    .btn-dashboard,
+    .btn-logout {
         padding: 5px 10px;
         font-size: 11px;
     }
@@ -464,6 +473,7 @@
 
 /* Touch device optimizations */
 @media (hover: none) and (pointer: coarse) {
+
     .btn-dashboard:hover,
     .btn-logout:hover,
     .livestock-card:hover {

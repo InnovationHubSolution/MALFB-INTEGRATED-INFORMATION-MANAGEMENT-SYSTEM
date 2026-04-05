@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,10 +8,11 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/livestock.css">
 </head>
+
 <body>
     <script src="js/routes.js"></script>
     <script src="js/navigation.js"></script>
-    
+
     <div class="main-content">
         <!-- Navigation and header will be inserted here -->
 
@@ -21,7 +23,7 @@
                 align-items: center;
                 padding: 15px 30px;
                 background: #fff;
-                box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
                 margin-bottom: 20px;
             }
 
@@ -129,12 +131,13 @@
             <p><strong>Department:</strong> Livestock</p>
             <p><strong>Route:</strong> <code>/livestock-management.html</code></p>
             <p><strong>Status:</strong> Development Ready</p>
-            <p style="margin-top: 20px; font-style: italic;">This module tracks livestock breeding, health records, production metrics, and veterinary services across all livestock types managed by MALFB.</p>
+            <p style="margin-top: 20px; font-style: italic;">This module tracks livestock breeding, health records,
+                production metrics, and veterinary services across all livestock types managed by MALFB.</p>
         </div>
     </div>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             initializeModuleNavigation('Livestock Management', {
                 requiresAuth: true,
                 showLogout: true
@@ -142,7 +145,7 @@
 
             // Add click handlers to livestock cards
             document.querySelectorAll('.livestock-card').forEach(card => {
-                card.addEventListener('click', function() {
+                card.addEventListener('click', function () {
                     const category = this.querySelector('h3').textContent;
                     console.log('Selected livestock category:', category);
                 });
@@ -150,4 +153,5 @@
         });
     </script>
 </body>
+
 </html>

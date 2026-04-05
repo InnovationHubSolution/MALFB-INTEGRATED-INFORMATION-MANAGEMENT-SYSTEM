@@ -1,0 +1,782 @@
+{
+    "year": 2026,
+    "totalBudget": 2088861842,
+    "description": "MALFB Annual Business Plan 2026 - Approved Budget Allocation",
+    "departments": {
+        "corporate": {
+            "name": "MALFB Corporate Services Unit",
+            "code": "71",
+            "budget": 311381525,
+            "director": "Corporate Services Director",
+            "subPrograms": [
+                {
+                    "code": "71A",
+                    "name": "Administration and Payroll",
+                    "program": "MAA",
+                    "budget": 100014406,
+                    "adminBudget": 24508048,
+                    "payrollBudget": 75506358,
+                    "kpis": [
+                        {
+                            "indicator": "Quarterly Financial Reports",
+                            "annualTarget": "4 reports",
+                            "q1Target": "1 report",
+                            "q1Actual": "",
+                            "q2Target": "1 report",
+                            "q2Actual": "",
+                            "q3Target": "1 report",
+                            "q3Actual": "",
+                            "q4Target": "1 report",
+                            "q4Actual": ""
+                        }
+                    ]
+                },
+                {
+                    "code": "71C",
+                    "name": "Industrial Hemp and Medicinal Cannabis",
+                    "program": "MAB",
+                    "budget": 10000000,
+                    "kpis": [
+                        {
+                            "indicator": "Compliance Reports",
+                            "annualTarget": "1 report",
+                            "q1Target": "0.25",
+                            "q1Actual": "",
+                            "q2Target": "0.25",
+                            "q2Actual": "",
+                            "q3Target": "0.25",
+                            "q3Actual": "",
+                            "q4Target": "0.25",
+                            "q4Actual": ""
+                        }
+                    ]
+                },
+                {
+                    "code": "71D",
+                    "name": "Strengthen Resilience in Agriculture",
+                    "program": "MAC",
+                    "budget": 10000000,
+                    "kpis": [
+                        {
+                            "indicator": "Quarterly Progress Reports",
+                            "annualTarget": "4 reports",
+                            "q1Target": "1",
+                            "q1Actual": "",
+                            "q2Target": "1",
+                            "q2Actual": "",
+                            "q3Target": "1",
+                            "q3Actual": "",
+                            "q4Target": "1",
+                            "q4Actual": ""
+                        }
+                    ]
+                },
+                {
+                    "code": "71F",
+                    "name": "CODEX",
+                    "program": "MAD",
+                    "budget": 6200000,
+                    "kpis": [
+                        {
+                            "indicator": "CODEX Compliance Reports",
+                            "annualTarget": "1 report",
+                            "q1Target": "Planning",
+                            "q1Actual": "",
+                            "q2Target": "0.5",
+                            "q2Actual": "",
+                            "q3Target": "0.5",
+                            "q3Actual": "",
+                            "q4Target": "Review",
+                            "q4Actual": ""
+                        }
+                    ]
+                },
+                {
+                    "code": "71V",
+                    "name": "Policy & Planning, Monitoring & Evaluation",
+                    "program": "MAH",
+                    "budget": 32000000,
+                    "kpis": [
+                        {
+                            "indicator": "Annual Budget Narratives",
+                            "annualTarget": "1",
+                            "q1Target": "Draft",
+                            "q1Actual": "",
+                            "q2Target": "Review",
+                            "q2Actual": "",
+                            "q3Target": "Finalize",
+                            "q3Actual": "",
+                            "q4Target": "Submit",
+                            "q4Actual": ""
+                        }
+                    ]
+                },
+                {
+                    "code": "71U",
+                    "name": "Capacity Building",
+                    "program": "MAH",
+                    "budget": 25000000,
+                    "kpis": [
+                        {
+                            "indicator": "Training Programs Conducted",
+                            "annualTarget": "12",
+                            "q1Target": "3",
+                            "q1Actual": "",
+                            "q2Target": "3",
+                            "q2Actual": "",
+                            "q3Target": "3",
+                            "q3Actual": "",
+                            "q4Target": "3",
+                            "q4Actual": ""
+                        }
+                    ]
+                },
+                {
+                    "code": "71X",
+                    "name": "Asset Management",
+                    "program": "MAH",
+                    "budget": 65000000,
+                    "kpis": [
+                        {
+                            "indicator": "Asset Register Updates",
+                            "annualTarget": "4",
+                            "q1Target": "1",
+                            "q1Actual": "",
+                            "q2Target": "1",
+                            "q2Actual": "",
+                            "q3Target": "1",
+                            "q3Actual": "",
+                            "q4Target": "1",
+                            "q4Actual": ""
+                        }
+                    ]
+                },
+                {
+                    "code": "71E",
+                    "name": "Vanuatu Primary Producers Authority",
+                    "program": "MAA",
+                    "budget": 63167119,
+                    "kpis": [
+                        {
+                            "indicator": "Producer Registrations",
+                            "annualTarget": "500",
+                            "q1Target": "125",
+                            "q1Actual": "",
+                            "q2Target": "125",
+                            "q2Actual": "",
+                            "q3Target": "125",
+                            "q3Actual": "",
+                            "q4Target": "125",
+                            "q4Actual": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        "dard": {
+            "name": "Department of Agriculture and Rural Development",
+            "code": "47",
+            "budget": 532946000,
+            "director": "DARD Director",
+            "subPrograms": [
+                {
+                    "code": "47A",
+                    "name": "Administration and Payroll",
+                    "program": "MAA & MAH",
+                    "budget": 313475946,
+                    "kpis": []
+                },
+                {
+                    "code": "47B",
+                    "name": "Kava Development",
+                    "program": "MAB",
+                    "budget": 40000000,
+                    "kpis": [
+                        {
+                            "indicator": "Farmers Trained",
+                            "annualTarget": "50",
+                            "q1Target": "10",
+                            "q1Actual": "",
+                            "q2Target": "15",
+                            "q2Actual": "",
+                            "q3Target": "15",
+                            "q3Actual": "",
+                            "q4Target": "10",
+                            "q4Actual": ""
+                        },
+                        {
+                            "indicator": "Hectares Under Cultivation",
+                            "annualTarget": "100 ha",
+                            "q1Target": "20 ha",
+                            "q1Actual": "",
+                            "q2Target": "30 ha",
+                            "q2Actual": "",
+                            "q3Target": "30 ha",
+                            "q3Actual": "",
+                            "q4Target": "20 ha",
+                            "q4Actual": ""
+                        }
+                    ]
+                },
+                {
+                    "code": "47C",
+                    "name": "Coconut Development",
+                    "program": "MAB",
+                    "budget": 17000000,
+                    "kpis": [
+                        {
+                            "indicator": "Coconut Seedlings Distributed",
+                            "annualTarget": "15000",
+                            "q1Target": "3000",
+                            "q1Actual": "",
+                            "q2Target": "4000",
+                            "q2Actual": "",
+                            "q3Target": "4000",
+                            "q3Actual": "",
+                            "q4Target": "4000",
+                            "q4Actual": ""
+                        }
+                    ]
+                },
+                {
+                    "code": "47D",
+                    "name": "Cacao Development",
+                    "program": "MAB",
+                    "budget": 15000000,
+                    "kpis": [
+                        {
+                            "indicator": "Cacao Farmers Supported",
+                            "annualTarget": "30",
+                            "q1Target": "5",
+                            "q1Actual": "",
+                            "q2Target": "10",
+                            "q2Actual": "",
+                            "q3Target": "10",
+                            "q3Actual": "",
+                            "q4Target": "5",
+                            "q4Actual": ""
+                        }
+                    ]
+                },
+                {
+                    "code": "47E",
+                    "name": "Coffee Development",
+                    "program": "MAB",
+                    "budget": 12000000,
+                    "kpis": [
+                        {
+                            "indicator": "Coffee Farmers Trained",
+                            "annualTarget": "40",
+                            "q1Target": "8",
+                            "q1Actual": "",
+                            "q2Target": "12",
+                            "q2Actual": "",
+                            "q3Target": "12",
+                            "q3Actual": "",
+                            "q4Target": "8",
+                            "q4Actual": ""
+                        }
+                    ]
+                },
+                {
+                    "code": "47F",
+                    "name": "Spices Development",
+                    "program": "MAB",
+                    "budget": 10000000,
+                    "kpis": [
+                        {
+                            "indicator": "Spice Varieties Promoted",
+                            "annualTarget": "5",
+                            "q1Target": "1",
+                            "q1Actual": "",
+                            "q2Target": "2",
+                            "q2Actual": "",
+                            "q3Target": "1",
+                            "q3Actual": "",
+                            "q4Target": "1",
+                            "q4Actual": ""
+                        }
+                    ]
+                },
+                {
+                    "code": "47I",
+                    "name": "Fruits Development",
+                    "program": "MAC",
+                    "budget": 18000000,
+                    "kpis": [
+                        {
+                            "indicator": "Fruit Tree Seedlings Distributed",
+                            "annualTarget": "10000",
+                            "q1Target": "2000",
+                            "q1Actual": "",
+                            "q2Target": "3000",
+                            "q2Actual": "",
+                            "q3Target": "3000",
+                            "q3Actual": "",
+                            "q4Target": "2000",
+                            "q4Actual": ""
+                        }
+                    ]
+                },
+                {
+                    "code": "47M",
+                    "name": "Root Crops Development",
+                    "program": "MAC",
+                    "budget": 20000000,
+                    "kpis": [
+                        {
+                            "indicator": "Root Crop Farmers Assisted",
+                            "annualTarget": "100",
+                            "q1Target": "20",
+                            "q1Actual": "",
+                            "q2Target": "30",
+                            "q2Actual": "",
+                            "q3Target": "30",
+                            "q3Actual": "",
+                            "q4Target": "20",
+                            "q4Actual": ""
+                        }
+                    ]
+                },
+                {
+                    "code": "47N",
+                    "name": "Vegetables Development",
+                    "program": "MAC",
+                    "budget": 22000000,
+                    "kpis": [
+                        {
+                            "indicator": "Vegetable Farms Established",
+                            "annualTarget": "25",
+                            "q1Target": "5",
+                            "q1Actual": "",
+                            "q2Target": "8",
+                            "q2Actual": "",
+                            "q3Target": "8",
+                            "q3Actual": "",
+                            "q4Target": "4",
+                            "q4Actual": ""
+                        }
+                    ]
+                },
+                {
+                    "code": "47P",
+                    "name": "Aelan Kakae Promotion",
+                    "program": "MAC",
+                    "budget": 15000000,
+                    "kpis": [
+                        {
+                            "indicator": "Aelan Kakae Events Organized",
+                            "annualTarget": "8",
+                            "q1Target": "2",
+                            "q1Actual": "",
+                            "q2Target": "2",
+                            "q2Actual": "",
+                            "q3Target": "2",
+                            "q3Actual": "",
+                            "q4Target": "2",
+                            "q4Actual": ""
+                        }
+                    ]
+                },
+                {
+                    "code": "47Q",
+                    "name": "Product Standards",
+                    "program": "MAD",
+                    "budget": 25000000,
+                    "kpis": [
+                        {
+                            "indicator": "Product Certifications Issued",
+                            "annualTarget": "50",
+                            "q1Target": "10",
+                            "q1Actual": "",
+                            "q2Target": "15",
+                            "q2Actual": "",
+                            "q3Target": "15",
+                            "q3Actual": "",
+                            "q4Target": "10",
+                            "q4Actual": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        "livestock": {
+            "name": "Department of Livestock",
+            "code": "89",
+            "budget": 420000000,
+            "director": "Livestock Director",
+            "subPrograms": [
+                {
+                    "code": "89A",
+                    "name": "Administration and Payroll",
+                    "program": "MAA & MAH",
+                    "budget": 180000000,
+                    "kpis": []
+                },
+                {
+                    "code": "89B",
+                    "name": "Cattle Development Program",
+                    "program": "MAB",
+                    "budget": 80000000,
+                    "kpis": [
+                        {
+                            "indicator": "Cattle Breeding Programs (Islands)",
+                            "annualTarget": "6 islands",
+                            "q1Target": "Planning 6",
+                            "q1Actual": "",
+                            "q2Target": "Implementation 4",
+                            "q2Actual": "",
+                            "q3Target": "Implementation 2",
+                            "q3Actual": "",
+                            "q4Target": "Monitoring 6",
+                            "q4Actual": ""
+                        }
+                    ]
+                },
+                {
+                    "code": "89E",
+                    "name": "Apiculture Development Program",
+                    "program": "MAB",
+                    "budget": 15000000,
+                    "kpis": [
+                        {
+                            "indicator": "Beekeepers Trained",
+                            "annualTarget": "30",
+                            "q1Target": "5",
+                            "q1Actual": "",
+                            "q2Target": "10",
+                            "q2Actual": "",
+                            "q3Target": "10",
+                            "q3Actual": "",
+                            "q4Target": "5",
+                            "q4Actual": ""
+                        }
+                    ]
+                },
+                {
+                    "code": "89C",
+                    "name": "Small Ruminant Development",
+                    "program": "MAC",
+                    "budget": 35000000,
+                    "kpis": [
+                        {
+                            "indicator": "Goat/Sheep Farms Supported",
+                            "annualTarget": "20",
+                            "q1Target": "3",
+                            "q1Actual": "",
+                            "q2Target": "6",
+                            "q2Actual": "",
+                            "q3Target": "6",
+                            "q3Actual": "",
+                            "q4Target": "5",
+                            "q4Actual": ""
+                        }
+                    ]
+                },
+                {
+                    "code": "89J",
+                    "name": "Poultry Development",
+                    "program": "MAC",
+                    "budget": 40000000,
+                    "kpis": [
+                        {
+                            "indicator": "Poultry Sites Established",
+                            "annualTarget": "12",
+                            "q1Target": "2",
+                            "q1Actual": "",
+                            "q2Target": "4",
+                            "q2Actual": "",
+                            "q3Target": "4",
+                            "q3Actual": "",
+                            "q4Target": "2",
+                            "q4Actual": ""
+                        }
+                    ]
+                },
+                {
+                    "code": "89K",
+                    "name": "Pig Development",
+                    "program": "MAC",
+                    "budget": 30000000,
+                    "kpis": [
+                        {
+                            "indicator": "Pig Farmers Assisted",
+                            "annualTarget": "40",
+                            "q1Target": "8",
+                            "q1Actual": "",
+                            "q2Target": "12",
+                            "q2Actual": "",
+                            "q3Target": "12",
+                            "q3Actual": "",
+                            "q4Target": "8",
+                            "q4Actual": ""
+                        }
+                    ]
+                },
+                {
+                    "code": "89P",
+                    "name": "Local Food Promotion",
+                    "program": "MAC",
+                    "budget": 20000000,
+                    "kpis": [
+                        {
+                            "indicator": "Local Food Markets Supported",
+                            "annualTarget": "10",
+                            "q1Target": "2",
+                            "q1Actual": "",
+                            "q2Target": "3",
+                            "q2Actual": "",
+                            "q3Target": "3",
+                            "q3Actual": "",
+                            "q4Target": "2",
+                            "q4Actual": ""
+                        }
+                    ]
+                },
+                {
+                    "code": "89Q",
+                    "name": "Product Standards",
+                    "program": "MAD",
+                    "budget": 20000000,
+                    "kpis": [
+                        {
+                            "indicator": "Livestock Product Certifications",
+                            "annualTarget": "30",
+                            "q1Target": "5",
+                            "q1Actual": "",
+                            "q2Target": "10",
+                            "q2Actual": "",
+                            "q3Target": "10",
+                            "q3Actual": "",
+                            "q4Target": "5",
+                            "q4Actual": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        "forests": {
+            "name": "Department of Forests",
+            "code": "72",
+            "budget": 480000000,
+            "director": "Forests Director",
+            "subPrograms": [
+                {
+                    "code": "72C",
+                    "name": "Commercial Timber Tree Development",
+                    "program": "MAB",
+                    "budget": 120000000,
+                    "kpis": [
+                        {
+                            "indicator": "Commercial Timber Farmers Supported",
+                            "annualTarget": "15",
+                            "q1Target": "2",
+                            "q1Actual": "",
+                            "q2Target": "5",
+                            "q2Actual": "",
+                            "q3Target": "5",
+                            "q3Actual": "",
+                            "q4Target": "3",
+                            "q4Actual": ""
+                        }
+                    ]
+                },
+                {
+                    "code": "72K",
+                    "name": "Sandalwood Development",
+                    "program": "MAB",
+                    "budget": 90000000,
+                    "kpis": [
+                        {
+                            "indicator": "Sandalwood Plantations Established",
+                            "annualTarget": "10",
+                            "q1Target": "1",
+                            "q1Actual": "",
+                            "q2Target": "3",
+                            "q2Actual": "",
+                            "q3Target": "4",
+                            "q3Actual": "",
+                            "q4Target": "2",
+                            "q4Actual": ""
+                        }
+                    ]
+                },
+                {
+                    "code": "72L",
+                    "name": "Non-Timber Forest Product Development",
+                    "program": "MAB",
+                    "budget": 70000000,
+                    "kpis": [
+                        {
+                            "indicator": "NTFP Enterprises Supported",
+                            "annualTarget": "20",
+                            "q1Target": "3",
+                            "q1Actual": "",
+                            "q2Target": "6",
+                            "q2Actual": "",
+                            "q3Target": "7",
+                            "q3Actual": "",
+                            "q4Target": "4",
+                            "q4Actual": ""
+                        }
+                    ]
+                },
+                {
+                    "code": "72Q",
+                    "name": "Product Development",
+                    "program": "MAC",
+                    "budget": 50000000,
+                    "kpis": [
+                        {
+                            "indicator": "Forest Products Developed",
+                            "annualTarget": "8",
+                            "q1Target": "1",
+                            "q1Actual": "",
+                            "q2Target": "3",
+                            "q2Actual": "",
+                            "q3Target": "3",
+                            "q3Actual": "",
+                            "q4Target": "1",
+                            "q4Actual": ""
+                        }
+                    ]
+                },
+                {
+                    "code": "72B",
+                    "name": "Forest Landscape Restoration (FLR)",
+                    "program": "MAE",
+                    "budget": 80000000,
+                    "kpis": [
+                        {
+                            "indicator": "Hectares Restored",
+                            "annualTarget": "500 ha",
+                            "q1Target": "Planning",
+                            "q1Actual": "",
+                            "q2Target": "150 ha",
+                            "q2Actual": "",
+                            "q3Target": "200 ha",
+                            "q3Actual": "",
+                            "q4Target": "150 ha",
+                            "q4Actual": ""
+                        }
+                    ]
+                },
+                {
+                    "code": "72H",
+                    "name": "Forest Conservation and Protection",
+                    "program": "MAE",
+                    "budget": 50000000,
+                    "kpis": [
+                        {
+                            "indicator": "Protected Forest Sites",
+                            "annualTarget": "5",
+                            "q1Target": "Planning",
+                            "q1Actual": "",
+                            "q2Target": "2",
+                            "q2Actual": "",
+                            "q3Target": "2",
+                            "q3Actual": "",
+                            "q4Target": "1",
+                            "q4Actual": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        "biosecurity": {
+            "name": "Department of Biosecurity",
+            "code": "49",
+            "budget": 380000000,
+            "director": "Biosecurity Director",
+            "subPrograms": [
+                {
+                    "code": "49A",
+                    "name": "Administration and Payroll",
+                    "program": "MAA",
+                    "budget": 150000000,
+                    "kpis": []
+                },
+                {
+                    "code": "49F",
+                    "name": "Plant Health",
+                    "program": "MAD",
+                    "budget": 70000000,
+                    "kpis": [
+                        {
+                            "indicator": "Plant Health Inspections",
+                            "annualTarget": "200",
+                            "q1Target": "40",
+                            "q1Actual": "",
+                            "q2Target": "60",
+                            "q2Actual": "",
+                            "q3Target": "60",
+                            "q3Actual": "",
+                            "q4Target": "40",
+                            "q4Actual": ""
+                        }
+                    ]
+                },
+                {
+                    "code": "49G",
+                    "name": "Border Control",
+                    "program": "MAD",
+                    "budget": 80000000,
+                    "kpis": [
+                        {
+                            "indicator": "Border Inspections Conducted",
+                            "annualTarget": "5000",
+                            "q1Target": "1200",
+                            "q1Actual": "",
+                            "q2Target": "1300",
+                            "q2Actual": "",
+                            "q3Target": "1300",
+                            "q3Actual": "",
+                            "q4Target": "1200",
+                            "q4Actual": ""
+                        }
+                    ]
+                },
+                {
+                    "code": "49I",
+                    "name": "Animal Health",
+                    "program": "MAD",
+                    "budget": 50000000,
+                    "kpis": [
+                        {
+                            "indicator": "Animal Health Inspections",
+                            "annualTarget": "150",
+                            "q1Target": "30",
+                            "q1Actual": "",
+                            "q2Target": "45",
+                            "q2Actual": "",
+                            "q3Target": "45",
+                            "q3Actual": "",
+                            "q4Target": "30",
+                            "q4Actual": ""
+                        }
+                    ]
+                },
+                {
+                    "code": "49J",
+                    "name": "Food Safety",
+                    "program": "MAD",
+                    "budget": 30000000,
+                    "kpis": [
+                        {
+                            "indicator": "Food Safety Audits",
+                            "annualTarget": "100",
+                            "q1Target": "20",
+                            "q1Actual": "",
+                            "q2Target": "30",
+                            "q2Actual": "",
+                            "q3Target": "30",
+                            "q3Actual": "",
+                            "q4Target": "20",
+                            "q4Actual": ""
+                        }
+                    ]
+                }
+            ]
+        }
+    }
+}
