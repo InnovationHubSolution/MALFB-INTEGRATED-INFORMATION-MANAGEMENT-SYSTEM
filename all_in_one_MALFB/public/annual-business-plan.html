@@ -12,6 +12,7 @@
     <!-- Auth guard must load FIRST to protect the page -->
     <script src="js/auth-guard.js"></script>
     <script src="js/routes.js"></script>
+    <script src="js/sub-router.js"></script>
     <script src="js/navigation.js"></script>
     <script src="js/data-sync.js"></script>
     <script src="js/data-sync-ui.js"></script>
@@ -19,18 +20,30 @@
     <!-- TOP BAR -->
     <div class="topbar">
         <div class="topbar-brand">
+            <div class="dept-logo" id="deptLogo" style="font-size: 32px; margin-right: 12px;">📊</div>
             <div class="topbar-name">
                 <strong>MALFB Performance Tracker</strong>
                 <span>Annual Business Plan 2026</span>
             </div>
         </div>
+        <script>
+            // Display department logo
+            (function () {
+                const deptInfo = getDepartmentInfo('Planning');
+                const logoEl = document.getElementById('deptLogo');
+                if (logoEl && deptInfo) {
+                    logoEl.textContent = deptInfo.logo;
+                    logoEl.style.color = deptInfo.color;
+                }
+            })();
+        </script>
         <nav class="topbar-nav">
-            <div class="tn active" onclick="showView('dashboard')">Dashboard</div>
-            <div class="tn" onclick="showView('programs')">Programs</div>
-            <div class="tn" onclick="showView('departments')">Departments</div>
-            <div class="tn" onclick="showView('entry')">Update Progress</div>
-            <div class="tn" onclick="showView('reports')">Reports</div>
-            <div class="tn" onclick="showView('settings')">Settings</div>
+            <div class="tn active" onclick="navigateToView('dashboard')">Dashboard</div>
+            <div class="tn" onclick="navigateToView('programs')">Programs</div>
+            <div class="tn" onclick="navigateToView('departments')">Departments</div>
+            <div class="tn" onclick="navigateToView('entry')">Update Progress</div>
+            <div class="tn" onclick="navigateToView('reports')">Reports</div>
+            <div class="tn" onclick="navigateToView('settings')">Settings</div>
         </nav>
         <div class="topbar-right">
             <span class="year-badge">FY 2026</span>
@@ -38,7 +51,7 @@
                 <div class="user-av">DG</div>
                 <span>Director General</span>
             </div>
-            <button onclick="window.location.href='dashboard.html'"
+            <button onclick="navigateToMainDashboard()"
                 style="background:#2E7D50;color:#fff;border:none;padding:8px 16px;border-radius:4px;cursor:pointer;font-size:13px;font-weight:500;margin-left:12px;transition:all 0.3s;"
                 onmouseover="this.style.background='#1A6B3C';this.style.transform='translateY(-1px)'"
                 onmouseout="this.style.background='#2E7D50';this.style.transform='translateY(0)'">🏠 All
@@ -55,24 +68,35 @@
         <!-- SIDEBAR -->
         <div class="sidebar">
             <div class="sb-section">Overview</div>
-            <div class="sb-item active" onclick="showView('dashboard')"><span class="sb-icon">🏠</span>Dashboard</div>
-            <div class="sb-item" onclick="showView('programs')"><span class="sb-icon">🎯</span>Strategic Programs</div>
-            <div class="sb-item" onclick="showView('departments')"><span class="sb-icon">🏢</span>Departments</div>
+            <div class="sb-item active" onclick="navigateToView('dashboard')"><span class="sb-icon">🏠</span>Dashboard
+            </div>
+            <div class="sb-item" onclick="navigateToView('programs')"><span class="sb-icon">🎯</span>Strategic Programs
+            </div>
+            <div class="sb-item" onclick="navigateToView('departments')"><span class="sb-icon">🏢</span>Departments
+            </div>
 
             <div class="sb-section">Tracking</div>
-            <div class="sb-item" onclick="showView('entry')"><span class="sb-icon">✏️</span>Update Progress</div>
-            <div class="sb-item" onclick="showView('entry')"><span class="sb-icon">📋</span>Sub-Programs <span
-                    class="sb-badge">32</span></div>
-            <div class="sb-item" onclick="showView('programs')"><span class="sb-icon">⚠️</span>Behind Schedule <span
-                    class="sb-badge">7</span></div>
-            <div class="sb-item" onclick="showView('programs')"><span class="sb-icon">✅</span>On Track <span
+            <div class="sb-item tracking-alert" onclick="navigateToView('entry')"><span class="sb-icon">✏️</span>Update
+                Progress</div>
+            <div class="sb-item tracking-alert" onclick="navigateToView('subprograms')"><span
+                    class="sb-icon">📋</span>Sub-Programs
+                <span class="sb-badge">32</span>
+            </div>
+            <div class="sb-item tracking-alert" onclick="navigateToView('behind-schedule')"><span
+                    class="sb-icon">⚠️</span>Behind
+                Schedule <span class="sb-badge">7</span></div>
+            <div class="sb-item" onclick="navigateToView('on-track')"><span class="sb-icon">✅</span>On Track <span
                     class="sb-badge g">19</span></div>
 
             <div class="sb-section">Reports</div>
-            <div class="sb-item" onclick="showView('reports')"><span class="sb-icon">📊</span>Quarterly Report</div>
-            <div class="sb-item" onclick="showView('reports')"><span class="sb-icon">📈</span>KPI Summary</div>
-            <div class="sb-item" onclick="showView('reports')"><span class="sb-icon">💰</span>Budget Utilisation</div>
-            <div class="sb-item" onclick="showView('settings')"><span class="sb-icon">⚙️</span>Settings</div>
+            <div class="sb-item" onclick="navigateToView('quarterly-report')"><span class="sb-icon">📊</span>Quarterly
+                Report</div>
+            <div class="sb-item" onclick="navigateToView('kpi-summary')"><span class="sb-icon">📈</span>KPI Summary
+            </div>
+            <div class="sb-item tracking-alert" onclick="navigateToView('budget-utilisation')"><span
+                    class="sb-icon">💰</span>Budget
+                Utilisation</div>
+            <div class="sb-item" onclick="navigateToView('settings')"><span class="sb-icon">⚙️</span>Settings</div>
         </div>
 
         <!-- MAIN CONTENT -->
@@ -226,7 +250,7 @@
                                 <div class="q-btn">Q3</div>
                                 <div class="q-btn">Q4</div>
                             </div>
-                            <span class="card-link">Export CSV</span>
+                            <span class="card-link" onclick="exportToCSV()" style="cursor:pointer">Export CSV</span>
                         </div>
                     </div>
                     <div class="card-body" style="padding:0">
@@ -388,12 +412,18 @@
                 <div class="page-sub">Five programs aligned with national strategic objectives and NSDP priorities</div>
 
                 <div class="dept-tabs">
-                    <div class="dept-tab active">All Programs</div>
-                    <div class="dept-tab" style="border-color:#E8A020;color:#7d6608">MAB — Agri Production</div>
-                    <div class="dept-tab" style="border-color:#0D8B8B;color:#0D8B8B">MAC — Food Security</div>
-                    <div class="dept-tab" style="border-color:#C0392B;color:#C0392B">MAD — Safety & Quality</div>
-                    <div class="dept-tab" style="border-color:#2471A3;color:#2471A3">MAE — Natural Resources</div>
-                    <div class="dept-tab" style="border-color:#6C3483;color:#6C3483">MAH — Institutional</div>
+                    <div class="dept-tab active" onclick="filterByProgram('all')" style="cursor:pointer">All Programs
+                    </div>
+                    <div class="dept-tab" onclick="filterByProgram('MAB')"
+                        style="border-color:#E8A020;color:#7d6608;cursor:pointer">MAB — Agri Production</div>
+                    <div class="dept-tab" onclick="filterByProgram('MAC')"
+                        style="border-color:#0D8B8B;color:#0D8B8B;cursor:pointer">MAC — Food Security</div>
+                    <div class="dept-tab" onclick="filterByProgram('MAD')"
+                        style="border-color:#C0392B;color:#C0392B;cursor:pointer">MAD — Safety & Quality</div>
+                    <div class="dept-tab" onclick="filterByProgram('MAE')"
+                        style="border-color:#2471A3;color:#2471A3;cursor:pointer">MAE — Natural Resources</div>
+                    <div class="dept-tab" onclick="filterByProgram('MAH')"
+                        style="border-color:#6C3483;color:#6C3483;cursor:pointer">MAH — Institutional</div>
                 </div>
 
                 <div class="g3">
@@ -636,11 +666,12 @@
                 <div class="page-sub">Click a department to view its sub-programs and KPI performance</div>
 
                 <div class="dept-tabs">
-                    <div class="dept-tab active" onclick="setDept('corporate')">Corporate (71)</div>
-                    <div class="dept-tab" onclick="setDept('dard')">DARD (47)</div>
-                    <div class="dept-tab" onclick="setDept('livestock')">Livestock (89)</div>
-                    <div class="dept-tab" onclick="setDept('forests')">Forests (72)</div>
-                    <div class="dept-tab" onclick="setDept('biosecurity')">Biosecurity (49)</div>
+                    <div class="dept-tab active" onclick="setDept('corporate')" style="cursor:pointer">Corporate (71)
+                    </div>
+                    <div class="dept-tab" onclick="setDept('dard')" style="cursor:pointer">DARD (47)</div>
+                    <div class="dept-tab" onclick="setDept('livestock')" style="cursor:pointer">Livestock (89)</div>
+                    <div class="dept-tab" onclick="setDept('forests')" style="cursor:pointer">Forests (72)</div>
+                    <div class="dept-tab" onclick="setDept('biosecurity')" style="cursor:pointer">Biosecurity (49)</div>
                 </div>
 
                 <div id="dept-content">

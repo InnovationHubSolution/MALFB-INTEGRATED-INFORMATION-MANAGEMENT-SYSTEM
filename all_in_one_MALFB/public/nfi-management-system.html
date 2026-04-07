@@ -12,11 +12,27 @@
   <!-- Auth guard must load FIRST to protect the page -->
   <script src="js/auth-guard.js"></script>
   <script src="js/routes.js"></script>
+  <script src="js/sub-router.js"></script>
   <script src="js/navigation.js"></script>
   <script src="js/data-sync.js"></script>
+  <div class="dept-logo" id="deptLogo"
+    style="font-size: 32px; display: inline-block; margin-right: 12px; vertical-align: middle;">📦</div>
   <div class="brand-badge">NFI-MS v2.0</div>
   <div class="brand-title">NFI Management System</div>
   <div class="brand-sub">Project Support Tracker</div>
+  <script>
+    // Display department logo
+    (function () {
+      if (typeof getDepartmentInfo === 'function') {
+        const deptInfo = getDepartmentInfo('Supply Chain');
+        const logoEl = document.getElementById('deptLogo');
+        if (logoEl && deptInfo) {
+          logoEl.textContent = deptInfo.logo;
+          logoEl.style.color = deptInfo.color;
+        }
+      }
+    })();
+  </script>
   </div>
   <nav class="nav">
     <div class="nav-section">Overview</div>
@@ -1115,6 +1131,7 @@
     }
   </script>
 
+  <script src="js/nfi-management-system.js"></script>
 </body>
 
 </html>

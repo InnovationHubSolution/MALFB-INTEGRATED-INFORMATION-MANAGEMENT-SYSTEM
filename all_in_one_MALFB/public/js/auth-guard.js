@@ -127,6 +127,37 @@
         isMinister: () => sessionStorage.getItem('userRole') === 'Minister',
         isViewOnly: () => sessionStorage.getItem('userRole') === 'Minister',
         logout: function () {
+            // Log the logout
+            try {
+                const userName = sessionStorage.getItem('userName');
+                const userId = sessionStorage.getItem('userId');
+                const logs = JSON.parse(localStorage.getItem('malfb_audit_logs') || '[]');
+                logs.push({
+                    id: 'log_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9),
+                    timestamp: new Date().toISOString(),
+                    action: 'logout',
+                    user: userName || 'Unknown',
+                    userId: userId || 'unknown',
+                    userEmail: sessionStorage.getItem('userEmail') || '',
+                    userRole: sessionStorage.getItem('userRole') || '',
+                    department: sessionStorage.getItem('userDepartment') || '',
+                    details: { description: 'User logged out' },
+                    userAgent: navigator.userAgent,
+                    sessionId: sessionStorage.getItem('loginTime')
+                });
+                if (logs.length > 1000) logs.splice(0, logs.length - 1000);
+                localStorage.setItem('malfb_audit_logs', JSON.stringify(logs));
+
+                // Remove from active sessions
+                const sessions = JSON.parse(localStorage.getItem('malfb_active_sessions') || '[]');
+                const filtered = sessions.filter(function (s) {
+                    return s.email !== sessionStorage.getItem('userEmail');
+                });
+                localStorage.setItem('malfb_active_sessions', JSON.stringify(filtered));
+            } catch (e) {
+                console.error('Failed to log logout:', e);
+            }
+
             ['userEmail', 'userName', 'userRole', 'userDepartment',
                 'userId', 'userPermissions', 'loginTime'].forEach(function (k) {
                     sessionStorage.removeItem(k);

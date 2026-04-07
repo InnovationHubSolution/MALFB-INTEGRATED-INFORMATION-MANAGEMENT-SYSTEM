@@ -86,6 +86,44 @@ document.addEventListener('DOMContentLoaded', function () {
             sessionStorage.setItem('userPermissions', JSON.stringify(user.permissions));
             sessionStorage.setItem('loginTime', new Date().toISOString());
 
+            // Log the login activity
+            try {
+                const sessionId = 'session_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+
+                // Add to activity log
+                const logs = JSON.parse(localStorage.getItem('malfb_audit_logs') || '[]');
+                logs.push({
+                    id: 'log_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9),
+                    timestamp: new Date().toISOString(),
+                    action: 'login',
+                    user: user.name,
+                    userId: user.id,
+                    userEmail: user.email,
+                    userRole: user.role,
+                    department: user.department,
+                    details: { description: 'User logged in successfully', sessionId: sessionId },
+                    userAgent: navigator.userAgent,
+                    sessionId: sessionId
+                });
+                if (logs.length > 1000) logs.splice(0, logs.length - 1000);
+                localStorage.setItem('malfb_audit_logs', JSON.stringify(logs));
+
+                // Add to active sessions
+                const sessions = JSON.parse(localStorage.getItem('malfb_active_sessions') || '[]');
+                sessions.push({
+                    sessionId: sessionId,
+                    email: user.email,
+                    name: user.name,
+                    role: user.role,
+                    department: user.department,
+                    loginTime: new Date().toISOString(),
+                    lastActivity: new Date().toISOString()
+                });
+                localStorage.setItem('malfb_active_sessions', JSON.stringify(sessions));
+            } catch (e) {
+                console.error('Failed to log activity:', e);
+            }
+
             // Redirect to dashboard
             window.location.href = 'dashboard.html';
         }, 600);

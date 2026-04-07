@@ -3,6 +3,135 @@
  * Defines all modules, routes, and navigation mappings
  */
 
+// Department Configuration with Logos, Colors and Full Names
+const MALFB_DEPARTMENTS = {
+    'Administration': {
+        logo: '🏛️',
+        color: '#2C3E50',
+        bgColor: '#E8EAF6',
+        name: 'Administration',
+        fullName: 'Administration & Corporate Services'
+    },
+    'Operations': {
+        logo: '⚙️',
+        color: '#16A085',
+        bgColor: '#E0F2F1',
+        name: 'Operations',
+        fullName: 'Operations & Procurement'
+    },
+    'Supply Chain': {
+        logo: '📦',
+        color: '#2980B9',
+        bgColor: '#E3F2FD',
+        name: 'Supply Chain',
+        fullName: 'Supply Chain Management'
+    },
+    'Planning': {
+        logo: '📈',
+        color: '#8E44AD',
+        bgColor: '#F3E5F5',
+        name: 'Planning & M&E',
+        fullName: 'Planning & Policy'
+    },
+    'Executive': {
+        logo: '👔',
+        color: '#C0392B',
+        bgColor: '#FDECEA',
+        name: 'Executive Office',
+        fullName: 'Executive Office'
+    },
+    'Finance': {
+        logo: '💰',
+        color: '#D68910',
+        bgColor: '#FFF8E1',
+        name: 'Finance',
+        fullName: 'Finance & Accounting'
+    },
+    'Livestock': {
+        logo: '🐄',
+        color: '#27AE60',
+        bgColor: '#E8F5E9',
+        name: 'Livestock Department',
+        fullName: 'Department of Livestock'
+    },
+    'Agriculture': {
+        logo: '🌾',
+        color: '#E67E22',
+        bgColor: '#FFF3E0',
+        name: 'Agriculture (DARD)',
+        fullName: 'Department of Agriculture & Rural Development'
+    },
+    'DARD': {
+        logo: '🌾',
+        color: '#558B2F',
+        bgColor: '#F1F8E9',
+        name: 'Agriculture (DARD)',
+        fullName: 'Department of Agriculture & Rural Development'
+    },
+    'Forestry': {
+        logo: '🌲',
+        color: '#1E8449',
+        bgColor: '#E8F5E9',
+        name: 'Forestry Department',
+        fullName: 'Department of Forests'
+    },
+    'Forests': {
+        logo: '🌲',
+        color: '#2E7D32',
+        bgColor: '#E8F5E9',
+        name: 'Forestry Department',
+        fullName: 'Department of Forests'
+    },
+    'Biosecurity': {
+        logo: '🛡️',
+        color: '#C0392B',
+        bgColor: '#FFEBEE',
+        name: 'Biosecurity',
+        fullName: 'Biosecurity Vanuatu'
+    },
+    'Corporate': {
+        logo: '🏢',
+        color: '#34495E',
+        bgColor: '#ECEFF1',
+        name: 'Corporate Services',
+        fullName: 'Corporate Services'
+    }
+};
+
+/**
+ * Get department information including logo (used by module pages)
+ * @param {string} deptName - Department name
+ * @returns {Object} Department configuration
+ */
+function getDepartmentInfo(deptName) {
+    return MALFB_DEPARTMENTS[deptName] || {
+        logo: '📋',
+        color: '#7F8C8D',
+        bgColor: '#ECEFF1',
+        name: deptName || 'MALFB',
+        fullName: deptName || 'MALFB'
+    };
+}
+
+/**
+ * Get department configuration (alias for getDepartmentInfo)
+ * @param {string} departmentName - Name of the department
+ * @returns {Object|null} Department configuration or null
+ */
+function getDepartmentConfig(departmentName) {
+    return MALFB_DEPARTMENTS[departmentName] || null;
+}
+
+/**
+ * Get department logo emoji
+ * @param {string} departmentName - Name of the department
+ * @returns {string} Department logo emoji
+ */
+function getDepartmentLogo(departmentName) {
+    const dept = MALFB_DEPARTMENTS[departmentName];
+    return dept ? dept.logo : '🏛️';
+}
+
 const MALFB_ROUTES = {
     // Home and Authentication
     HOME: {
@@ -91,33 +220,6 @@ const MALFB_ROUTES = {
             requiresAuth: true,
             department: 'Finance'
         },
-        LIVESTOCK_MANAGEMENT: {
-            path: '/livestock-management.html',
-            name: 'Livestock Management',
-            display: 'Livestock Management',
-            icon: '🐄',
-            description: 'Livestock breeding, health, and production tracking',
-            requiresAuth: true,
-            department: 'Livestock'
-        },
-        EXECUTIVE_TASKS: {
-            path: '/executive-tasks.html',
-            name: 'Executive Tasks',
-            display: 'Executive Tasks',
-            icon: '📋',
-            description: 'Executive-level task management and assignments',
-            requiresAuth: true,
-            department: 'Executive'
-        },
-        NFI_INVENTORY: {
-            path: '/nfi-inventory.html',
-            name: 'NFI Inventory',
-            display: 'NFI Inventory',
-            icon: '📦',
-            description: 'Non-Food Items inventory management and tracking',
-            requiresAuth: true,
-            department: 'Supply Chain'
-        }
     }
 };
 
@@ -184,6 +286,36 @@ function getAllDepartments() {
     return Array.from(departments).sort();
 }
 
+// ================================
+// DEPARTMENT CONFIGURATION
+// ================================
+// (Merged into top of file — see MALFB_DEPARTMENTS above)
+
+/**
+ * Get module's department info
+ * @param {string} modulePath - Path of the module (e.g., '/annual-business-plan.html')
+ * @returns {Object|null} Department config with module info
+ */
+function getModuleDepartmentInfo(modulePath) {
+    // Normalize path
+    const normalizedPath = modulePath.startsWith('/') ? modulePath : '/' + modulePath;
+
+    // Find module by path
+    const module = getModuleRouteByPath(normalizedPath);
+
+    if (module && module.department) {
+        const deptConfig = getDepartmentConfig(module.department);
+        return {
+            ...deptConfig,
+            departmentName: module.department,
+            moduleName: module.display,
+            moduleIcon: module.icon
+        };
+    }
+
+    return null;
+}
+
 /**
  * Navigate to the unified login page.
  */
@@ -196,6 +328,392 @@ function navigateToLogin() {
  */
 function navigateToDashboard() {
     window.location.href = MALFB_ROUTES.DASHBOARD.path;
+}
+
+/**
+ * Navigate to home page.
+ */
+function navigateHome() {
+    window.location.href = MALFB_ROUTES.HOME.path;
+}
+
+// ================================
+// SUB-ROUTES CONFIGURATION
+// ================================
+
+/**
+ * Sub-routes for modules with internal navigation
+ * Each module can have multiple views/sections accessible via hash routing
+ */
+const MALFB_SUB_ROUTES = {
+    // Annual Business Plan Tracker Sub-Routes
+    ANNUAL_BUSINESS_PLAN: {
+        DASHBOARD: {
+            path: 'dashboard',
+            name: 'Dashboard',
+            display: 'Performance Dashboard',
+            icon: '🏠',
+            description: 'Overview of business plan performance metrics'
+        },
+        PROGRAMS: {
+            path: 'programs',
+            name: 'Strategic Programs',
+            display: 'Strategic Programs',
+            icon: '🎯',
+            description: '5 strategic objectives progress tracking'
+        },
+        DEPARTMENTS: {
+            path: 'departments',
+            name: 'Departments',
+            display: 'Departments',
+            icon: '🏢',
+            description: 'Department-level performance tracking'
+        },
+        UPDATE_PROGRESS: {
+            path: 'entry',
+            name: 'Update Progress',
+            display: 'Update Progress',
+            icon: '✏️',
+            description: 'Submit quarterly progress updates'
+        },
+        SUB_PROGRAMS: {
+            path: 'subprograms',
+            name: 'Sub-Programs',
+            display: 'Sub-Programs',
+            icon: '📋',
+            description: 'All 32 sub-programs tracking',
+            badge: '32'
+        },
+        BEHIND_SCHEDULE: {
+            path: 'behind-schedule',
+            name: 'Behind Schedule',
+            display: 'Behind Schedule',
+            icon: '⚠️',
+            description: 'Sub-programs requiring immediate action',
+            badge: '7'
+        },
+        ON_TRACK: {
+            path: 'on-track',
+            name: 'On Track',
+            display: 'On Track',
+            icon: '✅',
+            description: 'Sub-programs meeting targets',
+            badge: '19'
+        },
+        REPORTS: {
+            path: 'reports',
+            name: 'Reports',
+            display: 'Reports',
+            icon: '📊',
+            description: 'Quarterly and annual reports'
+        },
+        QUARTERLY_REPORT: {
+            path: 'quarterly-report',
+            name: 'Quarterly Report',
+            display: 'Quarterly Report',
+            icon: '📊',
+            description: 'Quarterly progress report generation'
+        },
+        KPI_SUMMARY: {
+            path: 'kpi-summary',
+            name: 'KPI Summary',
+            display: 'KPI Summary',
+            icon: '📈',
+            description: 'Key Performance Indicators summary'
+        },
+        BUDGET_UTILISATION: {
+            path: 'budget-utilisation',
+            name: 'Budget Utilisation',
+            display: 'Budget Utilisation',
+            icon: '💰',
+            description: 'Budget tracking and utilization analysis'
+        },
+        SETTINGS: {
+            path: 'settings',
+            name: 'Settings',
+            display: 'Settings',
+            icon: '⚙️',
+            description: 'Module settings and configuration'
+        }
+    },
+
+    // Project Management Sub-Routes
+    PROJECT_MANAGEMENT: {
+        DASHBOARD: {
+            path: 'dashboard',
+            name: 'Dashboard',
+            display: 'Projects Dashboard',
+            icon: '📊',
+            description: 'Overview of all projects'
+        },
+        ACTIVE_PROJECTS: {
+            path: 'active',
+            name: 'Active Projects',
+            display: 'Active Projects',
+            icon: '🟢',
+            description: 'Currently active projects'
+        },
+        MILESTONES: {
+            path: 'milestones',
+            name: 'Milestones',
+            display: 'Milestones',
+            icon: '🎯',
+            description: 'Project milestones tracking'
+        },
+        REPORTS: {
+            path: 'reports',
+            name: 'Reports',
+            display: 'Project Reports',
+            icon: '📄',
+            description: 'Project progress reports'
+        }
+    },
+
+    // Procurement Sub-Routes
+    PROCUREMENT: {
+        DASHBOARD: {
+            path: 'dashboard',
+            name: 'Dashboard',
+            display: 'Procurement Dashboard',
+            icon: '🛒',
+            description: 'Procurement overview'
+        },
+        REQUESTS: {
+            path: 'requests',
+            name: 'Requests',
+            display: 'Procurement Requests',
+            icon: '📝',
+            description: 'Manage procurement requests'
+        },
+        ORDERS: {
+            path: 'orders',
+            name: 'Orders',
+            display: 'Purchase Orders',
+            icon: '📦',
+            description: 'Active purchase orders'
+        },
+        VENDORS: {
+            path: 'vendors',
+            name: 'Vendors',
+            display: 'Vendor Management',
+            icon: '🏪',
+            description: 'Vendor information and performance'
+        }
+    },
+
+    // NFI Management System Sub-Routes
+    NFI_MANAGEMENT_SYSTEM: {
+        DASHBOARD: {
+            path: 'dashboard',
+            name: 'Dashboard',
+            display: 'NFI Dashboard',
+            icon: '📋',
+            description: 'NFI program overview'
+        },
+        PROGRAMS: {
+            path: 'programs',
+            name: 'Programs',
+            display: 'NFI Programs',
+            icon: '📁',
+            description: 'Active NFI programs'
+        },
+        BENEFICIARIES: {
+            path: 'beneficiaries',
+            name: 'Beneficiaries',
+            display: 'Beneficiaries',
+            icon: '👥',
+            description: 'Beneficiary management'
+        },
+        DISTRIBUTION: {
+            path: 'distribution',
+            name: 'Distribution',
+            display: 'Distribution Tracking',
+            icon: '🚚',
+            description: 'Item distribution tracking'
+        }
+    },
+
+    // Livestock Management Sub-Routes
+    LIVESTOCK_MANAGEMENT: {
+        DASHBOARD: {
+            path: 'dashboard',
+            name: 'Dashboard',
+            display: 'Livestock Dashboard',
+            icon: '🐄',
+            description: 'Livestock overview'
+        },
+        BREEDING: {
+            path: 'breeding',
+            name: 'Breeding',
+            display: 'Breeding Programs',
+            icon: '🐃',
+            description: 'Breeding program management'
+        },
+        HEALTH: {
+            path: 'health',
+            name: 'Health',
+            display: 'Animal Health',
+            icon: '💉',
+            description: 'Health monitoring and vaccination'
+        },
+        PRODUCTION: {
+            path: 'production',
+            name: 'Production',
+            display: 'Production Tracking',
+            icon: '📊',
+            description: 'Production metrics and analysis'
+        }
+    },
+
+    // FSI (Farm-to-Public Institution Food Supply Tracking) Sub-Routes
+    FSI: {
+        DASHBOARD: {
+            path: 'dashboard',
+            name: 'Dashboard',
+            display: 'FSI Dashboard',
+            icon: '💼',
+            description: 'Food supply tracking overview'
+        },
+        SUPPLIERS: {
+            path: 'suppliers',
+            name: 'Suppliers',
+            display: 'Farm Suppliers',
+            icon: '🌾',
+            description: 'Registered farm suppliers'
+        },
+        INSTITUTIONS: {
+            path: 'institutions',
+            name: 'Institutions',
+            display: 'Public Institutions',
+            icon: '🏛️',
+            description: 'Public institution clients'
+        },
+        SUPPLY_ORDERS: {
+            path: 'orders',
+            name: 'Supply Orders',
+            display: 'Supply Orders',
+            icon: '📋',
+            description: 'Active supply orders'
+        },
+        DELIVERIES: {
+            path: 'deliveries',
+            name: 'Deliveries',
+            display: 'Delivery Tracking',
+            icon: '🚚',
+            description: 'Delivery status and tracking'
+        },
+        PRODUCTS: {
+            path: 'products',
+            name: 'Products',
+            display: 'Product Catalog',
+            icon: '🥬',
+            description: 'Available farm products'
+        },
+        REPORTS: {
+            path: 'reports',
+            name: 'Reports',
+            display: 'Reports & Analytics',
+            icon: '📊',
+            description: 'Supply chain reports'
+        }
+    },
+
+    // MALFB Executive Todo Sub-Routes
+    MALFB_EXECUTIVE_TODO: {
+        DASHBOARD: {
+            path: 'dashboard',
+            name: 'Dashboard',
+            display: 'Dashboard Overview',
+            icon: '🏠',
+            description: 'Executive task overview'
+        },
+        MEETINGS: {
+            path: 'meetings',
+            name: 'Meetings',
+            display: 'Meetings',
+            icon: '📅',
+            description: 'Meeting records and decisions'
+        },
+        TASKS_ALL: {
+            path: 'tasks-all',
+            name: 'All Tasks',
+            display: 'All Tasks',
+            icon: '📋',
+            description: 'All active tasks'
+        },
+        MY_TASKS: {
+            path: 'my-tasks',
+            name: 'My Tasks',
+            display: 'My Tasks',
+            icon: '✅',
+            description: 'Tasks assigned to me'
+        },
+        OVERDUE: {
+            path: 'overdue',
+            name: 'Overdue',
+            display: 'Overdue Tasks',
+            icon: '⚠️',
+            description: 'Overdue tasks requiring action'
+        },
+        PERFORMANCE: {
+            path: 'performance',
+            name: 'Performance',
+            display: 'Officer Performance',
+            icon: '📊',
+            description: 'Officer task performance metrics'
+        },
+        EMAIL_LOG: {
+            path: 'email-log',
+            name: 'Email Log',
+            display: 'Email Notifications',
+            icon: '📧',
+            description: 'Email notification log'
+        },
+        NEW_TASK: {
+            path: 'new-task',
+            name: 'New Task',
+            display: 'Create New Task',
+            icon: '➕',
+            description: 'Create a new task'
+        },
+        RECORD_MEETING: {
+            path: 'record-meeting',
+            name: 'Record Meeting',
+            display: 'Record Meeting',
+            icon: '🗓️',
+            description: 'Record meeting minutes and decisions'
+        }
+    }
+};
+
+/**
+ * Get sub-routes for a specific module
+ * @param {string} moduleName - Name of the module
+ * @returns {Object|null} Sub-routes configuration or null
+ */
+function getModuleSubRoutes(moduleName) {
+    // Map module names to sub-route keys
+    const moduleMap = {
+        'Annual Business Plan Tracker': 'ANNUAL_BUSINESS_PLAN',
+        'Project Management': 'PROJECT_MANAGEMENT',
+        'Procurement': 'PROCUREMENT',
+        'NFI Management System': 'NFI_MANAGEMENT_SYSTEM',
+        'Livestock Management': 'LIVESTOCK_MANAGEMENT',
+        'FPIFSTS': 'FSI',
+        'MALFB Executive Todo': 'MALFB_EXECUTIVE_TODO'
+    };
+
+    const subRouteKey = moduleMap[moduleName];
+    return subRouteKey ? MALFB_SUB_ROUTES[subRouteKey] : null;
+}
+
+/**
+ * Check if a module has sub-routes
+ * @param {string} moduleName - Name of the module
+ * @returns {boolean} True if module has sub-routes
+ */
+function hasSubRoutes(moduleName) {
+    return getModuleSubRoutes(moduleName) !== null;
 }
 
 /**

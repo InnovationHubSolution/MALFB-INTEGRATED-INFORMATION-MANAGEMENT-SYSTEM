@@ -39,6 +39,16 @@
         .sidebar-header {
             padding: 20px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .dept-logo {
+            font-size: 36px;
+        }
+
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .sidebar-title {
@@ -456,15 +466,32 @@
     <!-- Auth guard must load FIRST to protect the page -->
     <script src="js/auth-guard.js"></script>
     <script src="js/routes.js"></script>
+    <script src="js/sub-router.js"></script>
     <script src="js/navigation.js"></script>
 
     <div class="app-container">
         <!-- Sidebar -->
         <div class="sidebar">
             <div class="sidebar-header">
-                <div class="sidebar-title">FPIFSTS</div>
-                <div class="sidebar-subtitle">Farm-to-Public Institution Food Supply</div>
+                <div class="dept-logo" id="deptLogo" style="font-size: 36px;">💰</div>
+                <div>
+                    <div class="sidebar-title">FPIFSTS</div>
+                    <div class="sidebar-subtitle">Farm-to-Public Institution Food Supply</div>
+                </div>
             </div>
+            <script>
+                // Display department logo
+                (function () {
+                    if (typeof getDepartmentInfo === 'function') {
+                        const deptInfo = getDepartmentInfo('Finance');
+                        const logoEl = document.getElementById('deptLogo');
+                        if (logoEl && deptInfo) {
+                            logoEl.textContent = deptInfo.logo;
+                            logoEl.style.color = deptInfo.color;
+                        }
+                    }
+                })();
+            </script>
 
             <div class="sidebar-nav">
                 <div class="nav-section">
@@ -759,6 +786,7 @@
             });
         });
     </script>
+    <script src="js/fsi.js"></script>
 </body>
 
 </html>

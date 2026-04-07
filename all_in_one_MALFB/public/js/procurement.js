@@ -266,3 +266,56 @@ function populateContracts() {
 function logout() {
   window.location.href = '/login.html';
 }
+
+// ═══ SUB-ROUTER INTEGRATION ══════════════════════════════════════════════════
+
+/**
+ * navigateToView - Wrapper for SubRouter integration
+ */
+function navigateToView(viewName) {
+  if (typeof window.SubRouter !== 'undefined') {
+    window.SubRouter.navigate(viewName);
+  } else {
+    // Map view names to appropriate functions
+    if (viewName === 'dashboard' || viewName === 'home') {
+      goHome();
+    } else {
+      showView(viewName);
+    }
+  }
+}
+
+/**
+ * Initialize SubRouter with all Procurement routes
+ */
+if (typeof window.SubRouter !== 'undefined') {
+  window.addEventListener('DOMContentLoaded', function () {
+    const routes = {
+      'dashboard': () => goHome(),
+      'requests': () => showView('requests'),
+      'orders': () => showView('purchase-orders'),
+      'vendors': () => showView('vendors'),
+      'lv': () => showLVType('all'),
+      'hv': () => showHVType('all')
+    };
+
+    Object.keys(routes).forEach(route => {
+      try {
+        window.SubRouter.register(route, routes[route]);
+      } catch (e) {
+        console.warn(`Failed to register Procurement route: ${route}`, e);
+      }
+    });
+
+    // Handle initial hash
+    const initialHash = window.location.hash.slice(1);
+    if (initialHash && routes[initialHash]) {
+      routes[initialHash]();
+    }
+  });
+}
+
+// Export to global scope
+window.navigateToView = navigateToView;
+window.showView = showView;
+window.goHome = goHome;

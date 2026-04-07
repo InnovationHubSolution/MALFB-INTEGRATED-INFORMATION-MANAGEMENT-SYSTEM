@@ -86,30 +86,63 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // ── Build module cards ───────────────────────────────────────────────────
     const grid = document.getElementById('modulesGrid');
+
+    // Enhanced error handling and debugging
+    if (typeof getAllModules !== 'function') {
+        console.error('ERROR: getAllModules function not found. routes.js may not be loaded.');
+        grid.innerHTML = `
+            <div class="empty-state" style="grid-column:1/-1">
+                <i class="bi bi-exclamation-triangle-fill text-danger"></i>
+                <h4>System Error</h4>
+                <p>Module registry not loaded. Please refresh the page or contact IT support.</p>
+            </div>`;
+        return;
+    }
+
     const allModules = getAllModules();
+    console.log('Dashboard Debug - Total modules available:', allModules.length);
+    console.log('Dashboard Debug - All modules:', allModules.map(m => m.name));
 
     // Get permission list from session (set by login.js)
     let permissions = [];
     try {
         permissions = JSON.parse(sessionStorage.getItem('userPermissions') || '[]');
     } catch (e) {
+        console.error('Error parsing userPermissions:', e);
         permissions = [];
     }
 
     const hasAllAccess = permissions.includes('*');
+    console.log('Dashboard Debug - User role:', userRole);
+    console.log('Dashboard Debug - User permissions:', permissions);
+    console.log('Dashboard Debug - Has all access (*)?:', hasAllAccess);
 
     // Filter modules based on permissions only
     // Directors see all modules they have permission for (permissions control access)
     let visibleModules = allModules.filter(function (mod) {
-        return hasAllAccess || permissions.includes(mod.name);
+        const canAccess = hasAllAccess || permissions.includes(mod.name);
+        if (!canAccess) {
+            console.log('Dashboard Debug - Module filtered out:', mod.name);
+        }
+        return canAccess;
     });
 
+    console.log('Dashboard Debug - Visible modules:', visibleModules.length);
+    console.log('Dashboard Debug -  Visible module names:', visibleModules.map(m => m.name));
+
     if (visibleModules.length === 0) {
+        console.warn('Dashboard Warning - No modules visible for user');
         grid.innerHTML = `
             <div class="empty-state" style="grid-column:1/-1">
                 <i class="bi bi-lock-fill"></i>
                 <h4>No modules assigned</h4>
                 <p>Contact your System Administrator to request access to modules.</p>
+                <p style="margin-top:15px;font-size:0.75rem;color:#999;">
+                    <strong>Debug Info:</strong><br>
+                    Total modules: ${allModules.length}<br>
+                    Your permissions: ${permissions.join(', ') || 'none'}<br>
+                    Has all access: ${hasAllAccess ? 'Yes' : 'No'}
+                </p>
             </div>`;
         return;
     }

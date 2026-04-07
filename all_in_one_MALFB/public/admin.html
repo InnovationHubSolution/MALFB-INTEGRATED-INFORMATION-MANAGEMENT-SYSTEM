@@ -643,6 +643,452 @@
             gap: 16px;
         }
 
+        .health-metric-card {
+            background: #fff;
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .metric-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .metric-content {
+            flex: 1;
+        }
+
+        .metric-label {
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: #7a8fa6;
+            margin-bottom: 4px;
+        }
+
+        .metric-value {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #1a3a52;
+            line-height: 1.1;
+        }
+
+        .metric-subtext {
+            font-size: 0.75rem;
+            color: #7a8fa6;
+            margin-top: 2px;
+        }
+
+        /* ── Backup section ── */
+        .backup-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+            margin-bottom: 20px;
+        }
+
+        .backup-card h5 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #1a3a52;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .backup-card p {
+            font-size: 0.82rem;
+            color: #7a8fa6;
+            margin-bottom: 16px;
+        }
+
+        .backup-action-btn {
+            background: #1a3a52;
+            color: #ffc107;
+            border: none;
+            border-radius: 9px;
+            padding: 11px 22px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-right: 10px;
+        }
+
+        .backup-action-btn:hover {
+            background: #0f2438;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(26, 58, 82, 0.3);
+        }
+
+        .backup-action-btn.secondary {
+            background: #e8f4fd;
+            color: #1565c0;
+        }
+
+        .backup-action-btn.secondary:hover {
+            background: #1565c0;
+            color: #fff;
+        }
+
+        .backup-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .backup-info-item {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 12px 16px;
+            border-left: 3px solid #ffc107;
+        }
+
+        .backup-info-item .label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #7a8fa6;
+            margin-bottom: 4px;
+        }
+
+        .backup-info-item .value {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #1a3a52;
+        }
+
+        .backup-reminder {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 12px;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .backup-reminder .icon {
+            font-size: 1.8rem;
+            color: #856404;
+        }
+
+        .backup-reminder .text {
+            flex: 1;
+        }
+
+        .backup-reminder .text h6 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #856404;
+            margin: 0 0 2px;
+        }
+
+        .backup-reminder .text p {
+            font-size: 0.78rem;
+            color: #856404;
+            margin: 0;
+        }
+
+        .backup-list {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 14px 18px;
+            margin-top: 12px;
+        }
+
+        .backup-list h6 {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #1a3a52;
+            margin-bottom: 10px;
+        }
+
+        .backup-list ul {
+            margin: 0;
+            padding-left: 20px;
+            font-size: 0.8rem;
+            color: #2c3e50;
+        }
+
+        .backup-list ul li {
+            margin-bottom: 4px;
+        }
+
+        #backupFileInput {
+            display: none;
+        }
+
+        /* ── Activity Logs & Sessions ── */
+        .log-table,
+        .session-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+        }
+
+        .log-table thead th,
+        .session-table thead th {
+            background: #f8fafc;
+            padding: 10px 14px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #7a8fa6;
+            border-bottom: 2px solid #eef3f8;
+            white-space: nowrap;
+        }
+
+        .log-table tbody tr,
+        .session-table tbody tr {
+            border-bottom: 1px solid #f0f4f8;
+            transition: background 0.15s;
+        }
+
+        .log-table tbody tr:hover,
+        .session-table tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        .log-table tbody td,
+        .session-table tbody td {
+            padding: 10px 14px;
+            color: #2c3e50;
+            vertical-align: middle;
+        }
+
+        .log-action-badge {
+            display: inline-block;
+            border-radius: 5px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .log-action-login {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .log-action-logout {
+            background: #fff3e0;
+            color: #e65100;
+        }
+
+        .log-action-create {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+
+        .log-action-update {
+            background: #f3e5f5;
+            color: #6a1b9a;
+        }
+
+        .log-action-delete {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .log-action-backup {
+            background: #e0f2f1;
+            color: #00695c;
+        }
+
+        .log-action-system {
+            background: #f5f5f5;
+            color: #616161;
+        }
+
+        .session-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .session-status.active {
+            color: #2e7d32;
+        }
+
+        .session-status.active::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #4caf50;
+            animation: pulse 2s infinite;
+        }
+
+        .session-status.inactive {
+            color: #757575;
+        }
+
+        .session-status.inactive::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #bdbdbd;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .filter-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .filter-input {
+            border: 1.5px solid #dde4ed;
+            border-radius: 8px;
+            padding: 7px 12px;
+            font-size: 0.8rem;
+            outline: none;
+            min-width: 180px;
+        }
+
+        .filter-input:focus {
+            border-color: #1a3a52;
+        }
+
+        /* ── System Health Dashboard ── */
+        .health-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .health-card {
+            background: #fff;
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+            border-left: 4px solid #ffc107;
+        }
+
+        .health-card.healthy {
+            border-left-color: #4caf50;
+        }
+
+        .health-card.warning {
+            border-left-color: #ff9800;
+        }
+
+        .health-card.critical {
+            border-left-color: #f44336;
+        }
+
+        .health-card h6 {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #7a8fa6;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin-bottom: 10px;
+        }
+
+        .health-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1a3a52;
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+
+        .health-label {
+            font-size: 0.75rem;
+            color: #7a8fa6;
+        }
+
+        .health-bar {
+            width: 100%;
+            height: 8px;
+            background: #eef3f8;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .health-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4caf50 0%, #8bc34a 100%);
+            transition: width 0.3s ease;
+        }
+
+        .health-bar-fill.warning {
+            background: linear-gradient(90deg, #ff9800 0%, #ffc107 100%);
+        }
+
+        .health-bar-fill.critical {
+            background: linear-gradient(90deg, #f44336 0%, #e53935 100%);
+        }
+
+        .module-health-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .module-health-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f4f8;
+            font-size: 0.8rem;
+        }
+
+        .module-health-list li:last-child {
+            border-bottom: none;
+        }
+
+        .module-health-list .module-name {
+            font-weight: 600;
+            color: #1a3a52;
+        }
+
+        .module-health-list .module-count {
+            color: #7a8fa6;
+            font-weight: 500;
+        }
+
         /* ── Danger zone ── */
         .danger-zone {
             background: #fff;
@@ -838,6 +1284,18 @@
             <button class="tab-btn" id="tabModules" onclick="switchTab('modules')">
                 <i class="bi bi-grid-fill"></i> Module Access
             </button>
+            <button class="tab-btn" id="tabLogs" onclick="switchTab('logs')">
+                <i class="bi bi-clock-history"></i> Activity Logs
+            </button>
+            <button class="tab-btn" id="tabSessions" onclick="switchTab('sessions')">
+                <i class="bi bi-broadcast"></i> Active Sessions
+            </button>
+            <button class="tab-btn" id="tabHealth" onclick="switchTab('health')">
+                <i class="bi bi-heart-pulse-fill"></i> System Health
+            </button>
+            <button class="tab-btn" id="tabBackup" onclick="switchTab('backup')">
+                <i class="bi bi-cloud-arrow-down-fill"></i> Backup & Data
+            </button>
             <button class="tab-btn" id="tabSettings" onclick="switchTab('settings')">
                 <i class="bi bi-gear-fill"></i> Settings
             </button>
@@ -885,6 +1343,278 @@
         <div id="tabContentModules" class="d-none">
             <div class="modules-overview-grid" id="modulesOverviewGrid">
                 <!-- populated by admin.js -->
+            </div>
+        </div>
+
+        <!-- ── Tab: Activity Logs ─────────────────────────────────────────── -->
+        <div id="tabContentLogs" class="d-none">
+            <div class="panel-card">
+                <div class="panel-card-header">
+                    <h5><i class="bi bi-clock-history"></i> Activity & Audit Logs</h5>
+                    <div class="d-flex gap-2 flex-wrap">
+                        <select class="form-select" id="logActionFilter"
+                            style="width:auto;font-size:0.82rem;border-radius:9px;" onchange="filterLogs()">
+                            <option value="">All Actions</option>
+                            <option value="login">Login</option>
+                            <option value="logout">Logout</option>
+                            <option value="user_create">User Created</option>
+                            <option value="user_update">User Updated</option>
+                            <option value="user_delete">User Deleted</option>
+                            <option value="backup">Backup</option>
+                            <option value="restore">Restore</option>
+                            <option value="data_update">Data Updated</option>
+                        </select>
+                        <button class="btn btn-sm btn-outline-secondary" onclick="exportLogs()">
+                            <i class="bi bi-download"></i> Export Logs
+                        </button>
+                        <button class="btn btn-sm btn-outline-danger" onclick="clearOldLogs()">
+                            <i class="bi bi-trash"></i> Clear Old Logs
+                        </button>
+                    </div>
+                </div>
+                <div class="panel-card-body">
+                    <div style="overflow-x:auto;">
+                        <table class="users-table">
+                            <thead>
+                                <tr>
+                                    <th>Timestamp</th>
+                                    <th>Action</th>
+                                    <th>User</th>
+                                    <th>Details</th>
+                                    <th>Module</th>
+                                </tr>
+                            </thead>
+                            <tbody id="activityLogsTableBody">
+                                <!-- populated by admin.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="p-3 text-center" style="border-top:1px solid #f0f4f8;">
+                        <small class="text-muted" id="logCount">Loading logs...</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── Tab: Active Sessions ───────────────────────────────────────── -->
+        <div id="tabContentSessions" class="d-none">
+            <div class="panel-card mb-3">
+                <div class="panel-card-header">
+                    <h5><i class="bi bi-broadcast"></i> Currently Active Sessions</h5>
+                    <div>
+                        <button class="btn btn-sm btn-outline-primary" onclick="refreshSessions()">
+                            <i class="bi bi-arrow-clockwise"></i> Refresh
+                        </button>
+                    </div>
+                </div>
+                <div class="panel-card-body">
+                    <div style="overflow-x:auto;">
+                        <table class="users-table">
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Role</th>
+                                    <th>Department</th>
+                                    <th>Login Time</th>
+                                    <th>Last Activity</th>
+                                    <th>Duration</th>
+                                    <th style="text-align:center;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="activeSessionsTableBody">
+                                <!-- populated by admin.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="p-3 text-center" style="border-top:1px solid #f0f4f8;">
+                        <small class="text-muted" id="sessionCount">Loading sessions...</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Session History -->
+            <div class="panel-card">
+                <div class="panel-card-header">
+                    <h5><i class="bi bi-calendar3"></i> Recent Session History (Last 7 Days)</h5>
+                </div>
+                <div class="panel-card-body">
+                    <div id="sessionHistoryChart" style="padding:20px;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── Tab: System Health ─────────────────────────────────────────── -->
+        <div id="tabContentHealth" class="d-none">
+            <!-- Storage Overview -->
+            <div class="row g-3 mb-3">
+                <div class="col-md-4">
+                    <div class="health-metric-card">
+                        <div class="metric-icon" style="background:#e8f5e9;color:#2e7d32;">
+                            <i class="bi bi-hdd-fill"></i>
+                        </div>
+                        <div class="metric-content">
+                            <div class="metric-label">Storage Used</div>
+                            <div class="metric-value" id="storageUsed">—</div>
+                            <div class="metric-subtext" id="storagePercent">—</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="health-metric-card">
+                        <div class="metric-icon" style="background:#e3f2fd;color:#1565c0;">
+                            <i class="bi bi-database-fill"></i>
+                        </div>
+                        <div class="metric-content">
+                            <div class="metric-label">Total Records</div>
+                            <div class="metric-value" id="totalRecords">—</div>
+                            <div class="metric-subtext">Across all modules</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="health-metric-card">
+                        <div class="metric-icon" style="background:#fff3e0;color:#e65100;">
+                            <i class="bi bi-clock-history"></i>
+                        </div>
+                        <div class="metric-content">
+                            <div class="metric-label">Last Update</div>
+                            <div class="metric-value" id="lastSystemUpdate">—</div>
+                            <div class="metric-subtext" id="updateModule">—</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Module Data Statistics -->
+            <div class="panel-card mb-3">
+                <div class="panel-card-header">
+                    <h5><i class="bi bi-bar-chart-fill"></i> Module Data Statistics</h5>
+                    <button class="btn btn-sm btn-outline-primary" onclick="refreshHealth()">
+                        <i class="bi bi-arrow-clockwise"></i> Refresh
+                    </button>
+                </div>
+                <div class="panel-card-body p-4">
+                    <table class="table table-sm" style="font-size:0.85rem;">
+                        <thead>
+                            <tr>
+                                <th>Module</th>
+                                <th>Records</th>
+                                <th>Storage Size</th>
+                                <th>Last Updated</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="moduleStatsTableBody">
+                            <!-- populated by admin.js -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Data Integrity Check -->
+            <div class="panel-card">
+                <div class="panel-card-header">
+                    <h5><i class="bi bi-shield-check"></i> Data Integrity</h5>
+                    <button class="btn btn-sm btn-outline-success" onclick="runIntegrityCheck()">
+                        <i class="bi bi-play-fill"></i> Run Check
+                    </button>
+                </div>
+                <div class="panel-card-body p-4">
+                    <div id="integrityResults">
+                        <p class="text-muted text-center py-4">Click "Run Check" to verify data integrity</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── Tab: Backup & Data ─────────────────────────────────────────── -->
+        <div id="tabContentBackup" class="d-none">
+            <!-- Backup Reminder (shown if needed) -->
+            <div class="backup-reminder" id="backupReminder" style="display:none;">
+                <div class="icon"><i class="bi bi-exclamation-triangle-fill"></i></div>
+                <div class="text">
+                    <h6>Backup Recommended</h6>
+                    <p id="backupReminderText">It's been a while since your last backup. Create a backup to protect your
+                        data.</p>
+                </div>
+                <button class="btn btn-warning btn-sm fw-bold" onclick="performBackup()">
+                    <i class="bi bi-cloud-arrow-down"></i> Backup Now
+                </button>
+            </div>
+
+            <!-- Export Data Card -->
+            <div class="backup-card">
+                <h5><i class="bi bi-download"></i> Export All Data</h5>
+                <p>Download a complete backup of all system data including projects, procurement, NFI, business plans,
+                    executive todos, FSI, and livestock data.</p>
+
+                <button class="backup-action-btn" onclick="performBackup()">
+                    <i class="bi bi-cloud-arrow-down"></i> Export Backup Now
+                </button>
+
+                <div class="backup-info-grid">
+                    <div class="backup-info-item">
+                        <div class="label">Last Backup</div>
+                        <div class="value" id="lastBackupTime">Never</div>
+                    </div>
+                    <div class="backup-info-item">
+                        <div class="label">Last Data Update</div>
+                        <div class="value" id="lastDataSync">—</div>
+                    </div>
+                </div>
+
+                <div class="backup-list">
+                    <h6><i class="bi bi-check2-circle me-1"></i> What's Included in Backup:</h6>
+                    <ul>
+                        <li>All Projects data with milestones and budgets</li>
+                        <li>Procurement records and purchase orders</li>
+                        <li>NFI (Non-Food Items) inventory</li>
+                        <li>Annual Business Plans and KPIs</li>
+                        <li>Executive Todo items and meetings</li>
+                        <li>FSI (Food Security Institutions) data</li>
+                        <li>Livestock tracking information</li>
+                        <li>User activity metadata and timestamps</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Import Data Card -->
+            <div class="backup-card">
+                <h5><i class="bi bi-upload"></i> Import / Restore Data</h5>
+                <p>Restore system data from a previously exported backup file. <strong
+                        class="text-danger">Warning:</strong> This will overwrite current data.</p>
+
+                <input type="file" id="backupFileInput" accept=".json" onchange="handleBackupFileSelect()">
+                <button class="backup-action-btn secondary"
+                    onclick="document.getElementById('backupFileInput').click()">
+                    <i class="bi bi-upload"></i> Select Backup File
+                </button>
+                <span id="selectedFileName" style="font-size:0.82rem;color:#7a8fa6;margin-left:12px;"></span>
+            </div>
+
+            <!-- Auto-backup Settings -->
+            <div class="backup-card">
+                <h5><i class="bi bi-clock-history"></i> Backup Reminders</h5>
+                <p>Configure automatic backup reminders to help maintain regular data backups.</p>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label" style="font-size:0.82rem;font-weight:600;color:#1a3a52;">Reminder
+                            Frequency</label>
+                        <select class="form-select" id="backupReminderFreq" onchange="updateBackupReminder()">
+                            <option value="0">Disabled</option>
+                            <option value="1">Daily</option>
+                            <option value="7" selected>Weekly</option>
+                            <option value="30">Monthly</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" style="font-size:0.82rem;font-weight:600;color:#1a3a52;">Next
+                            Reminder</label>
+                        <input type="text" class="form-control" id="nextBackupReminder" readonly
+                            style="background:#f8fafc;">
+                    </div>
+                </div>
             </div>
         </div>
 

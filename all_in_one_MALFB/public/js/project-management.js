@@ -327,3 +327,55 @@ window.showDept = showDept;
 window.showProjectDetail = showProjectDetail;
 window.showTab = showTab;
 window.statusBadge = statusBadge;
+
+// ═══ SUB-ROUTER INTEGRATION ══════════════════════════════════════════════════
+
+/**
+ * navigateToView - Wrapper for SubRouter integration
+ */
+window.navigateToView = function (viewName) {
+    if (typeof window.SubRouter !== 'undefined') {
+        window.SubRouter.navigate(viewName);
+    } else {
+        // Map view names to appropriate functions
+        if (viewName === 'dashboard' || viewName === 'home') {
+            goHome();
+        } else if (['gip', 'ext', 'soe', 'ika'].includes(viewName)) {
+            showCategory(viewName);
+        } else {
+            showView(viewName);
+        }
+    }
+};
+
+/**
+ * Initialize SubRouter with all PM routes
+ */
+if (typeof window.SubRouter !== 'undefined') {
+    window.addEventListener('DOMContentLoaded', function () {
+        const routes = {
+            'dashboard': () => goHome(),
+            'active': () => goHome(),
+            'milestones': () => goHome(),
+            'reports': () => showView('reports'),
+            'gip': () => showCategory('gip'),
+            'ext': () => showCategory('ext'),
+            'soe': () => showCategory('soe'),
+            'ika': () => showCategory('ika')
+        };
+
+        Object.keys(routes).forEach(route => {
+            try {
+                window.SubRouter.register(route, routes[route]);
+            } catch (e) {
+                console.warn(`Failed to register PM route: ${route}`, e);
+            }
+        });
+
+        // Handle initial hash
+        const initialHash = window.location.hash.slice(1);
+        if (initialHash && routes[initialHash]) {
+            routes[initialHash]();
+        }
+    });
+}

@@ -163,7 +163,8 @@ function renderPerformance() {
 }
 
 function renderEmailLog() {
-  document.getElementById("email-log-list").innerHTML = emails.map(e => `
+  const allEmails = getEmailNotifications();
+  document.getElementById("email-log-list").innerHTML = allEmails.map(e => `
     <div style="padding:8px 14px;border-bottom:0.5px solid var(--color-border-tertiary);display:grid;grid-template-columns:110px 1.5fr 1.2fr 1.1fr 80px;gap:8px;align-items:center">
       <span style="font-size:10px;font-family:var(--font-mono);color:var(--color-text-secondary)">${e.time}</span>
       <span class="badge ${e.type_class}" style="font-size:9px;width:fit-content">${e.type}</span>
@@ -171,6 +172,143 @@ function renderEmailLog() {
       <span style="font-size:10px;font-family:var(--font-mono);color:var(--color-text-secondary)">${e.task}</span>
       <span class="badge b-complete" style="font-size:9px">${e.status}</span>
     </div>`).join("");
+
+  // Update count display
+  updateEmailCountDisplay(allEmails.length);
+}
+
+/**
+ * Get email notifications from localStorage or default array
+ */
+function getEmailNotifications() {
+  if (window.MALFB_DATA && window.MALFB_DATA.KEYS) {
+    try {
+      const executiveTodoData = window.MALFB_DATA.get(window.MALFB_DATA.KEYS.EXECUTIVE_TODO);
+      if (executiveTodoData && executiveTodoData.data && executiveTodoData.data.emailNotifications) {
+        return executiveTodoData.data.emailNotifications;
+      }
+    } catch (e) {
+      console.error('Failed to load email notifications:', e);
+    }
+  }
+  return emails; // Return default emails if no saved data
+}
+
+/**
+ * Save email notifications to localStorage
+ */
+function saveEmailNotifications(emailList) {
+  if (window.MALFB_DATA && window.MALFB_DATA.KEYS) {
+    try {
+      const executiveTodoData = window.MALFB_DATA.get(window.MALFB_DATA.KEYS.EXECUTIVE_TODO) || { data: {} };
+      if (!executiveTodoData.data) executiveTodoData.data = {};
+
+      executiveTodoData.data.emailNotifications = emailList;
+
+      window.MALFB_DATA.set(
+        window.MALFB_DATA.KEYS.EXECUTIVE_TODO,
+        executiveTodoData.data,
+        {
+          module: 'MALFB Executive Todo',
+          action: 'notifications_updated'
+        }
+      );
+    } catch (e) {
+      console.error('Failed to save email notifications:', e);
+    }
+  }
+}
+
+/**
+ * Filter email log by type
+ */
+function filterEmailLog() {
+  const filterValue = document.getElementById('emailTypeFilter').value;
+  const allEmails = getEmailNotifications();
+
+  const filtered = filterValue
+    ? allEmails.filter(e => e.type.includes(filterValue))
+    : allEmails;
+
+  document.getElementById("email-log-list").innerHTML = filtered.map(e => `
+    <div style="padding:8px 14px;border-bottom:0.5px solid var(--color-border-tertiary);display:grid;grid-template-columns:110px 1.5fr 1.2fr 1.1fr 80px;gap:8px;align-items:center">
+      <span style="font-size:10px;font-family:var(--font-mono);color:var(--color-text-secondary)">${e.time}</span>
+      <span class="badge ${e.type_class}" style="font-size:9px;width:fit-content">${e.type}</span>
+      <span style="font-size:11px">${e.recipient}</span>
+      <span style="font-size:10px;font-family:var(--font-mono);color:var(--color-text-secondary)">${e.task}</span>
+      <span class="badge b-complete" style="font-size:9px">${e.status}</span>
+    </div>`).join("");
+
+  updateEmailCountDisplay(filtered.length, filterValue);
+}
+
+/**
+ * Update email count display
+ */
+function updateEmailCountDisplay(count, filter) {
+  const display = document.getElementById('email-count-display');
+  if (display) {
+    const filterText = filter ? ' (' + filter + ')' : '';
+    const days = 7; // Last 7 days
+    display.textContent = count + ' notification' + (count !== 1 ? 's' : '') + ' sent in the last ' + days + ' days' + filterText;
+  }
+}
+
+/**
+ * Send email notification
+ */
+function sendEmailNotification(type, recipient, taskId, additionalInfo) {
+  const now = new Date();
+  const timeStr = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ' ' +
+    now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false });
+
+  const typeClassMap = {
+    'TASK_ASSIGNED': 'b-ack',
+    'OVERDUE': 'b-overdue',
+    'ESCALATION (L1)': 'b-high',
+    'ESCALATION (L2)': 'b-critical',
+    'REMINDER': 'b-pending',
+    'STATUS UPDATE': 'b-progress',
+    'MEETING_SCHEDULED': 'b-ack'
+  };
+
+  const notification = {
+    id: 'EMAIL-' + Date.now(),
+    time: timeStr,
+    type: type,
+    type_class: typeClassMap[type] || 'b-ack',
+    recipient: recipient,
+    task: taskId || '—',
+    status: 'Delivered',
+    sentBy: sessionStorage.getItem('userName') || 'System',
+    sentAt: now.toISOString(),
+    additionalInfo: additionalInfo || {}
+  };
+
+  // Get current emails and add new one
+  const currentEmails = getEmailNotifications();
+  currentEmails.unshift(notification); // Add to beginning
+
+  // Keep only last 100 notifications
+  if (currentEmails.length > 100) {
+    currentEmails.splice(100);
+  }
+
+  // Save to localStorage
+  saveEmailNotifications(currentEmails);
+
+  // Log to audit trail
+  if (window.MALFB_AUDIT) {
+    window.MALFB_AUDIT.log('email_notification_sent', {
+      description: 'Email notification sent: ' + type + ' to ' + recipient,
+      module: 'Executive Todo',
+      notificationType: type,
+      recipient: recipient,
+      taskId: taskId
+    });
+  }
+
+  return notification;
 }
 
 const viewTitles = {
@@ -218,7 +356,13 @@ function switchRole(role) {
 }
 
 // Initialize dashboard on page load
-document.addEventListener("DOMContentLoaded", function() {
+document.addEventListener("DOMContentLoaded", function () {
+  // Load meetings from localStorage if available
+  loadMeetingsFromStorage();
+
+  // Initialize email notifications storage
+  initializeEmailNotifications();
+
   renderTaskList();
   renderAllTasks();
   renderMyTasks("secretary");
@@ -226,4 +370,276 @@ document.addEventListener("DOMContentLoaded", function() {
   renderOverdue();
   renderPerformance();
   renderEmailLog();
+
+  // Set default meeting date to today
+  const today = new Date().toISOString().split('T')[0];
+  if (document.getElementById('meetingDate')) {
+    document.getElementById('meetingDate').value = today;
+  }
 });
+
+// ═══ MEETING DATA MANAGEMENT ═══════════════════════════════════════════════
+
+/**
+ * Load meetings from localStorage
+ */
+function loadMeetingsFromStorage() {
+  if (window.MALFB_DATA && window.MALFB_DATA.KEYS) {
+    try {
+      const executiveTodoData = window.MALFB_DATA.get(window.MALFB_DATA.KEYS.EXECUTIVE_TODO);
+      if (executiveTodoData && executiveTodoData.data && executiveTodoData.data.meetings) {
+        // Merge saved meetings with default meetings
+        const savedMeetings = executiveTodoData.data.meetings;
+        // Replace the meetings array with saved data
+        meetings.length = 0; // Clear array
+        meetings.push(...savedMeetings);
+      }
+    } catch (e) {
+      console.error('Failed to load meetings from storage:', e);
+    }
+  }
+}
+
+/**
+ * Initialize email notifications in storage if not present
+ */
+function initializeEmailNotifications() {
+  if (window.MALFB_DATA && window.MALFB_DATA.KEYS) {
+    try {
+      const executiveTodoData = window.MALFB_DATA.get(window.MALFB_DATA.KEYS.EXECUTIVE_TODO);
+
+      // If no email notifications are saved yet, save the default ones
+      if (!executiveTodoData || !executiveTodoData.data || !executiveTodoData.data.emailNotifications) {
+        saveEmailNotifications(emails);
+        console.log('Initialized email notifications with default data');
+      }
+    } catch (e) {
+      console.error('Failed to initialize email notifications:', e);
+    }
+  }
+}
+
+// ═══ END MEETING DATA MANAGEMENT ════════════════════════════════════════════
+
+// ═══ MEETING MODAL FUNCTIONS ═══════════════════════════════════════════════
+
+/**
+ * Open the record meeting modal
+ */
+function openRecordMeetingModal() {
+  const overlay = document.getElementById('meetingModalOverlay');
+  const modal = document.getElementById('meetingModal');
+
+  if (overlay && modal) {
+    overlay.classList.add('active');
+    modal.classList.add('active');
+
+    // Reset form
+    document.getElementById('recordMeetingForm').reset();
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('meetingDate').value = today;
+  }
+}
+
+/**
+ * Close the record meeting modal
+ */
+function closeRecordMeetingModal() {
+  const overlay = document.getElementById('meetingModalOverlay');
+  const modal = document.getElementById('meetingModal');
+
+  if (overlay && modal) {
+    overlay.classList.remove('active');
+    modal.classList.remove('active');
+  }
+}
+
+/**
+ * Save the meeting data
+ */
+function saveMeeting() {
+  // Get form values
+  const title = document.getElementById('meetingTitle').value.trim();
+  const date = document.getElementById('meetingDate').value;
+  const time = document.getElementById('meetingTime').value;
+  const chair = document.getElementById('meetingChair').value;
+  const type = document.getElementById('meetingType').value;
+  const location = document.getElementById('meetingLocation').value.trim();
+  const decisions = parseInt(document.getElementById('meetingDecisions').value) || 0;
+  const tasks = parseInt(document.getElementById('meetingTasks').value) || 0;
+  const notes = document.getElementById('meetingNotes').value.trim();
+
+  // Validate required fields
+  if (!title || !date || !chair || !type) {
+    alert('Please fill in all required fields (marked with *)');
+    return;
+  }
+
+  // Create meeting object
+  const newMeeting = {
+    id: 'MEETING-' + Date.now(),
+    date: date,
+    time: time,
+    title: title,
+    chair: chair,
+    type: type,
+    location: location,
+    decisions: decisions,
+    openTasks: tasks,
+    notes: notes,
+    recordedBy: sessionStorage.getItem('userName') || 'System',
+    recordedAt: new Date().toISOString()
+  };
+
+  // Add to meetings array
+  meetings.unshift(newMeeting);
+
+  // Save to localStorage via MALFB_DATA
+  if (window.MALFB_DATA) {
+    try {
+      const executiveTodoData = window.MALFB_DATA.get(window.MALFB_DATA.KEYS.EXECUTIVE_TODO) || { data: {} };
+      if (!executiveTodoData.data) executiveTodoData.data = {};
+      if (!executiveTodoData.data.meetings) executiveTodoData.data.meetings = [];
+
+      executiveTodoData.data.meetings.unshift(newMeeting);
+
+      window.MALFB_DATA.set(
+        window.MALFB_DATA.KEYS.EXECUTIVE_TODO,
+        executiveTodoData.data,
+        {
+          module: 'MALFB Executive Todo',
+          action: 'meeting_recorded',
+          description: 'Meeting recorded: ' + title
+        }
+      );
+
+      // Log the activity
+      if (window.MALFB_AUDIT) {
+        window.MALFB_AUDIT.log('meeting_recorded', {
+          description: 'Recorded meeting: ' + title,
+          module: 'Executive Todo',
+          meetingId: newMeeting.id,
+          meetingTitle: title,
+          meetingDate: date,
+          meetingType: type
+        });
+      }
+    } catch (e) {
+      console.error('Failed to save meeting to data sync:', e);
+    }
+  }
+
+  // Update the meetings count display
+  const countDisplay = document.querySelector('#view-meetings div[style*="font-size:11px"]');
+  if (countDisplay) {
+    countDisplay.textContent = meetings.length + ' meetings recorded — April to May 2026';
+  }
+
+  // Re-render the meetings list
+  renderMeetings();
+
+  // Close modal
+  closeRecordMeetingModal();
+
+  // Show success message
+  showToast('Meeting recorded successfully!', 'success');
+}
+
+/**
+ * Show a toast notification
+ */
+function showToast(message, type) {
+  // Create toast element
+  const toast = document.createElement('div');
+  toast.style.cssText = `
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: ${type === 'success' ? '#1A6B3C' : '#C0392B'};
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    font-size: 13px;
+    font-weight: 500;
+    z-index: 10000;
+    animation: slideInRight 0.3s ease;
+  `;
+  toast.textContent = message;
+
+  document.body.appendChild(toast);
+
+  // Remove after 3 seconds
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transition = 'opacity 0.3s ease';
+    setTimeout(() => document.body.removeChild(toast), 300);
+  }, 3000);
+}
+
+// ═══ END MEETING MODAL FUNCTIONS ════════════════════════════════════════════
+
+// ═══ SUB-ROUTER INTEGRATION ══════════════════════════════════════════════════
+
+/**
+ * navigateToView - Wrapper function for SubRouter integration
+ * @param {string} viewName - The view to navigate to
+ */
+function navigateToView(viewName) {
+  if (typeof window.SubRouter !== 'undefined') {
+    window.SubRouter.navigate(viewName);
+  } else {
+    // Fallback to switchView if SubRouter isn't loaded
+    switchView(viewName);
+  }
+}
+
+/**
+ * Initialize SubRouter with all routes
+ */
+document.addEventListener('DOMContentLoaded', function () {
+  if (typeof window.SubRouter !== 'undefined') {
+    // Register all routes
+    const routes = {
+      'dashboard': () => switchView('dashboard'),
+      'meetings': () => switchView('meetings'),
+      'tasks-all': () => switchView('tasks-all'),
+      'my-tasks': () => switchView('my-tasks'),
+      'overdue': () => switchView('overdue'),
+      'performance': () => switchView('performance'),
+      'email-log': () => switchView('email-log'),
+      'new-task': () => switchView('new-task'),
+      'record-meeting': () => switchView('meetings') // Navigate to meetings view for now
+    };
+
+    // Register each route with SubRouter
+    Object.keys(routes).forEach(route => {
+      try {
+        window.SubRouter.register(route, routes[route]);
+      } catch (e) {
+        console.warn(`Failed to register route: ${route}`, e);
+      }
+    });
+
+    // Handle initial route
+    const initialHash = window.location.hash.slice(1);
+    if (initialHash && routes[initialHash]) {
+      routes[initialHash]();
+    }
+  }
+});
+
+// ═══════════════════════════════════════════════════════════════════════════════
+
+/**
+ * Logout function
+ */
+function logout() {
+  if (window.MALFB_AUTH && typeof window.MALFB_AUTH.logout === 'function') {
+    window.MALFB_AUTH.logout();
+  } else {
+    // Clear session data
+    sessionStorage.clear();
+    window.location.href = '/login.html';
+  }
+}

@@ -286,7 +286,7 @@ function getUsers() {
 function saveUsers(users) {
     const data = { _version: USERS_STORE_VERSION, users: users };
     localStorage.setItem('malfb_users', JSON.stringify(data));
-    
+
     // Sync to MALFB_DATA for cross-tab communication
     if (window.MALFB_DATA) {
         window.MALFB_DATA.set('malfb_users_data', data, {

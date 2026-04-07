@@ -211,6 +211,39 @@ body {
     text-align: center;
 }
 
+/* Red underline indicator for tracking/action items */
+.sb-item.tracking-alert {
+    position: relative;
+}
+
+.sb-item.tracking-alert::after {
+    content: '';
+    position: absolute;
+    bottom: 7px;
+    left: 42px;
+    right: auto;
+    width: calc(100% - 60px);
+    height: 1.5px;
+    background: linear-gradient(90deg, var(--red) 0%, transparent 100%);
+    opacity: 0.8;
+}
+
+.sb-item.tracking-alert:hover::after {
+    opacity: 1;
+    background: linear-gradient(90deg, var(--gold) 0%, transparent 100%);
+}
+
+.sb-item.tracking-alert.active::after {
+    background: linear-gradient(90deg, var(--gold) 0%, transparent 100%);
+    opacity: 1;
+}
+
+.sb-item.tracking-alert .sb-badge {
+    position: relative;
+    z-index: 1;
+    margin-left: auto;
+}
+
 .sb-badge {
     margin-left: auto;
     background: var(--red);
@@ -776,6 +809,7 @@ body {
     }
 }
 }
+
 /* ============================================
    EDITABLE FIELDS & DATA ENTRY STYLES
    ============================================ */
@@ -850,6 +884,7 @@ body {
         transform: translateX(400px);
         opacity: 0;
     }
+
     to {
         transform: translateX(0);
         opacity: 1;
@@ -861,6 +896,7 @@ body {
         transform: translateX(0);
         opacity: 1;
     }
+
     to {
         transform: translateX(400px);
         opacity: 0;
@@ -900,7 +936,7 @@ body {
     font-size: 11px;
     font-weight: 600;
     color: #2c3e50;
-    text-shadow: 0 0 2px rgba(255,255,255,0.8);
+    text-shadow: 0 0 2px rgba(255, 255, 255, 0.8);
 }
 
 /* Status badges */
@@ -942,7 +978,7 @@ body {
     gap: 10px;
 }
 
-.card-header > div {
+.card-header>div {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -950,18 +986,19 @@ body {
 
 /* Mobile responsive for edit buttons */
 @media (max-width: 768px) {
+
     .btn-export,
     .btn-edit {
         padding: 6px 12px;
         font-size: 11px;
     }
-    
+
     .card-header {
         flex-direction: column;
         align-items: flex-start;
     }
-    
-    .card-header > div {
+
+    .card-header>div {
         width: 100%;
         justify-content: space-between;
     }

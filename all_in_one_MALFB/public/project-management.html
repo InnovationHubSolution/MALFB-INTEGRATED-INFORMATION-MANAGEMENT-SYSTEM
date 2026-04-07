@@ -12,18 +12,33 @@
     <!-- Auth guard must load FIRST to protect the page -->
     <script src="js/auth-guard.js"></script>
     <script src="js/routes.js"></script>
+    <script src="js/sub-router.js"></script>
     <script src="js/navigation.js"></script>
     <script src="js/data-sync.js"></script>
     <script src="js/data-sync-ui.js"></script>
     <!-- TOP BAR -->
     <div class="topbar">
         <div class="topbar-brand">
+            <div class="dept-logo" id="deptLogo" style="font-size: 32px; margin-right: 12px;">🏛️</div>
             <div class="topbar-logo">MALFB</div>
             <div class="topbar-name">
                 <strong>Project Management Information System</strong>
                 <span>Ministry of Agriculture, Livestock, Forestry & Biosecurity</span>
             </div>
         </div>
+        <script>
+            // Display department logo
+            (function () {
+                if (typeof getDepartmentInfo === 'function') {
+                    const deptInfo = getDepartmentInfo('Administration');
+                    const logoEl = document.getElementById('deptLogo');
+                    if (logoEl && deptInfo) {
+                        logoEl.textContent = deptInfo.logo;
+                        logoEl.style.color = deptInfo.color;
+                    }
+                }
+            })();
+        </script>
 
         <div class="topbar-center">
             <div class="breadcrumb" id="breadcrumb">

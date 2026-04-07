@@ -3,6 +3,134 @@
  * JavaScript Logic - View Switching, Navigation, and Data Management
  */
 
+// Global router instance
+let appRouter = null;
+
+// ═══════════════════════════════════════════════════════════════
+// CORE NAVIGATION FUNCTIONS (Available immediately)
+// ═══════════════════════════════════════════════════════════════
+
+/**
+ * Show a specific view (updated to work with router)
+ * @param {string} viewId - The view identifier
+ * @param {boolean} updateHash - Whether to update the URL hash (default: true)
+ */
+function showView(viewId, updateHash = true) {
+    // Hide all views
+    const views = document.querySelectorAll('.view');
+    views.forEach(view => {
+        view.classList.remove('active');
+    });
+
+    // Show selected view
+    const selectedView = document.getElementById('view-' + viewId);
+    if (selectedView) {
+        selectedView.classList.add('active');
+    }
+
+    // Update top navigation active state
+    const topNavItems = document.querySelectorAll('.tn');
+    topNavItems.forEach(item => item.classList.remove('active'));
+
+    // Map view IDs to top nav indices
+    const navMap = {
+        'dashboard': 0,
+        'programs': 1,
+        'departments': 2,
+        'entry': 3,
+        'reports': 4,
+        'settings': 5
+    };
+
+    if (navMap[viewId] !== undefined) {
+        topNavItems[navMap[viewId]].classList.add('active');
+    }
+
+    // Update sidebar active state
+    const sidebarItems = document.querySelectorAll('.sb-item');
+    sidebarItems.forEach(item => {
+        item.classList.remove('active');
+
+        // Check if this sidebar item's onclick matches the current view
+        const onclickAttr = item.getAttribute('onclick');
+        if (onclickAttr && (
+            onclickAttr.includes(`navigateToView('${viewId}')`) ||
+            onclickAttr.includes(`showView('${viewId}')`)
+        )) {
+            item.classList.add('active');
+        }
+    });
+
+    // Scroll top nav to selected item
+    if (topNavItems[navMap[viewId]]) {
+        topNavItems[navMap[viewId]].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    }
+
+    // Update URL hash if router is enabled and updateHash is true
+    if (updateHash && window.location.hash !== '#' + viewId) {
+        window.location.hash = viewId;
+    }
+
+    console.log('View changed to:', viewId);
+}
+
+/**
+ * Navigate to a view (wrapper function for router integration)
+ * @param {string} viewId - The view identifier
+ */
+function navigateToView(viewId) {
+    if (appRouter) {
+        appRouter.navigate(viewId);
+    } else {
+        showView(viewId, true);
+    }
+}
+
+/**
+ * Navigate to the main MALFB dashboard (All Modules)
+ */
+function navigateToMainDashboard() {
+    // Log navigation for audit
+    if (window.MALFB_AUDIT) {
+        window.MALFB_AUDIT.log('navigation', {
+            description: 'Navigated from Annual Business Plan to Main Dashboard',
+            module: 'Annual Business Plan',
+            action: 'navigate_to_dashboard'
+        });
+    }
+
+    // Navigate to dashboard
+    window.location.href = 'dashboard.html';
+}
+
+/**
+ * Logout function - clears session and redirects to login
+ */
+function logout() {
+    // Use MALFB_AUTH logout if available
+    if (window.MALFB_AUTH && typeof window.MALFB_AUTH.logout === 'function') {
+        window.MALFB_AUTH.logout();
+    } else {
+        // Fallback logout implementation
+        console.warn('MALFB_AUTH not available, using fallback logout');
+
+        // Clear session storage
+        ['userEmail', 'userName', 'userRole', 'userDepartment',
+            'userId', 'userPermissions', 'loginTime'].forEach(key => {
+                sessionStorage.removeItem(key);
+            });
+
+        // Redirect to login
+        window.location.href = 'login.html';
+    }
+}
+
+// Export functions to global scope immediately
+window.showView = showView;
+window.navigateToView = navigateToView;
+window.navigateToMainDashboard = navigateToMainDashboard;
+window.logout = logout;
+
 // Initialize on page load
 document.addEventListener('DOMContentLoaded', function () {
     initializeApp();
@@ -12,19 +140,30 @@ document.addEventListener('DOMContentLoaded', function () {
  * Initialize the application
  */
 async function initializeApp() {
-    // Load real 2026 business plan data
-    window.businessPlanData = await loadBusinessPlanData();
+    // Initialize router with all views
+    initializeRouter();
 
-    if (!window.businessPlanData) {
-        showNotification('Error loading business plan data', 'error');
-        return;
+    // Start in a usable state immediately even if data loading is slow.
+    if (!window.location.hash) {
+        showView('dashboard', false);
     }
+
+    // Load business plan data in background with timeout protection.
+    loadBusinessPlanDataWithTimeout(5000)
+        .then((data) => {
+            window.businessPlanData = data;
+            if (!data) {
+                showNotification('Running with limited mode: data source unavailable.', 'warning');
+            }
+        })
+        .catch((error) => {
+            console.error('Background data load failed:', error);
+            window.businessPlanData = null;
+            showNotification('Data is taking too long. Page is open in limited mode.', 'warning');
+        });
 
     // Apply department-based access control
     applyDepartmentAccess();
-
-    // Set default view
-    showView('dashboard');
 
     // Store initial state
     sessionStorage.setItem('businessPlanLoaded', 'true');
@@ -35,9 +174,183 @@ async function initializeApp() {
         const date = new Date(lastUpdated);
         console.log('Data last updated:', date.toLocaleString());
     }
- * Apply department - based access control
-        * Directors can only view their own department's data
-            */
+
+    /**
+     * Initialize the router and register all routes
+     */
+    function initializeRouter() {
+        // Check if SubRouter is available
+        if (typeof SubRouter === 'undefined') {
+            console.warn('SubRouter not available. Using basic navigation.');
+            return;
+        }
+
+        // Create router instance
+        appRouter = new SubRouter({
+            defaultRoute: 'dashboard',
+            onRouteChange: (route) => {
+                console.log('Route changed to:', route.path);
+            }
+        });
+
+        // Register all view routes
+        appRouter.registerRoutes({
+            'dashboard': {
+                handler: () => showView('dashboard', false),
+                options: { title: 'Performance Dashboard' }
+            },
+            'programs': {
+                handler: () => showView('programs', false),
+                options: { title: 'Strategic Programs' }
+            },
+            'departments': {
+                handler: () => showView('departments', false),
+                options: { title: 'Departments' }
+            },
+            'entry': {
+                handler: () => showView('entry', false),
+                options: { title: 'Update Progress' }
+            },
+            'subprograms': {
+                handler: () => showView('entry', false),
+                options: { title: 'Sub-Programs' }
+            },
+            'behind-schedule': {
+                handler: () => {
+                    showView('programs', false);
+                    setTimeout(() => filterByStatus && filterByStatus('behind'), 100);
+                },
+                options: { title: 'Behind Schedule' }
+            },
+            'on-track': {
+                handler: () => {
+                    showView('programs', false);
+                    setTimeout(() => filterByStatus && filterByStatus('on-track'), 100);
+                },
+                options: { title: 'On Track' }
+            },
+            'reports': {
+                handler: () => showView('reports', false),
+                options: { title: 'Reports' }
+            },
+            'quarterly-report': {
+                handler: () => {
+                    showView('reports', false);
+                    setTimeout(() => showReportType && showReportType('quarterly'), 100);
+                },
+                options: { title: 'Quarterly Report' }
+            },
+            'kpi-summary': {
+                handler: () => {
+                    showView('reports', false);
+                    setTimeout(() => showReportType && showReportType('kpi'), 100);
+                },
+                options: { title: 'KPI Summary' }
+            },
+            'budget-utilisation': {
+                handler: () => {
+                    showView('reports', false);
+                    setTimeout(() => showReportType && showReportType('budget'), 100);
+                },
+                options: { title: 'Budget Utilisation' }
+            },
+            'settings': {
+                handler: () => showView('settings', false),
+                options: { title: 'Settings' }
+            }
+        });
+    }
+
+    /**
+     * Load data with timeout so UI does not get blocked by slow fetch responses.
+     * @param {number} timeoutMs - Timeout in milliseconds
+     * @returns {Promise<Object|null>}
+     */
+    async function loadBusinessPlanDataWithTimeout(timeoutMs) {
+        const timeoutPromise = new Promise((resolve) => {
+            setTimeout(() => resolve(null), timeoutMs);
+        });
+
+        try {
+            return await Promise.race([loadBusinessPlanData(), timeoutPromise]);
+        } catch (error) {
+            console.error('Failed to load business plan data:', error);
+            return null;
+        }
+    }
+
+    /**
+     * Filter programs by status
+     * @param {string} status - Status filter (on-track, behind, at-risk)
+     */
+    function filterByStatus(status) {
+        console.log('Filtering by status:', status);
+
+        // Show programs view if not already shown
+        showView('programs', false);
+
+        // Add visual feedback
+        const statusBadge = document.createElement('div');
+        statusBadge.className = 'alert info';
+        statusBadge.style.marginBottom = '16px';
+        statusBadge.innerHTML = `<span>ℹ️</span><span>Filtering programs by status: <strong>${status}</strong></span>`;
+
+        const programsView = document.getElementById('view-programs');
+        if (programsView) {
+            // Remove any existing filter badges
+            const existingBadge = programsView.querySelector('.alert.info');
+            if (existingBadge) {
+                existingBadge.remove();
+            }
+
+            // Insert at the top of the view
+            programsView.insertBefore(statusBadge, programsView.firstChild);
+
+            // Implement actual filtering logic here when program data structure is ready
+            // This would filter the displayed programs based on their status
+        }
+    }
+
+    /**
+     * Show specific report type
+     * @param {string} reportType - Report type (quarterly, kpi, budget)
+     */
+    function showReportType(reportType) {
+        console.log('Showing report type:', reportType);
+
+        // Show reports view if not already shown
+        showView('reports', false);
+
+        // Map report types to display names
+        const reportNames = {
+            'quarterly': 'Quarterly Progress Report',
+            'kpi': 'KPI Summary Report',
+            'budget': 'Budget Utilisation Report'
+        };
+
+        // Add visual feedback
+        const reportBadge = document.createElement('div');
+        reportBadge.className = 'alert info';
+        reportBadge.style.marginBottom = '16px';
+        reportBadge.innerHTML = `<span>📊</span><span>Selected report: <strong>${reportNames[reportType] || reportType}</strong></span>`;
+
+        const reportsView = document.getElementById('view-reports');
+        if (reportsView) {
+            // Remove any existing report badges
+            const existingBadge = reportsView.querySelector('.alert.info');
+            if (existingBadge) {
+                existingBadge.remove();
+            }
+
+            // Insert at the top of the view
+            reportsView.insertBefore(reportBadge, reportsView.firstChild);
+        }
+    }
+
+    /**
+     * Apply department-based access control.
+     * Directors can only view their own department's data.
+     */
     function applyDepartmentAccess() {
         const userDepartment = sessionStorage.getItem('userDepartment');
         const userRole = sessionStorage.getItem('userRole');
@@ -104,59 +417,6 @@ async function initializeApp() {
             <span><strong>Department Access:</strong> You are viewing data for <strong>${department}</strong> department only. Contact your administrator for cross-department access.</span>
         `;
             dashboardView.insertBefore(notice, dashboardView.firstChild);
-        }
-    }
-
-    /**
-     * Show a specific view and hide others
-     * @param {string} viewId - The ID of the view to show (without 'view-' prefix)
-     */
-    function showView(viewId) {
-        // Hide all views
-        const views = document.querySelectorAll('.view');
-        views.forEach(view => {
-            view.classList.remove('active');
-        });
-
-        // Show selected view
-        const selectedView = document.getElementById('view-' + viewId);
-        if (selectedView) {
-            selectedView.classList.add('active');
-        }
-
-        // Update top navigation active state
-        const topNavItems = document.querySelectorAll('.tn');
-        topNavItems.forEach(item => item.classList.remove('active'));
-
-        // Map view IDs to top nav indices
-        const navMap = {
-            'dashboard': 0,
-            'programs': 1,
-            'departments': 2,
-            'entry': 3,
-            'reports': 4,
-            'settings': 5
-        };
-
-        if (navMap[viewId] !== undefined) {
-            topNavItems[navMap[viewId]].classList.add('active');
-        }
-
-        // Update sidebar active state
-        const sidebarItems = document.querySelectorAll('.sb-item');
-        sidebarItems.forEach(item => {
-            item.classList.remove('active');
-
-            // Check if this sidebar item's onclick matches the current view
-            const onclickAttr = item.getAttribute('onclick');
-            if (onclickAttr && onclickAttr.includes(`showView('${viewId}')`)) {
-                item.classList.add('active');
-            }
-        });
-
-        // Scroll top nav to selected item
-        if (topNavItems[navMap[viewId]]) {
-            topNavItems[navMap[viewId]].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
         }
     }
 
@@ -290,6 +550,124 @@ async function initializeApp() {
     }
 
     /**
+     * Filter programs by strategic objective
+     * @param {string} programCode - Program code (MAB, MAC, MAD, MAE, MAH) or 'all'
+     */
+    function filterByProgram(programCode) {
+        console.log('Filtering by program:', programCode);
+
+        const programsView = document.getElementById('view-programs');
+        if (!programsView) return;
+
+        // Update active tab styling
+        const tabs = programsView.querySelectorAll('.dept-tab');
+        tabs.forEach(tab => {
+            tab.classList.remove('active');
+            const onclick = tab.getAttribute('onclick');
+            if (onclick && onclick.includes(`'${programCode}'`)) {
+                tab.classList.add('active');
+            } else if (programCode === 'all' && tab.textContent.includes('All Programs')) {
+                tab.classList.add('active');
+            }
+        });
+
+        // Filter program cards
+        const programCards = programsView.querySelectorAll('.g3 > .card');
+        programCards.forEach(card => {
+            if (programCode === 'all') {
+                card.style.display = 'block';
+            } else {
+                const cardTitle = card.querySelector('.card-title');
+                if (cardTitle && cardTitle.textContent.includes(programCode.toUpperCase())) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            }
+        });
+
+        // Show notification
+        const programNames = {
+            'all': 'All Programs',
+            'MAB': 'Program MAB — Improved Sustainable Agri Production',
+            'MAC': 'Program MAC — Enhance Food Security & Local Production',
+            'MAD': 'Program MAD — Safety, Protection and Quality',
+            'MAE': 'Program MAE — Natural Resource Management',
+            'MAH': 'Program MAH — Institutional Capacity'
+        };
+
+        showNotification(`Filtering: ${programNames[programCode] || programCode}`, 'info');
+    }
+
+    /**
+     * Show notification toast
+     * @param {string} message - Notification message
+     * @param {string} type - Notification type (success, error, info, warning)
+     */
+    function showNotification(message, type = 'info') {
+        // Remove existing notification
+        const existing = document.querySelector('.toast-notification');
+        if (existing) existing.remove();
+
+        // Create notification element
+        const toast = document.createElement('div');
+        toast.className = 'toast-notification';
+        toast.style.cssText = `
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            padding: 12px 20px;
+            background: ${type === 'success' ? '#27AE60' : type === 'error' ? '#C0392B' : type === 'warning' ? '#E67E22' : '#2980B9'};
+            color: white;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 10000;
+            font-size: 14px;
+            font-weight: 500;
+            animation: slideInRight 0.3s ease-out;
+            max-width: 400px;
+        `;
+        toast.textContent = message;
+
+        // Add animation keyframes if not already present
+        if (!document.getElementById('toast-animations')) {
+            const style = document.createElement('style');
+            style.id = 'toast-animations';
+            style.textContent = `
+                @keyframes slideInRight {
+                    from {
+                        transform: translateX(400px);
+                        opacity: 0;
+                    }
+                    to {
+                        transform: translateX(0);
+                        opacity: 1;
+                    }
+                }
+                @keyframes slideOutRight {
+                    from {
+                        transform: translateX(0);
+                        opacity: 1;
+                    }
+                    to {
+                        transform: translateX(400px);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+
+        document.body.appendChild(toast);
+
+        // Auto-remove after 3 seconds
+        setTimeout(() => {
+            toast.style.animation = 'slideOutRight 0.3s ease-out';
+            setTimeout(() => toast.remove(), 300);
+        }, 3000);
+    }
+
+    /**
      * Export table data to CSV format
      */
     function exportToCSV() {
@@ -366,8 +744,83 @@ async function initializeApp() {
     // Initialize sidebar on load
     initializeSidebarNav();
 
+    // Initialize user display
+    initializeUserDisplay();
+
+    // Handle hash-based navigation on page load and hash change
+    initializeHashNavigation();
+
     // Export functions to global scope for HTML onclick handlers
     window.showView = showView;
     window.setDept = setDept;
     window.exportToCSV = exportToCSV;
     window.formatCurrency = formatCurrency;
+    window.navigateToView = navigateToView;
+    window.filterByStatus = filterByStatus;
+    window.showReportType = showReportType;
+    window.navigateToMainDashboard = navigateToMainDashboard;
+    window.logout = logout;
+    window.filterByProgram = filterByProgram;
+    window.showNotification = showNotification;
+
+    /**
+     * Initialize hash-based navigation
+     */
+    function initializeHashNavigation() {
+        // Handle initial hash on page load
+        if (window.location.hash) {
+            const hash = window.location.hash.substring(1); // Remove the #
+            if (hash) {
+                // Small delay to ensure DOM is fully ready
+                setTimeout(() => navigateToView(hash), 100);
+            }
+        }
+
+        // Handle hash changes (back/forward browser buttons)
+        window.addEventListener('hashchange', function () {
+            const hash = window.location.hash.substring(1);
+            if (hash) {
+                navigateToView(hash);
+            } else {
+                navigateToView('dashboard');
+            }
+        });
+    }
+
+    /**
+     * Initialize user display with session data
+     */
+    function initializeUserDisplay() {
+        const userName = sessionStorage.getItem('userName');
+        const userRole = sessionStorage.getItem('userRole');
+        const userDepartment = sessionStorage.getItem('userDepartment');
+
+        // Update user chip if elements exist
+        const userChip = document.querySelector('.user-chip');
+        if (userChip && userName) {
+            const userAv = userChip.querySelector('.user-av');
+            const userNameSpan = userChip.querySelector('span');
+
+            if (userAv) {
+                // Create initials from userName
+                const nameParts = userName.split(' ');
+                const initials = nameParts.length >= 2
+                    ? (nameParts[0][0] + nameParts[nameParts.length - 1][0]).toUpperCase()
+                    : userName.substring(0, 2).toUpperCase();
+                userAv.textContent = initials;
+            }
+
+            if (userNameSpan) {
+                userNameSpan.textContent = userRole || userName;
+            }
+        }
+
+        // Log user info for debugging
+        console.log('User initialized:', {
+            name: userName,
+            role: userRole,
+            department: userDepartment
+        });
+    }
+
+}

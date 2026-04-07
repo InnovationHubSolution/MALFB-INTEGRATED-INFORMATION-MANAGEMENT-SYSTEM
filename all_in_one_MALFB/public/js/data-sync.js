@@ -301,5 +301,274 @@
         }
     };
 
+    // ═══ AUDIT LOGGING SYSTEM ════════════════════════════════════════════════
+    /**
+     * Centralized audit logging for all system actions
+     */
+    window.MALFB_AUDIT = {
+        /**
+         * Log an action to the audit trail
+         * @param {string} action - Action type (e.g., 'USER_LOGIN', 'USER_CREATED', 'DATA_EXPORT')
+         * @param {object} details - Additional details about the action
+         */
+        log: function (action, details = {}) {
+            try {
+                const logs = this.getLogs();
+                const logEntry = {
+                    id: 'log_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9),
+                    timestamp: new Date().toISOString(),
+                    action: action,
+                    user: sessionStorage.getItem('userName') || 'System',
+                    userId: sessionStorage.getItem('userId') || 'system',
+                    userEmail: sessionStorage.getItem('userEmail') || 'system@malfb.gov.vu',
+                    userRole: sessionStorage.getItem('userRole') || 'System',
+                    department: sessionStorage.getItem('userDepartment') || 'System',
+                    details: details,
+                    userAgent: navigator.userAgent,
+                    sessionId: sessionStorage.getItem('loginTime') || Date.now()
+                };
+
+                logs.push(logEntry);
+
+                // Keep only last 1000 logs to prevent storage overflow
+                if (logs.length > 1000) {
+                    logs.splice(0, logs.length - 1000);
+                }
+
+                localStorage.setItem('malfb_audit_logs', JSON.stringify(logs));
+                return logEntry;
+            } catch (e) {
+                console.error('Failed to write audit log:', e);
+                return null;
+            }
+        },
+
+        /**
+         * Get all audit logs
+         */
+        getLogs: function () {
+            try {
+                const data = localStorage.getItem('malfb_audit_logs');
+                return data ? JSON.parse(data) : [];
+            } catch (e) {
+                console.error('Error reading audit logs:', e);
+                return [];
+            }
+        },
+
+        /**
+         * Get logs filtered by criteria
+         */
+        getFilteredLogs: function (filters = {}) {
+            let logs = this.getLogs();
+
+            if (filters.action) {
+                logs = logs.filter(log => log.action === filters.action);
+            }
+            if (filters.user) {
+                logs = logs.filter(log => log.user.toLowerCase().includes(filters.user.toLowerCase()));
+            }
+            if (filters.startDate) {
+                logs = logs.filter(log => new Date(log.timestamp) >= new Date(filters.startDate));
+            }
+            if (filters.endDate) {
+                logs = logs.filter(log => new Date(log.timestamp) <= new Date(filters.endDate));
+            }
+
+            return logs;
+        },
+
+        /**
+         * Clear all audit logs (admin only)
+         */
+        clearLogs: function () {
+            if (sessionStorage.getItem('userRole') !== 'System Administrator') {
+                console.error('Only System Administrators can clear audit logs');
+                return false;
+            }
+            localStorage.removeItem('malfb_audit_logs');
+            return true;
+        },
+
+        /**
+         * Export logs as JSON
+         */
+        exportLogs: function () {
+            const logs = this.getLogs();
+            return {
+                exportDate: new Date().toISOString(),
+                totalLogs: logs.length,
+                logs: logs
+            };
+        }
+    };
+
+    // ═══ SESSION MANAGEMENT SYSTEM ════════════════════════════════════════════
+    /**
+     * Track and manage active user sessions
+     */
+    window.MALFB_SESSIONS = {
+        /**
+         * Register a new session (called on login)
+         */
+        register: function (userData) {
+            try {
+                const sessions = this.getAll();
+                const sessionId = 'session_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+
+                const sessionData = {
+                    sessionId: sessionId,
+                    userId: userData.userId || userData.id,
+                    userName: userData.name,
+                    userEmail: userData.email,
+                    userRole: userData.role,
+                    department: userData.department,
+                    loginTime: new Date().toISOString(),
+                    lastActivity: new Date().toISOString(),
+                    userAgent: navigator.userAgent,
+                    isActive: true
+                };
+
+                sessions[sessionId] = sessionData;
+                localStorage.setItem('malfb_active_sessions', JSON.stringify(sessions));
+
+                // Store session ID in sessionStorage for this tab
+                sessionStorage.setItem('malfb_session_id', sessionId);
+
+                return sessionData;
+            } catch (e) {
+                console.error('Failed to register session:', e);
+                return null;
+            }
+        },
+
+        /**
+         * Update session heartbeat (called periodically)
+         */
+        updateHeartbeat: function () {
+            try {
+                const sessionId = sessionStorage.getItem('malfb_session_id');
+                if (!sessionId) return false;
+
+                const sessions = this.getAll();
+                if (sessions[sessionId]) {
+                    sessions[sessionId].lastActivity = new Date().toISOString();
+                    sessions[sessionId].isActive = true;
+                    localStorage.setItem('malfb_active_sessions', JSON.stringify(sessions));
+                    return true;
+                }
+                return false;
+            } catch (e) {
+                console.error('Failed to update heartbeat:', e);
+                return false;
+            }
+        },
+
+        /**
+         * End a session (called on logout)
+         */
+        end: function (sessionId) {
+            try {
+                sessionId = sessionId || sessionStorage.getItem('malfb_session_id');
+                if (!sessionId) return false;
+
+                const sessions = this.getAll();
+                if (sessions[sessionId]) {
+                    sessions[sessionId].isActive = false;
+                    sessions[sessionId].logoutTime = new Date().toISOString();
+                    localStorage.setItem('malfb_active_sessions', JSON.stringify(sessions));
+                }
+
+                sessionStorage.removeItem('malfb_session_id');
+                return true;
+            } catch (e) {
+                console.error('Failed to end session:', e);
+                return false;
+            }
+        },
+
+        /**
+         * Get all sessions
+         */
+        getAll: function () {
+            try {
+                const data = localStorage.getItem('malfb_active_sessions');
+                return data ? JSON.parse(data) : {};
+            } catch (e) {
+                console.error('Error reading sessions:', e);
+                return {};
+            }
+        },
+
+        /**
+         * Get only active sessions (within last 10 minutes)
+         */
+        getActive: function () {
+            const sessions = this.getAll();
+            const now = new Date();
+            const activeTimeout = 10 * 60 * 1000; // 10 minutes
+
+            return Object.values(sessions).filter(session => {
+                if (!session.isActive) return false;
+                const lastActivity = new Date(session.lastActivity);
+                return (now - lastActivity) < activeTimeout;
+            });
+        },
+
+        /**
+         * Force logout a session (admin only)
+         */
+        forceLogout: function (sessionId) {
+            if (sessionStorage.getItem('userRole') !== 'System Administrator') {
+                console.error('Only System Administrators can force logout');
+                return false;
+            }
+            return this.end(sessionId);
+        },
+
+        /**
+         * Cleanup old sessions (older than 24 hours)
+         */
+        cleanup: function () {
+            try {
+                const sessions = this.getAll();
+                const now = new Date();
+                const cleanupThreshold = 24 * 60 * 60 * 1000; // 24 hours
+
+                let cleaned = 0;
+                Object.keys(sessions).forEach(sessionId => {
+                    const session = sessions[sessionId];
+                    const lastActivity = new Date(session.lastActivity);
+
+                    if ((now - lastActivity) > cleanupThreshold) {
+                        delete sessions[sessionId];
+                        cleaned++;
+                    }
+                });
+
+                if (cleaned > 0) {
+                    localStorage.setItem('malfb_active_sessions', JSON.stringify(sessions));
+                }
+
+                return cleaned;
+            } catch (e) {
+                console.error('Failed to cleanup sessions:', e);
+                return 0;
+            }
+        }
+    };
+
+    // Auto-update session heartbeat every 2 minutes
+    if (sessionStorage.getItem('userName')) {
+        setInterval(function () {
+            window.MALFB_SESSIONS.updateHeartbeat();
+        }, 2 * 60 * 1000);
+    }
+
+    // Cleanup old sessions on page load
+    window.addEventListener('load', function () {
+        window.MALFB_SESSIONS.cleanup();
+    });
+
     console.log('✅ MALFB Data Sync System initialized');
 })();
