@@ -747,9 +747,6 @@ async function initializeApp() {
     // Initialize user display
     initializeUserDisplay();
 
-    // Handle hash-based navigation on page load and hash change
-    initializeHashNavigation();
-
     // Export functions to global scope for HTML onclick handlers
     window.showView = showView;
     window.setDept = setDept;
@@ -762,30 +759,6 @@ async function initializeApp() {
     window.logout = logout;
     window.filterByProgram = filterByProgram;
     window.showNotification = showNotification;
-
-    /**
-     * Initialize hash-based navigation
-     */
-    function initializeHashNavigation() {
-        // Handle initial hash on page load
-        if (window.location.hash) {
-            const hash = window.location.hash.substring(1); // Remove the #
-            if (hash) {
-                // Small delay to ensure DOM is fully ready
-                setTimeout(() => navigateToView(hash), 100);
-            }
-        }
-
-        // Handle hash changes (back/forward browser buttons)
-        window.addEventListener('hashchange', function () {
-            const hash = window.location.hash.substring(1);
-            if (hash) {
-                navigateToView(hash);
-            } else {
-                navigateToView('dashboard');
-            }
-        });
-    }
 
     /**
      * Initialize user display with session data
