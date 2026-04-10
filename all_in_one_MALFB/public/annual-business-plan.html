@@ -162,9 +162,9 @@
                             <div class="prog-wrap">
                                 <div class="prog-label"><span><span style="color:#0D8B8B;font-weight:600">MAC</span> —
                                         Enhance Food Security & Local Production</span><span
-                                        style="font-weight:600;color:#D4A843">41%</span></div>
+                                        style="font-weight:600;color:#D4A843">48%</span></div>
                                 <div class="prog-bar">
-                                    <div class="prog-fill" style="width:41%;background:#D4A843"></div>
+                                    <div class="prog-fill" style="width:48%;background:#D4A843"></div>
                                 </div>
                             </div>
                             <div class="prog-wrap">
@@ -213,7 +213,7 @@
                                 <tr>
                                     <td><strong>DARD (47)</strong></td>
                                     <td style="text-align:center">11</td>
-                                    <td style="text-align:center">7</td>
+                                    <td style="text-align:center">1</td>
                                     <td><span class="status-chip s-at-risk">At Risk</span></td>
                                 </tr>
                                 <tr>
@@ -232,7 +232,7 @@
                                     <td><strong>Biosecurity (49)</strong></td>
                                     <td style="text-align:center">2</td>
                                     <td style="text-align:center">1</td>
-                                    <td><span class="status-chip s-at-risk">At Risk</span></td>
+                                    <td><span class="status-chip s-behind">Behind</span></td>
                                 </tr>
                             </table>
                         </div>
@@ -240,7 +240,7 @@
                 </div>
 
                 <!-- KEY ACTIVITIES TABLE -->
-                <div class="card">
+                <div class="card" id="abp-subprogram-tracker">
                     <div class="card-header">
                         <span class="card-title">Key Sub-Program Tracker — Q1 2026</span>
                         <div style="display:flex;gap:8px;align-items:center">
@@ -473,10 +473,10 @@
                             <div style="font-size:12px;font-weight:600;color:#0D8B8B;margin-bottom:8px">Enhance Vanuatu
                                 Food Security Through Local Production</div>
                             <div class="prog-wrap">
-                                <div class="prog-label"><span>Overall Progress</span><span><strong>41%</strong></span>
+                                <div class="prog-label"><span>Overall Progress</span><span><strong>48%</strong></span>
                                 </div>
                                 <div class="prog-bar">
-                                    <div class="prog-fill" style="width:41%;background:#0D8B8B"></div>
+                                    <div class="prog-fill" style="width:48%;background:#0D8B8B"></div>
                                 </div>
                             </div>
                             <div style="font-size:10px;color:var(--gray4);margin:8px 0 6px">Sub-programs:</div>
@@ -666,12 +666,12 @@
                 <div class="page-sub">Click a department to view its sub-programs and KPI performance</div>
 
                 <div class="dept-tabs">
-                    <div class="dept-tab active" onclick="setDept('corporate')" style="cursor:pointer">Corporate (71)
+                    <div class="dept-tab active" onclick="setDept('corporate', this)" style="cursor:pointer">Corporate (71)
                     </div>
-                    <div class="dept-tab" onclick="setDept('dard')" style="cursor:pointer">DARD (47)</div>
-                    <div class="dept-tab" onclick="setDept('livestock')" style="cursor:pointer">Livestock (89)</div>
-                    <div class="dept-tab" onclick="setDept('forests')" style="cursor:pointer">Forests (72)</div>
-                    <div class="dept-tab" onclick="setDept('biosecurity')" style="cursor:pointer">Biosecurity (49)</div>
+                    <div class="dept-tab" onclick="setDept('dard', this)" style="cursor:pointer">DARD (47)</div>
+                    <div class="dept-tab" onclick="setDept('livestock', this)" style="cursor:pointer">Livestock (89)</div>
+                    <div class="dept-tab" onclick="setDept('forests', this)" style="cursor:pointer">Forests (72)</div>
+                    <div class="dept-tab" onclick="setDept('biosecurity', this)" style="cursor:pointer">Biosecurity (49)</div>
                 </div>
 
                 <div id="dept-content">
@@ -827,26 +827,55 @@
                                     <span>Activity / KPI</span><span>Annual Target</span><span>Q1 Target</span><span>Q1
                                         Actual</span><span>Status</span>
                                 </div>
-                                <div class="entry-row">
+                                <div class="entry-row bp-kpi-row" data-q1-target="10">
                                     <span style="font-size:11px">Farmers trained (sustainable production)</span>
                                     <span style="text-align:center;font-weight:600">50</span>
                                     <span style="text-align:center">10</span>
-                                    <input class="form-input" type="number" value="8" style="width:80px">
-                                    <span class="status-chip s-at-risk">80%</span>
+                                    <input class="form-input bp-kpi-actual" type="number" min="0" value="8" style="width:80px" aria-label="Q1 actual farmers trained">
+                                    <div class="bp-kpi-status-wrap">
+                                        <div class="bp-mini-track" aria-hidden="true"><div class="bp-mini-fill"></div></div>
+                                        <span class="bp-kpi-label">80%</span>
+                                    </div>
                                 </div>
-                                <div class="entry-row">
+                                <div class="entry-row bp-kpi-row" data-q1-target="2">
+                                    <span style="font-size:11px">Primary processors supported</span>
+                                    <span style="text-align:center;font-weight:600">12</span>
+                                    <span style="text-align:center">2</span>
+                                    <input class="form-input bp-kpi-actual" type="number" min="0" value="2" style="width:80px" aria-label="Q1 actual processors">
+                                    <div class="bp-kpi-status-wrap">
+                                        <div class="bp-mini-track" aria-hidden="true"><div class="bp-mini-fill"></div></div>
+                                        <span class="bp-kpi-label">100%</span>
+                                    </div>
+                                </div>
+                                <div class="entry-row bp-kpi-row" data-q1-target="0">
+                                    <span style="font-size:11px">Kava Producers Forum held</span>
+                                    <span style="text-align:center;font-weight:600">1</span>
+                                    <span style="text-align:center">0</span>
+                                    <input class="form-input bp-kpi-actual" type="number" min="0" value="0" style="width:80px" aria-label="Q1 forum count">
+                                    <div class="bp-kpi-status-wrap">
+                                        <div class="bp-mini-track" aria-hidden="true"><div class="bp-mini-fill"></div></div>
+                                        <span class="bp-kpi-label">N/A</span>
+                                    </div>
+                                </div>
+                                <div class="entry-row bp-kpi-row" data-q1-target="4">
                                     <span style="font-size:11px">Market access training sessions</span>
                                     <span style="text-align:center;font-weight:600">17</span>
                                     <span style="text-align:center">4</span>
-                                    <input class="form-input" type="number" value="3" style="width:80px">
-                                    <span class="status-chip s-at-risk">75%</span>
+                                    <input class="form-input bp-kpi-actual" type="number" min="0" value="3" style="width:80px" aria-label="Q1 training sessions">
+                                    <div class="bp-kpi-status-wrap">
+                                        <div class="bp-mini-track" aria-hidden="true"><div class="bp-mini-fill"></div></div>
+                                        <span class="bp-kpi-label">75%</span>
+                                    </div>
                                 </div>
-                                <div class="entry-row">
+                                <div class="entry-row bp-kpi-row" data-q1-target="1">
                                     <span style="font-size:11px">Compliance reports submitted</span>
                                     <span style="text-align:center;font-weight:600">4</span>
                                     <span style="text-align:center">1</span>
-                                    <input class="form-input" type="number" value="1" style="width:80px">
-                                    <span class="status-chip s-on-track">100%</span>
+                                    <input class="form-input bp-kpi-actual" type="number" min="0" value="1" style="width:80px" aria-label="Q1 compliance reports">
+                                    <div class="bp-kpi-status-wrap">
+                                        <div class="bp-mini-track" aria-hidden="true"><div class="bp-mini-fill"></div></div>
+                                        <span class="bp-kpi-label">100%</span>
+                                    </div>
                                 </div>
                                 <div style="margin-top:12px">
                                     <label
@@ -868,6 +897,25 @@
                     </div>
 
                     <div>
+                        <div class="card" style="margin-bottom:14px">
+                            <div class="card-header"><span class="card-title">Budget Expenditure Entry</span></div>
+                            <div class="card-body">
+                                <div style="font-size:11px;color:var(--gray4);margin-bottom:10px">478 Kava Development —
+                                    Q1 Expenditure</div>
+                                <div style="margin-bottom:10px">
+                                    <label class="bp-budget-lbl">Q1 Budget Allocation (VT)</label>
+                                    <input type="text" class="form-input bp-budget-alloc" value="10,000,000" readonly style="width:100%;margin-top:4px">
+                                </div>
+                                <div style="margin-bottom:10px">
+                                    <label class="bp-budget-lbl">Q1 Actual Expenditure (VT)</label>
+                                    <input type="number" class="form-input bp-budget-spent" value="8450000" min="0" step="1000" style="width:100%;margin-top:4px" aria-label="Q1 actual expenditure VT">
+                                </div>
+                                <div class="bp-budget-util">
+                                    <div class="bp-budget-util-hdr"><span>Utilization Rate</span><strong class="bp-budget-pct">84.5%</strong></div>
+                                    <div class="prog-bar bp-budget-bar"><div class="prog-fill bp-budget-fill" style="width:84.5%;background:#E67E22"></div></div>
+                                </div>
+                            </div>
+                        </div>
                         <div class="card">
                             <div class="card-header"><span class="card-title">Submission Status</span></div>
                             <div class="card-body">
@@ -915,7 +963,19 @@
                 <div class="page-title">Performance Reports — MALFB Business Plan 2026</div>
                 <div class="page-sub">Generate, view and export quarterly and annual performance reports</div>
 
-                <div class="g3" style="margin-bottom:14px">
+                <div class="abp-report-banner abp-ministry-only">
+                    <div class="abp-rb-logo" aria-hidden="true">🏛️</div>
+                    <div>
+                        <h2>MALFB Annual Business Plan 2026 — Q1 Performance Report</h2>
+                        <div class="abp-rb-meta">
+                            Ministry of Agriculture, Livestock, Forestry and Biosecurity · Vanuatu<br>
+                            Reporting period: January – March 2026 · Prepared by: Planning, Monitoring &amp; Evaluation
+                            Unit · Generated: April 2026
+                        </div>
+                    </div>
+                </div>
+
+                <div class="g3 abp-ministry-only" style="margin-bottom:14px">
                     <div
                         style="text-align:center;padding:16px;background:var(--white);border-radius:8px;border:1px solid var(--gray3)">
                         <div style="font-size:32px;font-weight:700;color:var(--green)">59%</div>
@@ -930,6 +990,108 @@
                         style="text-align:center;padding:16px;background:var(--white);border-radius:8px;border:1px solid var(--gray3)">
                         <div style="font-size:32px;font-weight:700;color:var(--red)">22%</div>
                         <div style="font-size:11px;color:var(--gray4)">Program MAE behind target</div>
+                    </div>
+                </div>
+
+                <div id="abp-dept-reports-placeholder" class="card" style="margin-bottom:14px;display:none">
+                    <div class="card-body">
+                        <div class="alert info" style="margin:0">
+                            <span>ℹ️</span>
+                            <span><strong>Department view:</strong> Ministry-wide consolidated tables and KPIs are hidden.
+                                Use <strong>Departments</strong> for your sub-program KPIs and <strong>Update Progress</strong>
+                                for quarterly entry. Full ministry reports are available to System Administrator, Minister,
+                                and Director General.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card abp-ministry-only" style="margin-bottom:14px">
+                    <div class="card-header">
+                        <span class="card-title">Q1 Consolidated Performance Summary — All Sub-Programs</span>
+                        <div style="display:flex;gap:8px;flex-wrap:wrap">
+                            <button type="button" class="btn-abp-export" data-abp-export="q1-summary"
+                                data-export-fmt="pdf"
+                                style="background:var(--navy);color:#fff;border:none;border-radius:6px;padding:6px 14px;font-size:11px;cursor:pointer;font-weight:600">Export
+                                PDF</button>
+                            <button type="button" class="btn-abp-export" data-abp-export="q1-summary"
+                                data-export-fmt="csv"
+                                style="background:var(--white);color:var(--navy);border:1px solid var(--navy);border-radius:6px;padding:6px 14px;font-size:11px;cursor:pointer;font-weight:600">Export
+                                Excel</button>
+                        </div>
+                    </div>
+                    <div class="card-body" style="padding:0;overflow-x:auto">
+                        <table class="tbl abp-consolidated-tbl">
+                            <thead>
+                                <tr>
+                                    <th>Sub-Program</th>
+                                    <th>Dept</th>
+                                    <th>Prog</th>
+                                    <th style="text-align:right">Annual Budget (VT)</th>
+                                    <th style="text-align:right">Q1 Budget (VT)</th>
+                                    <th>Overall Progress</th>
+                                    <th>Q1 Status</th>
+                                    <th>Issues</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>47B Kava</strong></td>
+                                    <td>DARD</td>
+                                    <td><span class="badge b-gold">MAB</span></td>
+                                    <td style="text-align:right">40,000,000</td>
+                                    <td style="text-align:right">8,450,000</td>
+                                    <td>
+                                        <div style="display:flex;align-items:center;gap:6px"><span
+                                                style="width:56px;height:6px;border-radius:3px;background:#e9ecef;overflow:hidden;display:inline-block"><span
+                                                    style="display:block;width:52%;height:100%;background:#D4A843"></span></span>52%</div>
+                                    </td>
+                                    <td><span class="status-chip s-at-risk">In Risk</span></td>
+                                    <td style="font-size:10px;color:var(--gray4)">Travel constraints</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>47C Coconut</strong></td>
+                                    <td>DARD</td>
+                                    <td><span class="badge b-gold">MAB</span></td>
+                                    <td style="text-align:right">45,000,000</td>
+                                    <td style="text-align:right">9,200,000</td>
+                                    <td>
+                                        <div style="display:flex;align-items:center;gap:6px"><span
+                                                style="width:56px;height:6px;border-radius:3px;background:#e9ecef;overflow:hidden;display:inline-block"><span
+                                                    style="display:block;width:100%;height:100%;background:#1A7A3C"></span></span>100%</div>
+                                    </td>
+                                    <td><span class="status-chip s-on-track">On Track</span></td>
+                                    <td style="font-size:10px;color:var(--gray4)">—</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>47D Cacao</strong></td>
+                                    <td>DARD</td>
+                                    <td><span class="badge b-gold">MAB</span></td>
+                                    <td style="text-align:right">38,000,000</td>
+                                    <td style="text-align:right">7,800,000</td>
+                                    <td>
+                                        <div style="display:flex;align-items:center;gap:6px"><span
+                                                style="width:56px;height:6px;border-radius:3px;background:#e9ecef;overflow:hidden;display:inline-block"><span
+                                                    style="display:block;width:42%;height:100%;background:#C0392B"></span></span>42%</div>
+                                    </td>
+                                    <td><span class="status-chip s-behind">Behind</span></td>
+                                    <td style="font-size:10px;color:var(--gray4)">No Q1 report submitted</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>72B FLR</strong></td>
+                                    <td>Forests</td>
+                                    <td><span class="badge b-navy">MAE</span></td>
+                                    <td style="text-align:right">30,000,000</td>
+                                    <td style="text-align:right">6,000,000</td>
+                                    <td>
+                                        <div style="display:flex;align-items:center;gap:6px"><span
+                                                style="width:56px;height:6px;border-radius:3px;background:#e9ecef;overflow:hidden;display:inline-block"><span
+                                                    style="display:block;width:18%;height:100%;background:#C0392B"></span></span>18%</div>
+                                    </td>
+                                    <td><span class="status-chip s-behind">Behind</span></td>
+                                    <td style="font-size:10px;color:var(--gray4)">Budget release delayed</td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
 
@@ -1086,7 +1248,8 @@
                 </div>
             </div>
 
-            <div class="footer">MALFB Business Plan Performance Management System · v1.0 · 2026</div>
+            <div class="footer">Developed by: InnovateHub Solutions Limited — MALFB Business Plan Performance Management
+                System — v1.0 — 2026</div>
 
         </div><!-- /main -->
     </div><!-- /layout -->
@@ -1094,6 +1257,7 @@
     <script src="js/business-plan-data.js"></script>
     <script src="js/annual-business-plan.js"></script>
     <script src="js/business-plan-entry.js"></script>
+    <script src="js/annual-business-plan-reports.js"></script>
 </body>
 
 </html>

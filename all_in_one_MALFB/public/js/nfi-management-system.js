@@ -6,26 +6,41 @@
 // ═══ VIEW MANAGEMENT ═════════════════════════════════════════════════════════
 
 /**
+ * Return only real content view elements (exclude sidebar/menu items)
+ */
+function getContentViews() {
+    const knownViews = new Set(['dashboard', 'programs', 'beneficiaries', 'distribution']);
+
+    return Array.from(document.querySelectorAll('[data-view]')).filter(el => {
+        const viewName = el.dataset.view;
+        const isKnownView = knownViews.has(viewName);
+        const isSidebarItem = el.classList.contains('sidebar-item') || el.closest('.sidebar');
+        return isKnownView && !isSidebarItem;
+    });
+}
+
+/**
  * Switch between views
  * @param {string} viewId - The ID of the view to show
  */
 function showView(viewId) {
-    // Hide all views
-    document.querySelectorAll('[data-view]').forEach(el => {
+    // Hide only content views (not nav/sidebar items)
+    getContentViews().forEach(el => {
         el.style.display = 'none';
         el.classList.remove('active');
     });
 
-    // Show the requested view
-    const targetView = document.querySelector(`[data-view="${viewId}"]`);
+    // Show the requested content view
+    const targetView = getContentViews().find(el => el.dataset.view === viewId);
     if (targetView) {
         targetView.style.display = 'block';
         targetView.classList.add('active');
     }
 
-    // Update active sidebar item
+    // Update active sidebar item (and recover if old code hid them)
     document.querySelectorAll('.sidebar-item').forEach(item => {
         item.classList.remove('active');
+        item.style.display = ''; // reset accidental inline "display:none"
         if (item.dataset.view === viewId) {
             item.classList.add('active');
         }

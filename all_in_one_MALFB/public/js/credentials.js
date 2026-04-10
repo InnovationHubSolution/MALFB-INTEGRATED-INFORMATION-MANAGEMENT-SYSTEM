@@ -16,7 +16,8 @@ const MODULE_KEYS = [
     'NFI Management System',
     'Annual Business Plan Tracker',
     'MALFB Executive Todo',
-    'FPIFSTS'
+    'FPIFSTS',
+    'MALFB Trade IMS'
 ];
 
 // ─── Role Registry ────────────────────────────────────────────────────────────
@@ -77,7 +78,7 @@ const DEFAULT_USERS = [
         role: 'Department Director',
         roleCode: 'ROLE_DIRECTOR',
         department: 'Department of Biosecurity',
-        permissions: ['Project Management', 'Annual Business Plan Tracker', 'MALFB Executive Todo', 'NFI Management System', 'Procurement']
+        permissions: ['Project Management', 'Annual Business Plan Tracker', 'MALFB Executive Todo', 'NFI Management System', 'Procurement', 'MALFB Trade IMS']
     },
     {
         id: 'u_for_dir',
@@ -87,7 +88,7 @@ const DEFAULT_USERS = [
         role: 'Department Director',
         roleCode: 'ROLE_DIRECTOR',
         department: 'Department of Forestry',
-        permissions: ['Project Management', 'Annual Business Plan Tracker', 'MALFB Executive Todo', 'NFI Management System', 'Procurement']
+        permissions: ['Project Management', 'Annual Business Plan Tracker', 'MALFB Executive Todo', 'NFI Management System', 'Procurement', 'MALFB Trade IMS']
     },
     {
         id: 'u_agri_dir',
@@ -97,7 +98,7 @@ const DEFAULT_USERS = [
         role: 'Department Director',
         roleCode: 'ROLE_DIRECTOR',
         department: 'Department of Agriculture',
-        permissions: ['Project Management', 'Annual Business Plan Tracker', 'MALFB Executive Todo', 'NFI Management System', 'Procurement']
+        permissions: ['Project Management', 'Annual Business Plan Tracker', 'MALFB Executive Todo', 'NFI Management System', 'Procurement', 'MALFB Trade IMS']
     },
     {
         id: 'u_live_dir',
@@ -107,7 +108,7 @@ const DEFAULT_USERS = [
         role: 'Department Director',
         roleCode: 'ROLE_DIRECTOR',
         department: 'Department of Livestock',
-        permissions: ['Project Management', 'Annual Business Plan Tracker', 'MALFB Executive Todo', 'NFI Management System', 'Procurement']
+        permissions: ['Project Management', 'Annual Business Plan Tracker', 'MALFB Executive Todo', 'NFI Management System', 'Procurement', 'MALFB Trade IMS']
     },
     // ── Project Managers ──────────────────────────────────────────────────────
     {
@@ -222,7 +223,7 @@ const DEFAULT_USERS = [
         role: 'Institution Officer',
         roleCode: 'ROLE_INSTITUTION',
         department: 'Finance',
-        permissions: ['FPIFSTS', 'Annual Business Plan Tracker', 'Procurement', 'Project Management']
+        permissions: ['FPIFSTS', 'Annual Business Plan Tracker', 'Procurement', 'Project Management', 'MALFB Trade IMS']
     },
     // ── General Users ─────────────────────────────────────────────────────────
     {
@@ -251,7 +252,7 @@ const DEFAULT_USERS = [
 
 // Bump this string whenever DEFAULT_USERS changes so stale localStorage
 // data is automatically discarded and fresh defaults are used.
-const USERS_STORE_VERSION = '2.3.0';
+const USERS_STORE_VERSION = '2.4.0';
 
 /**
  * Get the current user list.

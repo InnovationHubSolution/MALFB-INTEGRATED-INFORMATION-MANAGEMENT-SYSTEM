@@ -4,20 +4,61 @@
  */
 
 // Override the original setDept function with real data integration
-window.setDept = async function (dept) {
+window.setDept = async function (dept, tabEl) {
+    var scope = typeof window.abpAccessScope === 'function' ? window.abpAccessScope() : 'all';
+    if (scope === 'none') {
+        if (typeof showNotification === 'function') {
+            showNotification(
+                'Your account is not linked to a programme department. Contact the System Administrator.',
+                'warning'
+            );
+        }
+        return;
+    }
+    if (scope === 'department') {
+        var rk = typeof window.abpGetRestrictedDeptKey === 'function' ? window.abpGetRestrictedDeptKey() : null;
+        if (rk && dept !== rk) {
+            if (typeof showNotification === 'function') {
+                showNotification('You can only open your own department Annual Business Plan.', 'error');
+            }
+            return;
+        }
+    }
+
     // Load business plan data
-    const bpData = window.businessPlanData || await loadBusinessPlanData();
+    let bpData = window.businessPlanData || (await loadBusinessPlanData());
+    if (!bpData || !bpData.departments[dept]) {
+        try {
+            const r = await fetch('data/business-plan-2026.json');
+            if (r.ok) {
+                bpData = await r.json();
+                window.businessPlanData = bpData;
+            }
+        } catch (e) {
+            console.warn('Fallback fetch for business plan data failed:', e);
+        }
+    }
 
     if (!bpData || !bpData.departments[dept]) {
         console.error('Department data not found:', dept);
+        if (typeof showNotification === 'function') {
+            showNotification('Business plan data is not available yet. Try again shortly.', 'warning');
+        }
         return;
     }
 
-    // Update active tab
-    const deptTabs = document.querySelectorAll('.dept-tab');
+    // Update active tab (tabEl from onclick="setDept('x', this)"; fallback when called programmatically)
+    const deptTabs = document.querySelectorAll('#view-departments .dept-tab');
     deptTabs.forEach(tab => tab.classList.remove('active'));
-    if (event && event.target) {
-        event.target.classList.add('active');
+    if (tabEl && tabEl.classList) {
+        tabEl.classList.add('active');
+    } else {
+        deptTabs.forEach(tab => {
+            const oc = tab.getAttribute('onclick') || '';
+            if (oc.includes("'" + dept + "'") || oc.includes('"' + dept + '"')) {
+                tab.classList.add('active');
+            }
+        });
     }
 
     const deptData = bpData.departments[dept];
@@ -229,8 +270,8 @@ window.toggleEditMode = function () {
 // Store current department
 document.addEventListener('DOMContentLoaded', () => {
     const originalSetDept = window.setDept;
-    window.setDept = function (dept) {
+    window.setDept = function (dept, tabEl) {
         window.currentDept = dept;
-        return originalSetDept(dept);
+        return originalSetDept(dept, tabEl);
     };
 });

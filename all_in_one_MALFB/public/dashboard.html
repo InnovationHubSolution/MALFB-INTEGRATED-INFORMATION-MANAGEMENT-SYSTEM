@@ -176,6 +176,29 @@
             transform: translateY(0);
         }
 
+        .btn-manual {
+            background: rgba(255, 193, 7, 0.15);
+            border: 1px solid rgba(255, 193, 7, 0.45);
+            color: #ffe082;
+            border-radius: 8px;
+            padding: 7px 14px;
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .btn-manual:hover {
+            background: rgba(255, 193, 7, 0.28);
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
         /* ── Page Body ─────────────────────────────────────── */
         .page-body {
             padding: 32px 24px 60px;
@@ -491,6 +514,22 @@
             color: #aab4be;
         }
 
+        .footer-sep {
+            margin: 0 0.35rem;
+            opacity: 0.7;
+        }
+
+        .footer-manual-link {
+            color: #ffc107;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer-manual-link:hover {
+            text-decoration: underline;
+            color: #ffd54f;
+        }
+
         /* ══════════════════════════════════════════════════════════════════════
            MOBILE RESPONSIVE STYLES
            ══════════════════════════════════════════════════════════════════════ */
@@ -566,7 +605,8 @@
                 display: none;
             }
 
-            .btn-logout {
+            .btn-logout,
+            .btn-manual {
                 padding: 6px 12px;
                 font-size: 0.75rem;
             }
@@ -746,6 +786,10 @@
                     <div class="role" id="userRoleDisplay">—</div>
                 </div>
             </div>
+            <a href="docs/MALFB_User_Manual.pdf" class="btn-manual" target="_blank" rel="noopener noreferrer"
+                title="MALFB User Manual (PDF)">
+                <i class="bi bi-file-earmark-pdf"></i> User Manual
+            </a>
             <button class="btn-logout" onclick="doLogout()">
                 <i class="bi bi-box-arrow-right"></i> Logout
             </button>
@@ -810,6 +854,9 @@
     <!-- Footer -->
     <div class="page-footer">
         &copy; 2026 MALFB &mdash; Integrated Information Management System &mdash; Republic of Vanuatu
+        <span class="footer-sep">·</span>
+        <a href="docs/MALFB_User_Manual.pdf" target="_blank" rel="noopener noreferrer" class="footer-manual-link">User
+            manual (PDF)</a>
     </div>
 
     <!-- Scripts -->

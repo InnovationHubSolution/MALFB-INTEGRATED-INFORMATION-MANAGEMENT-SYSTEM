@@ -101,7 +101,8 @@
                 'Business Plan': '/annual-business-plan.html',
                 'NFI': '/nfi-management-system.html',
                 'Executive Todo': '/malfb-executive-todo.html',
-                'FSI': '/fsi.html'
+                'FSI': '/fsi.html',
+                'Trade IMS': '/MALFB_Trade_IMS.html'
             };
 
             const url = moduleMap[moduleName];

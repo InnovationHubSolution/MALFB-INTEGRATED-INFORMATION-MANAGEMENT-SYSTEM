@@ -1074,4 +1074,24 @@ body {
         transform: scale(0.97);
     }
 }
+
+/* ===== PMIS FOOTER & REGISTER TABLES ===== */
+.pm-app-footer {
+    text-align: center;
+    font-size: 10px;
+    color: var(--gray4);
+    padding: 14px 16px 20px;
+    background: var(--bg);
+}
+
+.pm-register-tbl {
+    margin: 0;
+}
+
+.pm-report-card {
+    box-shadow: 0 2px 8px rgba(15, 37, 53, 0.08);
+}
+
+.pm-reports-grid {
+    margin-bottom: 14px;
 }

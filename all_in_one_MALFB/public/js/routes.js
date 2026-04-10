@@ -220,6 +220,15 @@ const MALFB_ROUTES = {
             requiresAuth: true,
             department: 'Finance'
         },
+        MALFB_TRADE_IMS: {
+            path: '/MALFB_Trade_IMS.html',
+            name: 'MALFB Trade IMS',
+            display: 'MALFB Trade IMS',
+            icon: '🌐',
+            description: 'Trade Information Management — import/export and trade program tracking',
+            requiresAuth: true,
+            department: 'Operations'
+        },
     }
 };
 
@@ -355,12 +364,26 @@ const MALFB_SUB_ROUTES = {
             icon: '🏠',
             description: 'Overview of business plan performance metrics'
         },
+        PERFORMANCE_DASHBOARD: {
+            path: 'performance-dashboard',
+            name: 'Performance Dashboard',
+            display: 'Performance Dashboard (alias)',
+            icon: '📊',
+            description: 'Hash alias for dashboard'
+        },
         PROGRAMS: {
             path: 'programs',
             name: 'Strategic Programs',
             display: 'Strategic Programs',
             icon: '🎯',
             description: '5 strategic objectives progress tracking'
+        },
+        STRATEGIC_PROGRAMS: {
+            path: 'strategic-programs',
+            name: 'Strategic Programs',
+            display: 'Strategic Programs (alias)',
+            icon: '🎯',
+            description: 'Hash alias for programs'
         },
         DEPARTMENTS: {
             path: 'departments',
@@ -369,12 +392,33 @@ const MALFB_SUB_ROUTES = {
             icon: '🏢',
             description: 'Department-level performance tracking'
         },
+        DEPARTMENT_PERFORMANCE: {
+            path: 'department-performance',
+            name: 'Department Performance',
+            display: 'Department Performance (alias)',
+            icon: '🏢',
+            description: 'Hash alias for departments'
+        },
         UPDATE_PROGRESS: {
             path: 'entry',
             name: 'Update Progress',
             display: 'Update Progress',
             icon: '✏️',
             description: 'Submit quarterly progress updates'
+        },
+        DATA_ENTRY: {
+            path: 'data-entry',
+            name: 'Data Entry',
+            display: 'Quarterly Data Entry (alias)',
+            icon: '✏️',
+            description: 'Alias of entry / quarterly data capture'
+        },
+        PMIS_DATA_ENTRY: {
+            path: 'pmis-data-entry',
+            name: 'PMIS Data Entry',
+            display: 'PMIS Data Entry (alias)',
+            icon: '✏️',
+            description: 'Bookmark-friendly alias for Update Progress'
         },
         SUB_PROGRAMS: {
             path: 'subprograms',
@@ -407,6 +451,13 @@ const MALFB_SUB_ROUTES = {
             icon: '📊',
             description: 'Quarterly and annual reports'
         },
+        PERFORMANCE_REPORTS: {
+            path: 'performance-reports',
+            name: 'Performance Reports',
+            display: 'Performance Reports (alias)',
+            icon: '📑',
+            description: 'Hash alias for reports hub'
+        },
         QUARTERLY_REPORT: {
             path: 'quarterly-report',
             name: 'Quarterly Report',
@@ -437,35 +488,91 @@ const MALFB_SUB_ROUTES = {
         }
     },
 
-    // Project Management Sub-Routes
+    // Project Management Sub-Routes (hash paths on project-management.html)
     PROJECT_MANAGEMENT: {
+        HOME: {
+            path: 'home',
+            name: 'PMU Database',
+            display: 'PMU Database',
+            icon: '🏠',
+            description: 'All project categories dashboard'
+        },
         DASHBOARD: {
             path: 'dashboard',
             name: 'Dashboard',
             display: 'Projects Dashboard',
             icon: '📊',
-            description: 'Overview of all projects'
+            description: 'Overview of all projects (alias of home)'
         },
         ACTIVE_PROJECTS: {
             path: 'active',
             name: 'Active Projects',
             display: 'Active Projects',
             icon: '🟢',
-            description: 'Currently active projects'
+            description: 'Currently active projects (alias of home)'
         },
         MILESTONES: {
             path: 'milestones',
             name: 'Milestones',
             display: 'Milestones',
             icon: '🎯',
-            description: 'Project milestones tracking'
+            description: 'Project milestones (alias of home)'
+        },
+        GIP_PROJECTS: {
+            path: 'gip-projects',
+            name: 'GIP Projects',
+            display: 'MALFB GIP Projects',
+            icon: '🌾',
+            description: 'Government Investment Portfolio by department'
+        },
+        EXTERNAL_MINISTRY: {
+            path: 'external-ministry',
+            name: 'External Ministry GIP',
+            display: 'External Ministry GIP Projects',
+            icon: '🤝',
+            description: 'Partner ministry projects register'
+        },
+        SOE_PROJECTS: {
+            path: 'soe-projects',
+            name: 'SOE Projects',
+            display: 'SOE Project Register',
+            icon: '🏢',
+            description: 'State-owned enterprise projects'
+        },
+        IN_KIND: {
+            path: 'in-kind-partnerships',
+            name: 'In-Kind Partnerships',
+            display: 'In-Kind Partnership Register',
+            icon: '🤲',
+            description: 'Bilateral and multilateral in-kind support'
+        },
+        PORTFOLIO_REPORTS: {
+            path: 'portfolio-reports',
+            name: 'Portfolio Reports',
+            display: 'Portfolio Reports & Exports',
+            icon: '📑',
+            description: 'PDF, Excel, and donor reporting exports'
         },
         REPORTS: {
             path: 'reports',
             name: 'Reports',
             display: 'Project Reports',
             icon: '📄',
-            description: 'Project progress reports'
+            description: 'Alias of portfolio reports'
+        },
+        ADMIN: {
+            path: 'admin',
+            name: 'Administration',
+            display: 'Add New Project',
+            icon: '➕',
+            description: 'Project and system administration'
+        },
+        ADMIN_USERS: {
+            path: 'admin-users',
+            name: 'Users & Access',
+            display: 'Users & Access',
+            icon: '👤',
+            description: 'User management'
         }
     },
 
@@ -565,56 +672,100 @@ const MALFB_SUB_ROUTES = {
         }
     },
 
-    // FSI (Farm-to-Public Institution Food Supply Tracking) Sub-Routes
+    // FPIFSTS / FSI — Farm-to-Public Institution Food Supply (see fsi.html + fsi.js)
     FSI: {
-        DASHBOARD: {
-            path: 'dashboard',
-            name: 'Dashboard',
-            display: 'FSI Dashboard',
-            icon: '💼',
-            description: 'Food supply tracking overview'
+        NATIONAL_DASHBOARD: {
+            path: 'national-dashboard',
+            name: 'National Dashboard',
+            display: 'National Dashboard',
+            icon: '📊',
+            description: 'FPIFSTS national overview'
         },
-        SUPPLIERS: {
-            path: 'suppliers',
-            name: 'Suppliers',
-            display: 'Farm Suppliers',
-            icon: '🌾',
-            description: 'Registered farm suppliers'
-        },
+        // Aliases for #institutions: public-institution-register (see fsi.js)
         INSTITUTIONS: {
             path: 'institutions',
-            name: 'Institutions',
-            display: 'Public Institutions',
+            name: 'Public Institution Register',
+            display: 'Public Institution Register',
             icon: '🏛️',
-            description: 'Public institution clients'
+            description: 'Schools, hospitals, correctional, boarding, disaster relief'
         },
-        SUPPLY_ORDERS: {
-            path: 'orders',
-            name: 'Supply Orders',
-            display: 'Supply Orders',
-            icon: '📋',
-            description: 'Active supply orders'
+        FARMERS_SUPPLIERS: {
+            path: 'farmers-suppliers',
+            name: 'Farmer & Supplier Register',
+            display: 'Farmer & Supplier Register',
+            icon: '🌾',
+            description: 'Registered farmers, coops, vendors, distributors'
         },
-        DELIVERIES: {
-            path: 'deliveries',
-            name: 'Deliveries',
-            display: 'Delivery Tracking',
-            icon: '🚚',
-            description: 'Delivery status and tracking'
+        // Canonical hash: #record-purchase. Aliases #record-food-purchase and #records-purchase are registered in fsi.js only.
+        RECORD_PURCHASE: {
+            path: 'record-purchase',
+            name: 'Record Food Purchase',
+            display: 'Record Food Purchase',
+            icon: '🛒',
+            description: 'Log institution food purchases (national DB + nutrition)'
         },
-        PRODUCTS: {
-            path: 'products',
-            name: 'Products',
-            display: 'Product Catalog',
-            icon: '🥬',
-            description: 'Available farm products'
+        PURCHASE_HISTORY: {
+            path: 'purchase-history',
+            name: 'Purchase History',
+            display: 'Purchase History',
+            icon: '📜',
+            description: 'Historical procurement ledger'
         },
-        REPORTS: {
-            path: 'reports',
-            name: 'Reports',
-            display: 'Reports & Analytics',
+        MARKET_PRICES: {
+            path: 'market-prices',
+            name: 'Market Price Monitor',
+            display: 'Market Price Monitor',
+            icon: '💹',
+            description: 'Market and import parity prices'
+        },
+        NUTRITION_MONITORING: {
+            path: 'nutrition-monitoring',
+            name: 'Nutrition Monitoring',
+            display: 'Nutrition Monitoring',
+            icon: '🥗',
+            description: 'Institution nutrition adequacy'
+        },
+        SUPPLY_FORECASTING: {
+            path: 'supply-forecasting',
+            name: 'Supply Forecasting Module',
+            display: 'Supply Forecasting Module',
+            icon: '📈',
+            description: 'Demand and supply forecasts'
+        },
+        LOCAL_SOURCING: {
+            path: 'local-sourcing',
+            name: 'Local Sourcing Tracker',
+            display: 'Local Sourcing Tracker',
+            icon: '🧭',
+            description: 'Local vs imported sourcing analytics'
+        },
+        REPORTS_EXPORT: {
+            path: 'reports-export',
+            name: 'Reports & Export',
+            display: 'Reports & Export',
+            icon: '📤',
+            description: 'Reports and data export'
+        },
+        FARMER_REGISTRATION: {
+            path: 'farmer-registration',
+            name: 'Farmer Registration',
+            display: 'Farmer Registration',
+            icon: '📝',
+            description: 'Onboard suppliers'
+        },
+        SETTINGS: {
+            path: 'settings',
+            name: 'Settings',
+            display: 'Settings',
+            icon: '⚙️',
+            description: 'FPIFSTS configuration'
+        },
+        LEGACY_DASHBOARD: {
+            path: 'dashboard',
+            name: 'National Dashboard',
+            display: 'National Dashboard (legacy #)',
             icon: '📊',
-            description: 'Supply chain reports'
+            description: 'Alias for national-dashboard'
         }
     },
 
@@ -683,6 +834,186 @@ const MALFB_SUB_ROUTES = {
             icon: '🗓️',
             description: 'Record meeting minutes and decisions'
         }
+    },
+
+    // MALFB Trade IMS — hash routes (see malfb-trade-ims.js + MALFB_Trade_IMS.html)
+    MALFB_TRADE_IMS: {
+        NATIONAL_DASHBOARD: {
+            path: 'national-dashboard',
+            name: 'National Trade Dashboard',
+            display: 'National Trade Dashboard',
+            icon: '🏠',
+            description: 'Ag import/export overview'
+        },
+        TRADE_BALANCE: {
+            path: 'trade-balance',
+            name: 'Trade Balance — Historical Analysis',
+            display: 'Trade Balance',
+            icon: '🔭',
+            description: 'Historical export vs import trends and annual table'
+        },
+        PERFORMANCE_INDEX: {
+            path: 'performance-index',
+            name: 'MALFB Performance Index',
+            display: 'MALFB Performance Index',
+            icon: '✨',
+            description: 'Composite trade and program performance index'
+        },
+        EXPORT_PERFORMANCE: {
+            path: 'export-performance',
+            name: 'Export Performance Analysis',
+            display: 'Export Performance',
+            icon: '📊',
+            description: 'Commodity table, destinations, opportunities'
+        },
+        KAVA_EXPORTS: {
+            path: 'kava-exports',
+            name: 'Kava Exports',
+            display: 'Kava Exports',
+            icon: '☘',
+            description: 'Prepared kava and export markets'
+        },
+        BEEF_CATTLE: {
+            path: 'beef-cattle',
+            name: 'Beef & Cattle',
+            display: 'Beef & Cattle',
+            icon: '🐄',
+            description: 'Live cattle and beef exports'
+        },
+        COCONUT_PRODUCTS: {
+            path: 'coconut-products',
+            name: 'Coconut Products',
+            display: 'Coconut Products',
+            icon: '🥥',
+            description: 'Copra, oil, and processing'
+        },
+        CACAO_COFFEE_TIMBER: {
+            path: 'cacao-coffee-timber',
+            name: 'Cacao, Coffee, Timber',
+            display: 'Cacao, Coffee, Timber',
+            icon: '🌿',
+            description: 'Wood and tree-crop export lines'
+        },
+        IMPORT_MONITORING: {
+            path: 'import-monitoring',
+            name: 'Import Monitoring',
+            display: 'Import Monitoring',
+            icon: '📥',
+            description: 'Import values, alerts, and risk flags'
+        },
+        FOOD_IMPORTS: {
+            path: 'food-imports',
+            name: 'Food Import Monitoring',
+            display: 'Food Import Monitoring',
+            icon: '🍽',
+            description: 'Food imports vs local production capacity'
+        },
+        IMPORT_SUBSTITUTION: {
+            path: 'import-substitution',
+            name: 'Import Substitution Tracker',
+            display: 'Import Substitution Tracker',
+            icon: '🔄',
+            description: 'Substitution savings by category (2021–2026)'
+        },
+        LOCAL_PRODUCTION_DATA: {
+            path: 'local-production-data',
+            name: 'Local Production Data',
+            display: 'Local Production Data',
+            icon: '🌽',
+            description: 'National and program production indicators'
+        },
+        DOMESTIC_DEMAND_ANALYSIS: {
+            path: 'domestic-demand-analysis',
+            name: 'Domestic Demand Analysis',
+            display: 'Domestic Demand Analysis',
+            icon: '🏟',
+            description: 'Domestic consumption and demand drivers'
+        },
+        EXTERNAL_MARKET_DEMAND: {
+            path: 'external-market-demand',
+            name: 'External Market Demand',
+            display: 'External Market Demand',
+            icon: '🌐',
+            description: 'Buyer demand and export pipelines'
+        },
+        VBS_DATA_INTEGRATION: {
+            path: 'vbs-data-integration',
+            name: 'VBS Data Integration',
+            display: 'VBS Data Integration',
+            icon: '📊',
+            description: 'VBS / customs sync and data quality'
+        },
+        WORLD_MARKET_PRICES: {
+            path: 'world-market-prices',
+            name: 'World Market Prices',
+            display: 'World Market Prices',
+            icon: '💰',
+            description: 'International commodity benchmarks'
+        },
+        REPORTS_EXPORT: {
+            path: 'reports-export',
+            name: 'Reports & Export',
+            display: 'Reports & Export',
+            icon: '📄',
+            description: 'Ministry reports and data extracts'
+        },
+        // Legacy hashes (see LEGACY_ROUTE in malfb-trade-ims.js)
+        EXPORT_TRENDS: {
+            path: 'export-trends',
+            name: 'Export trends',
+            display: 'Export trends (→ Export Performance)',
+            icon: '📈',
+            description: 'Alias route'
+        },
+        IMPORT_SUBSTITUTION_OUTLOOK: {
+            path: 'import-substitution-outlook',
+            name: 'Import substitution outlook',
+            display: 'Substitution outlook (→ Import Substitution)',
+            icon: '🔁',
+            description: 'Alias route'
+        },
+        TRADE_PROMOTION: {
+            path: 'trade-promotion',
+            name: 'Trade promotion data',
+            display: 'Trade promotion (→ External Market Demand)',
+            icon: '★',
+            description: 'Alias route'
+        },
+        VBS_CUSTOMS: {
+            path: 'vbs-customs',
+            name: 'VBS / customs integration',
+            display: 'VBS / customs (→ VBS Data Integration)',
+            icon: '⬡',
+            description: 'Alias route'
+        },
+        HISTORICAL_ANALYSIS: {
+            path: 'historical-analysis',
+            name: 'Historical trade analysis',
+            display: 'Historical analysis (→ Trade Balance)',
+            icon: '📈',
+            description: 'Alias route'
+        },
+        FOOD_IMPORT_MONITORING_ALIAS: {
+            path: 'food-import-monitoring',
+            name: 'Food import monitoring',
+            display: 'Food import monitoring (alias)',
+            icon: '🍽',
+            description: 'Alias → food-imports'
+        },
+        SUBSTITUTION_TRACKER_ALIAS: {
+            path: 'import-substitution-tracker',
+            name: 'Import substitution tracker',
+            display: 'Substitution tracker (alias)',
+            icon: '🔄',
+            description: 'Alias → import-substitution'
+        },
+        DOMESTIC_DEMAND_ALIAS: {
+            path: 'domestic-demand',
+            name: 'Domestic demand',
+            display: 'Domestic demand (alias)',
+            icon: '🏟',
+            description: 'Alias → domestic-demand-analysis'
+        }
     }
 };
 
@@ -700,7 +1031,8 @@ function getModuleSubRoutes(moduleName) {
         'NFI Management System': 'NFI_MANAGEMENT_SYSTEM',
         'Livestock Management': 'LIVESTOCK_MANAGEMENT',
         'FPIFSTS': 'FSI',
-        'MALFB Executive Todo': 'MALFB_EXECUTIVE_TODO'
+        'MALFB Executive Todo': 'MALFB_EXECUTIVE_TODO',
+        'MALFB Trade IMS': 'MALFB_TRADE_IMS'
     };
 
     const subRouteKey = moduleMap[moduleName];

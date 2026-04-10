@@ -7,6 +7,73 @@
 let appRouter = null;
 
 // ═══════════════════════════════════════════════════════════════
+// ACCESS: full ministry vs single department (session / MALFB_AUTH)
+// ═══════════════════════════════════════════════════════════════
+
+function abpSessionRole() {
+    return (sessionStorage.getItem('userRole') || '').trim();
+}
+
+function abpSessionDepartment() {
+    return (sessionStorage.getItem('userDepartment') || '').trim();
+}
+
+function abpCanSeeAllDepartments() {
+    const r = abpSessionRole();
+    if (window.MALFB_AUTH) {
+        if (typeof MALFB_AUTH.isAdmin === 'function' && MALFB_AUTH.isAdmin()) return true;
+        if (typeof MALFB_AUTH.isMinister === 'function' && MALFB_AUTH.isMinister()) return true;
+    }
+    return (
+        r === 'Director General' ||
+        r === 'System Administrator' ||
+        r === 'Minister'
+    );
+}
+
+/**
+ * Map login profile department string to business-plan JSON key.
+ */
+function abpMapUserDepartmentToKey(deptLabel) {
+    if (!deptLabel) return null;
+    const d = deptLabel.toLowerCase();
+    if (d === 'executive' || d === 'system') return null;
+    if (d.includes('biosecurity')) return 'biosecurity';
+    if (d.includes('forestry') || d.includes('forest')) return 'forests';
+    if (d.includes('agriculture') || d.includes('dard')) return 'dard';
+    if (d.includes('livestock')) return 'livestock';
+    if (d.includes('corporate')) return 'corporate';
+    if (d.includes('finance') || d.includes('planning') || d.includes('ppme')) return 'corporate';
+    return null;
+}
+
+/**
+ * @returns {'all'|'department'|'none'}
+ */
+function abpAccessScope() {
+    if (abpCanSeeAllDepartments()) return 'all';
+    const k = abpMapUserDepartmentToKey(abpSessionDepartment());
+    return k ? 'department' : 'none';
+}
+
+function abpGetRestrictedDeptKey() {
+    return abpAccessScope() === 'department' ? abpMapUserDepartmentToKey(abpSessionDepartment()) : null;
+}
+
+window.abpCanSeeAllDepartments = abpCanSeeAllDepartments;
+window.abpMapUserDepartmentToKey = abpMapUserDepartmentToKey;
+window.abpAccessScope = abpAccessScope;
+window.abpGetRestrictedDeptKey = abpGetRestrictedDeptKey;
+
+function abpNotify(message, type = 'warning') {
+    if (typeof window.showNotification === 'function') {
+        window.showNotification(message, type);
+    } else {
+        console.warn('[ABP]', message);
+    }
+}
+
+// ═══════════════════════════════════════════════════════════════
 // CORE NAVIGATION FUNCTIONS (Available immediately)
 // ═══════════════════════════════════════════════════════════════
 
@@ -16,6 +83,37 @@ let appRouter = null;
  * @param {boolean} updateHash - Whether to update the URL hash (default: true)
  */
 function showView(viewId, updateHash = true) {
+    const scope = typeof abpAccessScope === 'function' ? abpAccessScope() : 'all';
+
+    if (scope !== 'all' && viewId === 'programs') {
+        abpNotify(
+            'Cross-department strategic programs are visible to System Administrator, Minister, and Director General only.',
+            'warning'
+        );
+        viewId = 'departments';
+        if (updateHash) {
+            if (appRouter) {
+                appRouter.replaceRoute('departments');
+            } else if (window.location.hash !== '#departments') {
+                window.location.replace('#departments');
+            }
+            updateHash = false;
+        }
+    }
+
+    if (scope === 'none' && viewId === 'reports') {
+        abpNotify(
+            'Reports require a programme department on your user profile. Contact the System Administrator.',
+            'warning'
+        );
+        viewId = 'departments';
+        if (updateHash) {
+            if (appRouter) appRouter.replaceRoute('departments');
+            else if (window.location.hash !== '#departments') window.location.replace('#departments');
+            updateHash = false;
+        }
+    }
+
     // Hide all views
     const views = document.querySelectorAll('.view');
     views.forEach(view => {
@@ -142,6 +240,7 @@ document.addEventListener('DOMContentLoaded', function () {
 async function initializeApp() {
     // Initialize router with all views
     initializeRouter();
+    initBpQuarterlyEntryBindings();
 
     // Start in a usable state immediately even if data loading is slow.
     if (!window.location.hash) {
@@ -154,6 +253,9 @@ async function initializeApp() {
             window.businessPlanData = data;
             if (!data) {
                 showNotification('Running with limited mode: data source unavailable.', 'warning');
+            } else if (abpAccessScope() === 'department' && typeof setDept === 'function') {
+                const k = abpGetRestrictedDeptKey();
+                if (k) setDept(k);
             }
         })
         .catch((error) => {
@@ -162,8 +264,8 @@ async function initializeApp() {
             showNotification('Data is taking too long. Page is open in limited mode.', 'warning');
         });
 
-    // Apply department-based access control
-    applyDepartmentAccess();
+    // Role / department scope (DG, Minister, SysAdmin = all; others = one department)
+    applyAbpAccessControl();
 
     // Store initial state
     sessionStorage.setItem('businessPlanLoaded', 'true');
@@ -211,10 +313,6 @@ async function initializeApp() {
                 handler: () => showView('entry', false),
                 options: { title: 'Update Progress' }
             },
-            'subprograms': {
-                handler: () => showView('entry', false),
-                options: { title: 'Sub-Programs' }
-            },
             'behind-schedule': {
                 handler: () => {
                     showView('programs', false);
@@ -259,6 +357,125 @@ async function initializeApp() {
                 options: { title: 'Settings' }
             }
         });
+
+        Object.keys(appRouter.routes).forEach((k) => {
+            if (appRouter.routes[k]) appRouter.routes[k].requiresAuth = false;
+        });
+
+        const alias = (path, targetView, title) => {
+            appRouter.register(path, () => showView(targetView, false), {
+                title: title || path,
+                requiresAuth: false
+            });
+        };
+
+        alias('pmis-data-entry', 'entry', 'Update Progress');
+        alias('data-entry', 'entry', 'Update Progress');
+        alias('performance-dashboard', 'dashboard', 'Performance Dashboard');
+        alias('strategic-programs', 'programs', 'Strategic Programs');
+        alias('department-performance', 'departments', 'Departments');
+        alias('performance-reports', 'reports', 'Reports');
+
+        appRouter.register(
+            'subprograms',
+            () => {
+                showView('dashboard', false);
+                requestAnimationFrame(() => {
+                    const el = document.getElementById('abp-subprogram-tracker');
+                    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+            },
+            { title: 'Sub-Programs', requiresAuth: false }
+        );
+
+        window.abpRouter = appRouter;
+        window.navigateAbp = navigateToView;
+    }
+
+    function initBpQuarterlyEntryBindings() {
+        const main = document.getElementById('main');
+        if (!main) return;
+
+        function parseAllocVT(str) {
+            return parseInt(String(str || '').replace(/,/g, ''), 10) || 0;
+        }
+
+        function updateBpKpiRow(row) {
+            if (!row) return;
+            const q1t = parseFloat(row.getAttribute('data-q1-target'), 10);
+            const input = row.querySelector('.bp-kpi-actual');
+            const fill = row.querySelector('.bp-mini-fill');
+            const label = row.querySelector('.bp-kpi-label');
+            if (!input || !fill || !label) return;
+
+            const actual = parseFloat(input.value, 10);
+            const safeActual = Number.isFinite(actual) ? Math.max(0, actual) : 0;
+
+            label.classList.remove('is-green', 'is-amber', 'is-red', 'is-gray');
+
+            let pctText = 'N/A';
+            let width = 0;
+            let color = '#bdc3c7';
+
+            if (q1t === 0) {
+                if (safeActual > 0) {
+                    pctText = '100%';
+                    width = 100;
+                    color = '#1A7A3C';
+                    label.classList.add('is-green');
+                } else {
+                    pctText = 'N/A';
+                    width = 0;
+                    label.classList.add('is-gray');
+                }
+            } else {
+                const pct = Math.min(100, Math.round((safeActual / q1t) * 100));
+                pctText = pct + '%';
+                width = pct;
+                if (pct >= 100) {
+                    color = '#1A7A3C';
+                    label.classList.add('is-green');
+                } else if (pct >= 80) {
+                    color = '#D4A843';
+                    label.classList.add('is-amber');
+                } else {
+                    color = '#C0392B';
+                    label.classList.add('is-red');
+                }
+            }
+
+            label.textContent = pctText;
+            fill.style.width = width + '%';
+            fill.style.background = color;
+        }
+
+        function updateBpBudgetUtil() {
+            const allocInput = main.querySelector('.bp-budget-alloc');
+            const spentInput = main.querySelector('.bp-budget-spent');
+            const pctEl = main.querySelector('.bp-budget-pct');
+            const fill = main.querySelector('.bp-budget-fill');
+            if (!allocInput || !spentInput || !pctEl || !fill) return;
+
+            const alloc = parseAllocVT(allocInput.value);
+            const spent = parseFloat(spentInput.value, 10) || 0;
+            const pct = alloc > 0 ? Math.min(100, Math.round((spent / alloc) * 1000) / 10) : 0;
+            pctEl.textContent = pct + '%';
+            fill.style.width = pct + '%';
+            fill.style.background = pct >= 90 ? '#1A7A3C' : pct >= 70 ? '#E67E22' : '#C0392B';
+        }
+
+        main.addEventListener('input', (e) => {
+            const t = e.target;
+            if (t.classList.contains('bp-kpi-actual')) {
+                updateBpKpiRow(t.closest('.bp-kpi-row'));
+            }
+            if (t.classList.contains('bp-budget-spent')) {
+                updateBpBudgetUtil();
+            }
+        });
+
+        main.querySelectorAll('.bp-kpi-row').forEach(updateBpKpiRow);
+        updateBpBudgetUtil();
     }
 
     /**
@@ -347,77 +564,215 @@ async function initializeApp() {
         }
     }
 
-    /**
-     * Apply department-based access control.
-     * Directors can only view their own department's data.
-     */
-    function applyDepartmentAccess() {
-        const userDepartment = sessionStorage.getItem('userDepartment');
-        const userRole = sessionStorage.getItem('userRole');
+    function hideAbpStrategicNavigation() {
+        document.querySelectorAll('.topbar-nav .tn').forEach((tn) => {
+            if (tn.textContent.includes('Programs')) tn.style.display = 'none';
+        });
+        document.querySelectorAll('.sidebar .sb-item').forEach((item) => {
+            const oc = (item.getAttribute('onclick') || '').replace(/\s/g, '');
+            if (
+                oc.includes("navigateToView('programs')") ||
+                oc.includes("navigateToView('behind-schedule')") ||
+                oc.includes("navigateToView('on-track')")
+            ) {
+                item.style.display = 'none';
+            }
+        });
+    }
 
-        // Map department names to tab identifiers
-        const deptMap = {
-            'Corporate': 'corporate',
-            'Agriculture': 'dard',
-            'DARD': 'dard',
-            'Livestock': 'livestock',
-            'Forests': 'forests',
-            'Forestry': 'forests',
-            'Biosecurity': 'biosecurity'
+    function setAbpMinistryReportVisibility(showMinistry) {
+        document.querySelectorAll('.abp-ministry-only').forEach((el) => {
+            el.style.display = showMinistry ? '' : 'none';
+        });
+        const ph = document.getElementById('abp-dept-reports-placeholder');
+        if (ph) ph.style.display = showMinistry ? 'none' : 'block';
+    }
+
+    function filterDashboardForDepartment(deptKey) {
+        const labelMap = {
+            dard: ['dard'],
+            livestock: ['livestock'],
+            forests: ['forests', 'forest'],
+            biosecurity: ['biosecurity'],
+            corporate: ['corporate']
         };
+        const tokens = labelMap[deptKey] || [deptKey];
 
-        const userDeptKey = deptMap[userDepartment];
-        const isDirector = userRole && (userRole.includes('Director') || userRole.includes('director'));
-        const isAdmin = userRole && (userRole.includes('Admin') || userRole.includes('admin') || userRole.includes('Super'));
+        const dash = document.getElementById('view-dashboard');
+        if (!dash) return;
 
-        // If user is a director (not admin), filter departments
-        if (isDirector && !isAdmin && userDeptKey) {
-            // Hide all department tabs except the user's department
-            const deptTabs = document.querySelectorAll('.dept-tab');
-            deptTabs.forEach(tab => {
-                const tabText = tab.textContent.toLowerCase();
-                const isUserDept = tabText.includes(userDeptKey) ||
-                    (userDeptKey === 'dard' && tabText.includes('dard')) ||
-                    (userDeptKey === 'livestock' && tabText.includes('livestock')) ||
-                    (userDeptKey === 'forests' && tabText.includes('forests')) ||
-                    (userDeptKey === 'biosecurity' && tabText.includes('biosecurity')) ||
-                    (userDeptKey === 'corporate' && tabText.includes('corporate'));
+        const kpi = dash.querySelector('.kpi-grid');
+        if (kpi) kpi.style.display = 'none';
 
-                if (!isUserDept) {
-                    tab.style.display = 'none';
-                } else {
-                    // Auto-select the user's department tab
-                    tab.classList.add('active');
-                    // Trigger the department view
-                    if (tab.hasAttribute('onclick')) {
-                        setTimeout(() => {
-                            setDept(userDeptKey);
-                        }, 100);
-                    }
-                }
+        dash.querySelectorAll('.g2 > .card').forEach((card) => {
+            const t = card.querySelector('.card-title');
+            if (t && t.textContent.includes('Strategic Objectives')) {
+                card.style.display = 'none';
+            }
+        });
+
+        const deptRows = dash.querySelectorAll('.g2 .card .tbl tr');
+        deptRows.forEach((tr, idx) => {
+            if (idx === 0) return;
+            const strong = tr.querySelector('td strong');
+            if (!strong) return;
+            const txt = strong.textContent.toLowerCase();
+            const match = tokens.some((tok) => txt.includes(tok));
+            tr.style.display = match ? '' : 'none';
+        });
+
+        const tracker = dash.querySelector('#abp-subprogram-tracker table.tbl');
+        if (tracker) {
+            const rows = tracker.querySelectorAll('tr');
+            rows.forEach((tr, idx) => {
+                if (idx === 0) return;
+                const cells = tr.querySelectorAll('td');
+                const deptCell = cells[1];
+                if (!deptCell) return;
+                const d = deptCell.textContent.trim().toLowerCase();
+                let match = false;
+                if (deptKey === 'dard') match = d === 'dard';
+                else if (deptKey === 'livestock') match = d === 'livestock';
+                else if (deptKey === 'forests') match = d === 'forests';
+                else if (deptKey === 'biosecurity') match = d.includes('biosecurity');
+                else if (deptKey === 'corporate') match = d.includes('corporate') || d.includes('ppme');
+                tr.style.display = match ? '' : 'none';
             });
-
-            // Add restriction notice
-            addAccessNotice(userDepartment);
         }
     }
 
-    /**
-     * Add access restriction notice for department directors
-     */
-    function addAccessNotice(department) {
+    function applyEntryDepartmentSelect(deptKey) {
+        const view = document.getElementById('view-entry');
+        if (!view) return;
+        const select = view.querySelector('.card select');
+        if (!select || select.options.length === 0) return;
+
+        const keep = [];
+        for (let i = 0; i < select.options.length; i++) {
+            const opt = select.options[i];
+            const text = opt.textContent.toLowerCase();
+            let ok = false;
+            if (deptKey === 'dard') ok = text.includes('dard');
+            else if (deptKey === 'livestock') ok = text.includes('livestock');
+            else if (deptKey === 'forests') ok = text.includes('forest');
+            else if (deptKey === 'biosecurity') ok = text.includes('biosecurity');
+            else if (deptKey === 'corporate') ok = text.includes('corporate');
+            if (ok) keep.push(opt);
+        }
+        if (keep.length === 1) {
+            select.innerHTML = '';
+            select.appendChild(keep[0]);
+            select.disabled = true;
+        } else if (keep.length > 1) {
+            select.innerHTML = '';
+            keep.forEach((o) => select.appendChild(o));
+        }
+    }
+
+    function addAbpAccessNotice(departmentLabel, message) {
         const dashboardView = document.getElementById('view-dashboard');
         if (dashboardView && !document.getElementById('accessNotice')) {
             const notice = document.createElement('div');
             notice.id = 'accessNotice';
             notice.className = 'alert info';
-            notice.style.marginBottom = '20px';
+            notice.style.marginBottom = '16px';
             notice.innerHTML = `
             <span>ℹ️</span>
-            <span><strong>Department Access:</strong> You are viewing data for <strong>${department}</strong> department only. Contact your administrator for cross-department access.</span>
+            <span><strong>Department access:</strong> ${message || `You are viewing the Annual Business Plan for <strong>${departmentLabel}</strong> only. Ministry-wide views are available to System Administrator, Minister, and Director General.`}</span>
         `;
             dashboardView.insertBefore(notice, dashboardView.firstChild);
         }
+    }
+
+    function applyDepartmentTabsForRestrictedUser(deptKey) {
+        const deptTabs = document.querySelectorAll('#view-departments .dept-tab');
+        deptTabs.forEach((tab) => {
+            tab.classList.remove('active');
+            const tabText = tab.textContent.toLowerCase();
+            const isUserDept =
+                (deptKey === 'dard' && tabText.includes('dard')) ||
+                (deptKey === 'livestock' && tabText.includes('livestock')) ||
+                (deptKey === 'forests' && tabText.includes('forests')) ||
+                (deptKey === 'biosecurity' && tabText.includes('biosecurity')) ||
+                (deptKey === 'corporate' && tabText.includes('corporate'));
+
+            if (!isUserDept) {
+                tab.style.display = 'none';
+            } else {
+                tab.style.display = '';
+                tab.classList.add('active');
+            }
+        });
+        setTimeout(() => {
+            if (typeof setDept === 'function') {
+                setDept(deptKey);
+            }
+        }, 150);
+    }
+
+    function applyAbpNoDepartmentScope() {
+        hideAbpStrategicNavigation();
+        setAbpMinistryReportVisibility(false);
+
+        const dash = document.getElementById('view-dashboard');
+        if (dash) {
+            if (!document.getElementById('accessNotice')) {
+                const notice = document.createElement('div');
+                notice.id = 'accessNotice';
+                notice.className = 'alert warn';
+                notice.style.marginBottom = '16px';
+                notice.innerHTML =
+                    '<span>⚠️</span><span><strong>No programme department on your profile.</strong> The Annual Business Plan is organised by department. Ask the System Administrator to assign the correct department to your account.</span>';
+                dash.insertBefore(notice, dash.firstChild);
+            }
+            dash.querySelector('.kpi-grid')?.style.setProperty('display', 'none');
+            dash.querySelectorAll('.g2 > .card').forEach((c) => {
+                c.style.display = 'none';
+            });
+            dash.querySelector('#abp-subprogram-tracker')?.style.setProperty('display', 'none');
+        }
+
+        const deptView = document.getElementById('view-departments');
+        if (deptView) {
+            deptView.querySelectorAll('.dept-tab').forEach((t) => {
+                t.style.display = 'none';
+            });
+            const box = document.getElementById('dept-content');
+            if (box) {
+                box.innerHTML =
+                    '<div class="alert warn"><span>⚠️</span><span>Department data is unavailable until your user profile is linked to a programme department (Agriculture, Livestock, Forests, Biosecurity, or Corporate).</span></div>';
+            }
+        }
+
+        document.getElementById('view-entry')?.style.setProperty('pointer-events', 'none');
+        document.getElementById('view-entry')?.setAttribute('aria-disabled', 'true');
+    }
+
+    /**
+     * Apply ministry-wide vs single-department visibility from session role/department.
+     */
+    function applyAbpAccessControl() {
+        const scope = abpAccessScope();
+        if (scope === 'all') {
+            setAbpMinistryReportVisibility(true);
+            return;
+        }
+
+        hideAbpStrategicNavigation();
+
+        if (scope === 'none') {
+            applyAbpNoDepartmentScope();
+            return;
+        }
+
+        const deptKey = abpGetRestrictedDeptKey();
+        if (!deptKey) return;
+
+        setAbpMinistryReportVisibility(false);
+        filterDashboardForDepartment(deptKey);
+        applyDepartmentTabsForRestrictedUser(deptKey);
+        applyEntryDepartmentSelect(deptKey);
+        addAbpAccessNotice(abpSessionDepartment(), null);
     }
 
     /**
@@ -571,18 +926,21 @@ async function initializeApp() {
             }
         });
 
-        // Filter program cards
+        // Filter program cards (always keep "Total Budget by Department" visible)
         const programCards = programsView.querySelectorAll('.g3 > .card');
         programCards.forEach(card => {
+            const cardTitle = card.querySelector('.card-title');
+            const titleText = cardTitle ? cardTitle.textContent : '';
+            if (titleText.includes('Budget by Department')) {
+                card.style.display = 'block';
+                return;
+            }
             if (programCode === 'all') {
                 card.style.display = 'block';
+            } else if (cardTitle && cardTitle.textContent.includes(programCode.toUpperCase())) {
+                card.style.display = 'block';
             } else {
-                const cardTitle = card.querySelector('.card-title');
-                if (cardTitle && cardTitle.textContent.includes(programCode.toUpperCase())) {
-                    card.style.display = 'block';
-                } else {
-                    card.style.display = 'none';
-                }
+                card.style.display = 'none';
             }
         });
 
@@ -749,7 +1107,6 @@ async function initializeApp() {
 
     // Export functions to global scope for HTML onclick handlers
     window.showView = showView;
-    window.setDept = setDept;
     window.exportToCSV = exportToCSV;
     window.formatCurrency = formatCurrency;
     window.navigateToView = navigateToView;

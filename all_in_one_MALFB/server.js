@@ -10,10 +10,20 @@ require('dotenv').config();
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+// Behind nginx: use 127.0.0.1. For direct LAN access: BIND_HOST=0.0.0.0
+const BIND_HOST = process.env.BIND_HOST !== undefined ? process.env.BIND_HOST : '127.0.0.1';
+
+app.set('trust proxy', 1);
 
 // Middleware
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
+
+// Trade IMS — explicit route (matches production URL path; case-sensitive on Linux)
+app.get('/MALFB_Trade_IMS.html', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'MALFB_Trade_IMS.html'));
+});
+
 app.use(express.static(path.join(__dirname, 'public')));
 
 // Routes
@@ -86,8 +96,9 @@ app.use((req, res) => {
 });
 
 // Start server
-app.listen(PORT, () => {
-    console.log(`✅ MALFB Server running at http://localhost:${PORT}`);
-    console.log(`📱 Open this URL in your browser to access the application`);
+app.listen(PORT, BIND_HOST, () => {
+    const urlHost = BIND_HOST === '0.0.0.0' ? 'localhost' : BIND_HOST;
+    console.log(`✅ MALFB Server listening at http://${urlHost}:${PORT} (bind ${BIND_HOST}:${PORT})`);
+    console.log(`📱 Use HTTPS via nginx, or open the URL above when BIND_HOST=0.0.0.0`);
     console.log(`🛑 Press Ctrl+C to stop the server`);
 });

@@ -701,6 +701,100 @@ body {
     font-size: 11px;
 }
 
+.bp-kpi-status-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: stretch;
+}
+
+.bp-mini-track {
+    height: 8px;
+    border-radius: 4px;
+    background: var(--gray2);
+    overflow: hidden;
+}
+
+.bp-mini-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 4px;
+    transition: width 0.2s ease, background 0.2s ease;
+}
+
+.bp-kpi-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--gray5);
+}
+
+.bp-kpi-label.is-green {
+    color: #1A7A3C;
+}
+
+.bp-kpi-label.is-amber {
+    color: #B7950B;
+}
+
+.bp-kpi-label.is-red {
+    color: #C0392B;
+}
+
+.bp-kpi-label.is-gray {
+    color: var(--gray4);
+}
+
+.bp-budget-lbl {
+    font-size: 11px;
+    color: var(--gray4);
+    display: block;
+}
+
+.bp-budget-util {
+    margin-top: 8px;
+}
+
+.bp-budget-util-hdr {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    margin-bottom: 6px;
+    color: var(--gray4);
+}
+
+.bp-budget-util-hdr strong {
+    color: var(--navy);
+}
+
+.abp-report-banner {
+    background: var(--navy);
+    color: #fff;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+}
+
+.abp-report-banner .abp-rb-logo {
+    font-size: 28px;
+    flex-shrink: 0;
+}
+
+.abp-report-banner h2 {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0 0 6px;
+    color: var(--gold2, #F5C355);
+}
+
+.abp-report-banner .abp-rb-meta {
+    font-size: 10px;
+    opacity: 0.9;
+    line-height: 1.5;
+}
+
 /* ─────────────────────────────────────────────────────────────
    VIEW VISIBILITY
    ───────────────────────────────────────────────────────────── */
