@@ -4,9 +4,9 @@
 
 Ministry of Agriculture, Livestock, Forestry and Biosecurity (MALFB)
 
-Document version: 1.0 · April 2026
+Document version: 1.1 · April 2026
 
-This manual describes the web modules delivered in the `public` application: login, main dashboard, and specialised trackers. Screens and labels may vary slightly by deployment. For technical deployment, see your system administrator.
+This manual describes the web modules delivered in the `public` application: login, main dashboard, and specialised trackers. **Figures** are embedded in the PDF: either **live screenshots** of the training UI (after running the capture script below) or **branded placeholders** until you replace them. Screens and labels may vary slightly by deployment. For technical deployment, see your system administrator.
 
 ---
 
@@ -26,6 +26,8 @@ Use a current version of Chrome, Edge, or Firefox. JavaScript must be enabled.
 - After sign-in you are redirected to **My Dashboard** (`dashboard.html`).
 - Sessions expire after a period of inactivity; sign in again if prompted.
 - Use **Logout** to clear your session on shared computers.
+
+![Sign-in page — email, password, and ministry branding](manual-figures/01-login.png)
 
 ---
 
@@ -69,6 +71,8 @@ After login, **My Dashboard** lists **module cards** you may open.
 - Use **All Modules** or the grid to navigate; use **Logout** to exit.
 - Department branding in the header reflects your organisational assignment where configured.
 
+![My Dashboard — module cards available to your account](manual-figures/02-dashboard.png)
+
 ---
 
 ## 4. Project Management Information System (`project-management.html`)
@@ -86,6 +90,8 @@ After login, **My Dashboard** lists **module cards** you may open.
 **URLs (hash routes)**
 
 Examples: `#home`, `#gip-projects`, `#external-ministry`, `#soe-projects`, `#in-kind-partnerships`, `#portfolio-reports`, `#admin`.
+
+![Project Management — home overview and navigation](manual-figures/03-project-management.png)
 
 ---
 
@@ -106,6 +112,8 @@ Examples: `#home`, `#gip-projects`, `#external-ministry`, `#soe-projects`, `#in-
 
 Examples: `#dashboard`, `#programs`, `#departments`, `#entry`, `#reports`, `#subprograms` (scrolls to sub-program tracker on dashboard). Aliases include `#performance-dashboard`, `#strategic-programs`, `#department-performance`, `#data-entry`, `#pmis-data-entry`.
 
+![Annual Business Plan Tracker — performance dashboard sample view](manual-figures/04-annual-business-plan.png)
+
 ---
 
 ## 6. FPIFSTS — Farm-to-Public Institution Food Supply (`fsi.html`)
@@ -113,6 +121,8 @@ Examples: `#dashboard`, `#programs`, `#departments`, `#entry`, `#reports`, `#sub
 **Purpose:** Track institutions, farmers, purchases, prices, nutrition, forecasting, local sourcing, and related registers.
 
 Use the module sidebar and in-page tabs. Hash routes are configured for deep links (e.g. institutions, farmers, record purchase) as implemented in your build.
+
+![FPIFSTS — farm-to-institution module layout](manual-figures/05-fpifsts.png)
 
 ---
 
@@ -122,6 +132,8 @@ Use the module sidebar and in-page tabs. Hash routes are configured for deep lin
 
 Navigation uses hash routes aligned with `routes.js` (e.g. overview, exports, imports). Use export buttons where present for demo CSV or print.
 
+![MALFB Trade IMS — trade dashboards and indicators](manual-figures/06-trade-ims.png)
+
 ---
 
 ## 8. Procurement (`procurement.html`)
@@ -129,6 +141,8 @@ Navigation uses hash routes aligned with `routes.js` (e.g. overview, exports, im
 **Purpose:** Procurement workflow — requests, orders, vendors (as implemented on the page).
 
 Open from the dashboard if your role includes **Procurement**.
+
+![Procurement — workflow screens](manual-figures/07-procurement.png)
 
 ---
 
@@ -138,6 +152,8 @@ Open from the dashboard if your role includes **Procurement**.
 
 Typically used by **Warehouse** and other supply-chain roles.
 
+![NFI Management System — national food programme views](manual-figures/08-nfi.png)
+
 ---
 
 ## 10. MALFB Executive Todo (`malfb-executive-todo.html`)
@@ -146,6 +162,8 @@ Typically used by **Warehouse** and other supply-chain roles.
 
 Provisioned for executive and director-level profiles where enabled.
 
+![MALFB Executive Todo — executive action tracking](manual-figures/09-executive-todo.png)
+
 ---
 
 ## 11. System Admin Panel (`admin.html`)
@@ -153,6 +171,8 @@ Provisioned for executive and director-level profiles where enabled.
 **Purpose:** User management, permissions, and configuration (admin-only).
 
 Only **System Administrator** (or equivalent) should use this module. After changes, users may need to sign out and sign in again to refresh module visibility.
+
+![System Admin Panel — users and configuration (administrator only)](manual-figures/10-admin.png)
 
 ---
 
@@ -177,10 +197,13 @@ Only **System Administrator** (or equivalent) should use this module. After chan
 | Item | Value |
 |------|--------|
 | Title | MALFB IMS User Manual |
-| Version | 1.0 |
+| Version | 1.1 |
 | Date | April 2026 |
 | Generated PDF | `public/docs/MALFB_User_Manual.pdf` |
 
-Rebuild the PDF from the repository root (after installing dependencies once):
+**Regenerate figures and PDF** from the repository root (same folder as `public/` and `docs/`):
 
-`python3 scripts/build_malfb_user_manual_pdf.py`
+1. Install once: `python3 -m pip install fpdf2 playwright pillow` then either `playwright install chromium` **or** set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to your system Chromium/Chrome binary.
+2. Capture screenshots (demo System Administrator login): `python3 scripts/capture_manual_screenshots.py`
+3. (Optional) If you cannot run a browser in CI, generate placeholders: `python3 scripts/generate_manual_placeholders.py`
+4. Build PDF: `python3 scripts/build_malfb_user_manual_pdf.py`
