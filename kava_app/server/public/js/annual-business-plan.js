@@ -270,8 +270,25 @@ function initializeSidebarNav() {
 // Initialize sidebar on load
 initializeSidebarNav();
 
+/**
+ * Navigate to home/index page
+ */
+function goHome() {
+    window.location.href = '/index.html';
+}
+
+/**
+ * Logout and return to login page
+ */
+function logout() {
+    sessionStorage.clear();
+    window.location.href = '/login.html';
+}
+
 // Export functions to global scope for HTML onclick handlers
 window.showView = showView;
 window.setDept = setDept;
 window.exportToCSV = exportToCSV;
 window.formatCurrency = formatCurrency;
+window.goHome = goHome;
+window.logout = logout;

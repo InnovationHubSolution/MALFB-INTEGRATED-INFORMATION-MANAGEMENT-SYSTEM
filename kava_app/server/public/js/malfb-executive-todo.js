@@ -217,8 +217,23 @@ function switchRole(role) {
   renderMyTasks(role);
 }
 
+/**
+ * Navigate to home/index page
+ */
+function goHome() {
+  window.location.href = '/index.html';
+}
+
+/**
+ * Logout and return to login page
+ */
+function logout() {
+  sessionStorage.clear();
+  window.location.href = '/login.html';
+}
+
 // Initialize dashboard on page load
-document.addEventListener("DOMContentLoaded", function() {
+document.addEventListener("DOMContentLoaded", function () {
   renderTaskList();
   renderAllTasks();
   renderMyTasks("secretary");
@@ -227,3 +242,7 @@ document.addEventListener("DOMContentLoaded", function() {
   renderPerformance();
   renderEmailLog();
 });
+
+// Export functions to global scope
+window.goHome = goHome;
+window.logout = logout;

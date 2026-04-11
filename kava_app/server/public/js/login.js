@@ -70,10 +70,10 @@ document.addEventListener('DOMContentLoaded', function () {
             // Map module names to URLs
             const moduleRoutes = {
                 'Project Management': '/project-management.html',
-                'NFI Inventory': '/nfi-inventory.html',
+                'NFI Inventory': '/nfi-management-system.html',
                 'NFI Management System': '/nfi-management-system.html',
                 'Procurement': '/procurement.html',
-                'Executive Tasks': '/executive-tasks.html',
+                'Executive Tasks': '/malfb-executive-todo.html',
                 'MALFB Executive Todo': '/malfb-executive-todo.html',
                 'Annual Business Plan Tracker': '/annual-business-plan.html',
                 'FSI': '/fsi.html'

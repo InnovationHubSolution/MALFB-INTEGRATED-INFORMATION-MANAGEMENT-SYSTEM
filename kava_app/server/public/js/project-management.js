@@ -319,6 +319,14 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 });
 
+/**
+ * Logout and return to login page
+ */
+function logout() {
+    sessionStorage.clear();
+    window.location.href = '/login.html';
+}
+
 // Export functions to global scope
 window.showView = showView;
 window.goHome = goHome;
@@ -327,3 +335,4 @@ window.showDept = showDept;
 window.showProjectDetail = showProjectDetail;
 window.showTab = showTab;
 window.statusBadge = statusBadge;
+window.logout = logout;

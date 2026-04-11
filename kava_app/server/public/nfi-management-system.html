@@ -1,518 +1,1133 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NFI Management System</title>
-    <link rel="stylesheet" href="/css/nfi-management-system.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NFI Management System</title>
+  <link rel="stylesheet" href="/css/nfi-management-system.css">
 </head>
+
 <body>
 
-<div class="app">
-<div class="sidebar">
-  <div class="sidebar-brand">
-    <div class="brand-badge">NFI-MS v2.0</div>
-    <div class="brand-title">NFI Management System</div>
-    <div class="brand-sub">Project Support Tracker</div>
-  </div>
-  <nav class="nav">
-    <div class="nav-section">Overview</div>
-    <button class="nav-item active" onclick="show('dashboard',this)">
-      <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><rect x="1" y="1" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.2"/><rect x="9" y="1" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.2"/><rect x="1" y="9" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.2"/><rect x="9" y="9" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.2"/></svg>
-      Dashboard
-    </button>
-    <div class="nav-section">Donor & NFI</div>
-    <button class="nav-item" onclick="show('donors',this)">
-      <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="5" r="3" stroke="currentColor" stroke-width="1.2"/><path d="M2 13c0-3 2-5 6-5s6 2 6 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
-      Donor Registry
-    </button>
-    <button class="nav-item" onclick="show('catalog',this)">
-      <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><rect x="1" y="2" width="14" height="3" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="1" y="7" width="14" height="3" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="1" y="12" width="8" height="2" rx="1" stroke="currentColor" stroke-width="1.2"/></svg>
-      NFI Catalog
-    </button>
-    <div class="nav-section">Distribution</div>
-    <button class="nav-item" onclick="show('allocation',this)">
-      <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><path d="M8 1v14M1 8h14M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
-      Allocation
-    </button>
-    <button class="nav-item" onclick="show('beneficiary',this)">
-      <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><circle cx="5" cy="5" r="2.5" stroke="currentColor" stroke-width="1.2"/><circle cx="11" cy="5" r="2.5" stroke="currentColor" stroke-width="1.2"/><path d="M1 13c0-2.5 1.8-4 4-4M15 13c0-2.5-1.8-4-4-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M8 10c2 0 3.5 1.5 3.5 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M8 10c-2 0-3.5 1.5-3.5 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
-      Beneficiaries
-    </button>
-    <div class="nav-section">Reporting</div>
-    <button class="nav-item" onclick="show('reports',this)">
-      <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><path d="M3 2h7l3 3v9H3V2z" stroke="currentColor" stroke-width="1.2"/><path d="M10 2v3h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><line x1="5" y1="7" x2="11" y2="7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><line x1="5" y1="10" x2="9" y2="10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
-      Acquittal Reports
-    </button>
-    <button class="nav-item" onclick="show('impact',this)">
-      <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><polyline points="1,12 5,7 9,9 15,3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      Impact Tracker
-    </button>
-  </nav>
-  <div class="sidebar-footer">
-    Vanuatu MAFF · 2025–2026
-  </div>
-</div>
+  <div class="app">
+    <div class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-badge">NFI-MS v2.0</div>
+        <div class="brand-title">NFI Management System</div>
+        <div class="brand-sub">Project Support Tracker</div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Overview</div>
+        <button class="nav-item active" onclick="show('dashboard',this)">
+          <svg class="nav-icon" viewBox="0 0 16 16" fill="none">
+            <rect x="1" y="1" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.2" />
+            <rect x="9" y="1" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.2" />
+            <rect x="1" y="9" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.2" />
+            <rect x="9" y="9" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.2" />
+          </svg>
+          Dashboard
+        </button>
+        <div class="nav-section">Donor & NFI</div>
+        <button class="nav-item" onclick="show('donors',this)">
+          <svg class="nav-icon" viewBox="0 0 16 16" fill="none">
+            <circle cx="8" cy="5" r="3" stroke="currentColor" stroke-width="1.2" />
+            <path d="M2 13c0-3 2-5 6-5s6 2 6 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+          </svg>
+          Donor Registry
+        </button>
+        <button class="nav-item" onclick="show('catalog',this)">
+          <svg class="nav-icon" viewBox="0 0 16 16" fill="none">
+            <rect x="1" y="2" width="14" height="3" rx="1" stroke="currentColor" stroke-width="1.2" />
+            <rect x="1" y="7" width="14" height="3" rx="1" stroke="currentColor" stroke-width="1.2" />
+            <rect x="1" y="12" width="8" height="2" rx="1" stroke="currentColor" stroke-width="1.2" />
+          </svg>
+          NFI Catalog
+        </button>
+        <div class="nav-section">Distribution</div>
+        <button class="nav-item" onclick="show('allocation',this)">
+          <svg class="nav-icon" viewBox="0 0 16 16" fill="none">
+            <path d="M8 1v14M1 8h14M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.2"
+              stroke-linecap="round" />
+          </svg>
+          Allocation
+        </button>
+        <button class="nav-item" onclick="show('beneficiary',this)">
+          <svg class="nav-icon" viewBox="0 0 16 16" fill="none">
+            <circle cx="5" cy="5" r="2.5" stroke="currentColor" stroke-width="1.2" />
+            <circle cx="11" cy="5" r="2.5" stroke="currentColor" stroke-width="1.2" />
+            <path d="M1 13c0-2.5 1.8-4 4-4M15 13c0-2.5-1.8-4-4-4" stroke="currentColor" stroke-width="1.2"
+              stroke-linecap="round" />
+            <path d="M8 10c2 0 3.5 1.5 3.5 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+            <path d="M8 10c-2 0-3.5 1.5-3.5 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+          </svg>
+          Beneficiaries
+        </button>
+        <div class="nav-section">Reporting</div>
+        <button class="nav-item" onclick="show('reports',this)">
+          <svg class="nav-icon" viewBox="0 0 16 16" fill="none">
+            <path d="M3 2h7l3 3v9H3V2z" stroke="currentColor" stroke-width="1.2" />
+            <path d="M10 2v3h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <line x1="5" y1="7" x2="11" y2="7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+            <line x1="5" y1="10" x2="9" y2="10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+          </svg>
+          Acquittal Reports
+        </button>
+        <button class="nav-item" onclick="show('impact',this)">
+          <svg class="nav-icon" viewBox="0 0 16 16" fill="none">
+            <polyline points="1,12 5,7 9,9 15,3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+          Impact Tracker
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        Vanuatu MAFF · 2025–2026
+      </div>
+    </div>
 
-<div class="main">
+    <div class="main">
 
-<!-- DASHBOARD -->
-<div id="dashboard">
-  <div class="topbar">
-    <div><div class="page-title">Dashboard</div><div class="page-sub">NFI Program Overview — Q1 2026</div></div>
-    <div class="topbar-actions">
-      <button class="btn" onclick="sendPrompt('Generate a full NFI program summary report for Q1 2026')">Export report ↗</button>
-      <button class="btn btn-primary" onclick="show('catalog',document.querySelector('.nav-item:nth-child(7)'))">+ Add NFI</button>
-    </div>
-  </div>
-  <div class="content">
-    <div class="alert-bar">
-      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="#0F6E56" stroke-width="1.2"/><path d="M7 5v3M7 10v.5" stroke="#0F6E56" stroke-width="1.2" stroke-linecap="round"/></svg>
-      3 acquittal reports due within 14 days — UN FAO Seed Programme, ADB Machinery Support, JICA Equipment Grant
-    </div>
-    <div class="grid-4">
-      <div class="metric"><div class="metric-label">Total Donors</div><div class="metric-value">12</div><div class="metric-sub">6 active programs</div></div>
-      <div class="metric"><div class="metric-label">NFI Types Registered</div><div class="metric-value">48</div><div class="metric-sub">Seeds, machinery, tools</div></div>
-      <div class="metric"><div class="metric-label">Implementing Agencies</div><div class="metric-value">9</div><div class="metric-sub">Across 6 provinces</div></div>
-      <div class="metric"><div class="metric-label">Beneficiary HH</div><div class="metric-value">3,824</div><div class="metric-sub"><span class="metric-badge badge-green">+12% vs target</span></div></div>
-    </div>
-    <div class="grid-2">
-      <div class="card">
-        <div class="card-head">
-          <span class="card-title">Active NFI Programs</span>
-          <button class="card-action" onclick="show('donors',document.querySelectorAll('.nav-item')[2])">View all →</button>
-        </div>
-        <table>
-          <thead><tr><th>Donor</th><th>Category</th><th>Status</th><th>Progress</th></tr></thead>
-          <tbody>
-            <tr><td><strong>UN FAO</strong></td><td><span class="tag">Seeds</span></td><td><span class="status-dot dot-green"></span>Active</td><td><div class="progress-bar" style="width:80px"><div class="progress-fill" style="width:72%"></div></div></td></tr>
-            <tr><td><strong>ADB</strong></td><td><span class="tag">Machinery</span></td><td><span class="status-dot dot-green"></span>Active</td><td><div class="progress-bar" style="width:80px"><div class="progress-fill" style="width:45%"></div></div></td></tr>
-            <tr><td><strong>JICA</strong></td><td><span class="tag">Equipment</span></td><td><span class="status-dot dot-amber"></span>Pending</td><td><div class="progress-bar" style="width:80px"><div class="progress-fill" style="width:20%"></div></div></td></tr>
-            <tr><td><strong>EU DG-ECHO</strong></td><td><span class="tag">Tools</span></td><td><span class="status-dot dot-blue"></span>Planning</td><td><div class="progress-bar" style="width:80px"><div class="progress-fill" style="width:5%"></div></div></td></tr>
-            <tr><td><strong>World Bank</strong></td><td><span class="tag">Seeds</span></td><td><span class="status-dot dot-green"></span>Active</td><td><div class="progress-bar" style="width:80px"><div class="progress-fill" style="width:88%"></div></div></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="card">
-        <div class="card-head"><span class="card-title">Recent Activity</span></div>
-        <div class="activity-item"><div class="activity-dot"></div><div><div class="activity-text">542 kg vegetable seeds distributed — Sanma Province</div><div class="activity-time">2 hours ago · UN FAO · VFFA</div></div></div>
-        <div class="activity-item"><div class="activity-dot" style="background:#378ADD"></div><div><div class="activity-text">2x rice threshers allocated to Malekula Farmers Coop</div><div class="activity-time">Yesterday · ADB Machinery</div></div></div>
-        <div class="activity-item"><div class="activity-dot" style="background:#BA7517"></div><div><div class="activity-text">JICA equipment shipment cleared customs — Port Vila</div><div class="activity-time">3 Apr 2026 · JICA Grant</div></div></div>
-        <div class="activity-item"><div class="activity-dot"></div><div><div class="activity-text">Beneficiary impact survey completed — Tanna Island</div><div class="activity-time">1 Apr 2026 · World Bank</div></div></div>
-        <div class="activity-item"><div class="activity-dot" style="background:#E24B4A"></div><div><div class="activity-text">Acquittal report overdue — EU DG-ECHO Tools (30 days)</div><div class="activity-time">31 Mar 2026 · Action required</div></div></div>
-      </div>
-    </div>
-    <div class="grid-3">
-      <div class="card">
-        <div class="card-head"><span class="card-title">Distribution by Province</span></div>
-        <div style="font-size:12px;">
-          <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:0.5px solid var(--color-border-tertiary);"><span>Shefa</span><div style="display:flex;align-items:center;gap:8px;"><div class="progress-bar" style="width:60px"><div class="progress-fill" style="width:82%"></div></div><span style="color:var(--color-text-secondary)">82%</span></div></div>
-          <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:0.5px solid var(--color-border-tertiary);"><span>Sanma</span><div style="display:flex;align-items:center;gap:8px;"><div class="progress-bar" style="width:60px"><div class="progress-fill" style="width:67%"></div></div><span style="color:var(--color-text-secondary)">67%</span></div></div>
-          <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:0.5px solid var(--color-border-tertiary);"><span>Malampa</span><div style="display:flex;align-items:center;gap:8px;"><div class="progress-bar" style="width:60px"><div class="progress-fill" style="width:54%"></div></div><span style="color:var(--color-text-secondary)">54%</span></div></div>
-          <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:0.5px solid var(--color-border-tertiary);"><span>Tafea</span><div style="display:flex;align-items:center;gap:8px;"><div class="progress-bar" style="width:60px"><div class="progress-fill" style="width:41%"></div></div><span style="color:var(--color-text-secondary)">41%</span></div></div>
-          <div style="display:flex;justify-content:space-between;padding:6px 0;"><span>Penama</span><div style="display:flex;align-items:center;gap:8px;"><div class="progress-bar" style="width:60px"><div class="progress-fill" style="width:28%"></div></div><span style="color:var(--color-text-secondary)">28%</span></div></div>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-head"><span class="card-title">NFI Categories</span></div>
-        <div style="font-size:13px;display:flex;flex-direction:column;gap:8px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;"><span>Seeds & Planting Material</span><span class="badge-teal metric-badge">22 types</span></div>
-          <div style="display:flex;justify-content:space-between;align-items:center;"><span>Agricultural Machinery</span><span class="metric-badge badge-blue">11 types</span></div>
-          <div style="display:flex;justify-content:space-between;align-items:center;"><span>Hand Tools & Equipment</span><span class="metric-badge badge-amber">9 types</span></div>
-          <div style="display:flex;justify-content:space-between;align-items:center;"><span>Post-harvest Equipment</span><span class="metric-badge badge-green">6 types</span></div>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-head"><span class="card-title">Acquittal Status</span></div>
-        <div style="font-size:13px;display:flex;flex-direction:column;gap:8px;">
-          <div style="display:flex;justify-content:space-between;"><span><span class="status-dot dot-green"></span>Submitted on time</span><strong>7</strong></div>
-          <div style="display:flex;justify-content:space-between;"><span><span class="status-dot dot-amber"></span>Pending (due soon)</span><strong>3</strong></div>
-          <div style="display:flex;justify-content:space-between;"><span><span class="status-dot dot-red"></span>Overdue</span><strong>1</strong></div>
-          <div style="display:flex;justify-content:space-between;"><span><span class="status-dot dot-blue"></span>Draft in progress</span><strong>2</strong></div>
-          <div class="divider" style="margin:6px 0;"></div>
-          <button class="btn btn-primary" style="font-size:12px;padding:6px 12px;" onclick="show('reports',document.querySelectorAll('.nav-item')[6])">Manage reports →</button>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- DONOR REGISTRY -->
-<div id="donors" class="hidden">
-  <div class="topbar">
-    <div><div class="page-title">Donor Registry</div><div class="page-sub">Manage donor profiles, programs, and agreements</div></div>
-    <div class="topbar-actions">
-      <button class="btn btn-primary" onclick="sendPrompt('Help me draft a new donor intake form for an NFI program')">+ Register Donor ↗</button>
-    </div>
-  </div>
-  <div class="content">
-    <div class="grid-2">
-      <div class="card" style="border-left:3px solid #1D9E75;border-radius:0 var(--border-radius-lg) var(--border-radius-lg) 0;">
-        <div style="display:flex;align-items:flex-start;justify-content:space-between;">
+      <!-- DASHBOARD -->
+      <div id="dashboard">
+        <div class="topbar">
           <div>
-            <div style="font-size:13px;font-weight:500;">UN Food & Agriculture Organization</div>
-            <div style="font-size:11px;color:var(--color-text-secondary);margin-top:2px;">FAO-VAN-2024-038 · Seed Programme</div>
+            <div class="page-title">Dashboard</div>
+            <div class="page-sub">NFI Program Overview — Q1 2026</div>
           </div>
-          <span class="metric-badge badge-green">Active</span>
+          <div class="topbar-actions">
+            <button class="btn" onclick="sendPrompt('Generate a full NFI program summary report for Q1 2026')">Export
+              report ↗</button>
+            <button class="btn btn-primary" onclick="show('catalog',document.querySelector('.nav-item:nth-child(7)'))">+
+              Add NFI</button>
+          </div>
         </div>
-        <div class="divider"></div>
-        <div style="font-size:12px;display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-          <div><div class="metric-label" style="font-size:10px;">Purpose</div><div>Post-cyclone food security</div></div>
-          <div><div class="metric-label" style="font-size:10px;">Total Value</div><div>USD 180,000</div></div>
-          <div><div class="metric-label" style="font-size:10px;">Contact Person</div><div>Mr. Kaito Nakamura</div></div>
-          <div><div class="metric-label" style="font-size:10px;">Program Period</div><div>Jan 2025 – Dec 2026</div></div>
-        </div>
-        <div class="divider"></div>
-        <div style="display:flex;gap:6px;">
-          <span class="tag">Seeds</span><span class="tag">Sanma</span><span class="tag">Shefa</span>
-        </div>
-        <div style="display:flex;gap:6px;margin-top:10px;">
-          <button class="icon-btn" onclick="sendPrompt('Show me full details for UN FAO Seed Programme donor profile')">View details ↗</button>
-          <button class="icon-btn">Edit</button>
+        <div class="content">
+          <div class="alert-bar">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <circle cx="7" cy="7" r="6" stroke="#0F6E56" stroke-width="1.2" />
+              <path d="M7 5v3M7 10v.5" stroke="#0F6E56" stroke-width="1.2" stroke-linecap="round" />
+            </svg>
+            3 acquittal reports due within 14 days — UN FAO Seed Programme, ADB Machinery Support, JICA Equipment Grant
+          </div>
+          <div class="grid-4">
+            <div class="metric">
+              <div class="metric-label">Total Donors</div>
+              <div class="metric-value">12</div>
+              <div class="metric-sub">6 active programs</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">NFI Types Registered</div>
+              <div class="metric-value">48</div>
+              <div class="metric-sub">Seeds, machinery, tools</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Implementing Agencies</div>
+              <div class="metric-value">9</div>
+              <div class="metric-sub">Across 6 provinces</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Beneficiary HH</div>
+              <div class="metric-value">3,824</div>
+              <div class="metric-sub"><span class="metric-badge badge-green">+12% vs target</span></div>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head">
+                <span class="card-title">Active NFI Programs</span>
+                <button class="card-action" onclick="show('donors',document.querySelectorAll('.nav-item')[2])">View all
+                  →</button>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Donor</th>
+                    <th>Category</th>
+                    <th>Status</th>
+                    <th>Progress</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>UN FAO</strong></td>
+                    <td><span class="tag">Seeds</span></td>
+                    <td><span class="status-dot dot-green"></span>Active</td>
+                    <td>
+                      <div class="progress-bar" style="width:80px">
+                        <div class="progress-fill" style="width:72%"></div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>ADB</strong></td>
+                    <td><span class="tag">Machinery</span></td>
+                    <td><span class="status-dot dot-green"></span>Active</td>
+                    <td>
+                      <div class="progress-bar" style="width:80px">
+                        <div class="progress-fill" style="width:45%"></div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>JICA</strong></td>
+                    <td><span class="tag">Equipment</span></td>
+                    <td><span class="status-dot dot-amber"></span>Pending</td>
+                    <td>
+                      <div class="progress-bar" style="width:80px">
+                        <div class="progress-fill" style="width:20%"></div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>EU DG-ECHO</strong></td>
+                    <td><span class="tag">Tools</span></td>
+                    <td><span class="status-dot dot-blue"></span>Planning</td>
+                    <td>
+                      <div class="progress-bar" style="width:80px">
+                        <div class="progress-fill" style="width:5%"></div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>World Bank</strong></td>
+                    <td><span class="tag">Seeds</span></td>
+                    <td><span class="status-dot dot-green"></span>Active</td>
+                    <td>
+                      <div class="progress-bar" style="width:80px">
+                        <div class="progress-fill" style="width:88%"></div>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card">
+              <div class="card-head"><span class="card-title">Recent Activity</span></div>
+              <div class="activity-item">
+                <div class="activity-dot"></div>
+                <div>
+                  <div class="activity-text">542 kg vegetable seeds distributed — Sanma Province</div>
+                  <div class="activity-time">2 hours ago · UN FAO · VFFA</div>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-dot" style="background:#378ADD"></div>
+                <div>
+                  <div class="activity-text">2x rice threshers allocated to Malekula Farmers Coop</div>
+                  <div class="activity-time">Yesterday · ADB Machinery</div>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-dot" style="background:#BA7517"></div>
+                <div>
+                  <div class="activity-text">JICA equipment shipment cleared customs — Port Vila</div>
+                  <div class="activity-time">3 Apr 2026 · JICA Grant</div>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-dot"></div>
+                <div>
+                  <div class="activity-text">Beneficiary impact survey completed — Tanna Island</div>
+                  <div class="activity-time">1 Apr 2026 · World Bank</div>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-dot" style="background:#E24B4A"></div>
+                <div>
+                  <div class="activity-text">Acquittal report overdue — EU DG-ECHO Tools (30 days)</div>
+                  <div class="activity-time">31 Mar 2026 · Action required</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="grid-3">
+            <div class="card">
+              <div class="card-head"><span class="card-title">Distribution by Province</span></div>
+              <div style="font-size:12px;">
+                <div
+                  style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:0.5px solid var(--color-border-tertiary);">
+                  <span>Shefa</span>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <div class="progress-bar" style="width:60px">
+                      <div class="progress-fill" style="width:82%"></div>
+                    </div><span style="color:var(--color-text-secondary)">82%</span>
+                  </div>
+                </div>
+                <div
+                  style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:0.5px solid var(--color-border-tertiary);">
+                  <span>Sanma</span>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <div class="progress-bar" style="width:60px">
+                      <div class="progress-fill" style="width:67%"></div>
+                    </div><span style="color:var(--color-text-secondary)">67%</span>
+                  </div>
+                </div>
+                <div
+                  style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:0.5px solid var(--color-border-tertiary);">
+                  <span>Malampa</span>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <div class="progress-bar" style="width:60px">
+                      <div class="progress-fill" style="width:54%"></div>
+                    </div><span style="color:var(--color-text-secondary)">54%</span>
+                  </div>
+                </div>
+                <div
+                  style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:0.5px solid var(--color-border-tertiary);">
+                  <span>Tafea</span>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <div class="progress-bar" style="width:60px">
+                      <div class="progress-fill" style="width:41%"></div>
+                    </div><span style="color:var(--color-text-secondary)">41%</span>
+                  </div>
+                </div>
+                <div style="display:flex;justify-content:space-between;padding:6px 0;"><span>Penama</span>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <div class="progress-bar" style="width:60px">
+                      <div class="progress-fill" style="width:28%"></div>
+                    </div><span style="color:var(--color-text-secondary)">28%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head"><span class="card-title">NFI Categories</span></div>
+              <div style="font-size:13px;display:flex;flex-direction:column;gap:8px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;"><span>Seeds & Planting
+                    Material</span><span class="badge-teal metric-badge">22 types</span></div>
+                <div style="display:flex;justify-content:space-between;align-items:center;"><span>Agricultural
+                    Machinery</span><span class="metric-badge badge-blue">11 types</span></div>
+                <div style="display:flex;justify-content:space-between;align-items:center;"><span>Hand Tools &
+                    Equipment</span><span class="metric-badge badge-amber">9 types</span></div>
+                <div style="display:flex;justify-content:space-between;align-items:center;"><span>Post-harvest
+                    Equipment</span><span class="metric-badge badge-green">6 types</span></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head"><span class="card-title">Acquittal Status</span></div>
+              <div style="font-size:13px;display:flex;flex-direction:column;gap:8px;">
+                <div style="display:flex;justify-content:space-between;"><span><span
+                      class="status-dot dot-green"></span>Submitted on time</span><strong>7</strong></div>
+                <div style="display:flex;justify-content:space-between;"><span><span
+                      class="status-dot dot-amber"></span>Pending (due soon)</span><strong>3</strong></div>
+                <div style="display:flex;justify-content:space-between;"><span><span
+                      class="status-dot dot-red"></span>Overdue</span><strong>1</strong></div>
+                <div style="display:flex;justify-content:space-between;"><span><span
+                      class="status-dot dot-blue"></span>Draft in progress</span><strong>2</strong></div>
+                <div class="divider" style="margin:6px 0;"></div>
+                <button class="btn btn-primary" style="font-size:12px;padding:6px 12px;"
+                  onclick="show('reports',document.querySelectorAll('.nav-item')[6])">Manage reports →</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="card" style="border-left:3px solid #378ADD;border-radius:0 var(--border-radius-lg) var(--border-radius-lg) 0;">
-        <div style="display:flex;align-items:flex-start;justify-content:space-between;">
+
+      <!-- DONOR REGISTRY -->
+      <div id="donors" class="hidden">
+        <div class="topbar">
           <div>
-            <div style="font-size:13px;font-weight:500;">Asian Development Bank</div>
-            <div style="font-size:11px;color:var(--color-text-secondary);margin-top:2px;">ADB-VAN-AGRI-2025-07 · Machinery Support</div>
+            <div class="page-title">Donor Registry</div>
+            <div class="page-sub">Manage donor profiles, programs, and agreements</div>
           </div>
-          <span class="metric-badge badge-green">Active</span>
+          <div class="topbar-actions">
+            <button class="btn btn-primary"
+              onclick="sendPrompt('Help me draft a new donor intake form for an NFI program')">+ Register Donor
+              ↗</button>
+          </div>
         </div>
-        <div class="divider"></div>
-        <div style="font-size:12px;display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-          <div><div class="metric-label" style="font-size:10px;">Purpose</div><div>Mechanization of smallholders</div></div>
-          <div><div class="metric-label" style="font-size:10px;">Total Value</div><div>USD 340,000</div></div>
-          <div><div class="metric-label" style="font-size:10px;">Contact Person</div><div>Ms. Priya Sharma</div></div>
-          <div><div class="metric-label" style="font-size:10px;">Program Period</div><div>Mar 2025 – Mar 2027</div></div>
+        <div class="content">
+          <div class="grid-2">
+            <div class="card"
+              style="border-left:3px solid #1D9E75;border-radius:0 var(--border-radius-lg) var(--border-radius-lg) 0;">
+              <div style="display:flex;align-items:flex-start;justify-content:space-between;">
+                <div>
+                  <div style="font-size:13px;font-weight:500;">UN Food & Agriculture Organization</div>
+                  <div style="font-size:11px;color:var(--color-text-secondary);margin-top:2px;">FAO-VAN-2024-038 · Seed
+                    Programme</div>
+                </div>
+                <span class="metric-badge badge-green">Active</span>
+              </div>
+              <div class="divider"></div>
+              <div style="font-size:12px;display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                <div>
+                  <div class="metric-label" style="font-size:10px;">Purpose</div>
+                  <div>Post-cyclone food security</div>
+                </div>
+                <div>
+                  <div class="metric-label" style="font-size:10px;">Total Value</div>
+                  <div>USD 180,000</div>
+                </div>
+                <div>
+                  <div class="metric-label" style="font-size:10px;">Contact Person</div>
+                  <div>Mr. Kaito Nakamura</div>
+                </div>
+                <div>
+                  <div class="metric-label" style="font-size:10px;">Program Period</div>
+                  <div>Jan 2025 – Dec 2026</div>
+                </div>
+              </div>
+              <div class="divider"></div>
+              <div style="display:flex;gap:6px;">
+                <span class="tag">Seeds</span><span class="tag">Sanma</span><span class="tag">Shefa</span>
+              </div>
+              <div style="display:flex;gap:6px;margin-top:10px;">
+                <button class="icon-btn"
+                  onclick="sendPrompt('Show me full details for UN FAO Seed Programme donor profile')">View details
+                  ↗</button>
+                <button class="icon-btn">Edit</button>
+              </div>
+            </div>
+            <div class="card"
+              style="border-left:3px solid #378ADD;border-radius:0 var(--border-radius-lg) var(--border-radius-lg) 0;">
+              <div style="display:flex;align-items:flex-start;justify-content:space-between;">
+                <div>
+                  <div style="font-size:13px;font-weight:500;">Asian Development Bank</div>
+                  <div style="font-size:11px;color:var(--color-text-secondary);margin-top:2px;">ADB-VAN-AGRI-2025-07 ·
+                    Machinery Support</div>
+                </div>
+                <span class="metric-badge badge-green">Active</span>
+              </div>
+              <div class="divider"></div>
+              <div style="font-size:12px;display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                <div>
+                  <div class="metric-label" style="font-size:10px;">Purpose</div>
+                  <div>Mechanization of smallholders</div>
+                </div>
+                <div>
+                  <div class="metric-label" style="font-size:10px;">Total Value</div>
+                  <div>USD 340,000</div>
+                </div>
+                <div>
+                  <div class="metric-label" style="font-size:10px;">Contact Person</div>
+                  <div>Ms. Priya Sharma</div>
+                </div>
+                <div>
+                  <div class="metric-label" style="font-size:10px;">Program Period</div>
+                  <div>Mar 2025 – Mar 2027</div>
+                </div>
+              </div>
+              <div class="divider"></div>
+              <div style="display:flex;gap:6px;"><span class="tag">Machinery</span><span class="tag">Malampa</span><span
+                  class="tag">Penama</span></div>
+              <div style="display:flex;gap:6px;margin-top:10px;"><button class="icon-btn"
+                  onclick="sendPrompt('Show me full details for ADB Machinery Support donor profile')">View details
+                  ↗</button><button class="icon-btn">Edit</button></div>
+            </div>
+            <div class="card"
+              style="border-left:3px solid #BA7517;border-radius:0 var(--border-radius-lg) var(--border-radius-lg) 0;">
+              <div style="display:flex;align-items:flex-start;justify-content:space-between;">
+                <div>
+                  <div style="font-size:13px;font-weight:500;">Japan International Cooperation Agency</div>
+                  <div style="font-size:11px;color:var(--color-text-secondary);margin-top:2px;">JICA-VAN-2025-12 ·
+                    Equipment Grant</div>
+                </div>
+                <span class="metric-badge badge-amber">Pending setup</span>
+              </div>
+              <div class="divider"></div>
+              <div style="font-size:12px;display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                <div>
+                  <div class="metric-label" style="font-size:10px;">Purpose</div>
+                  <div>Irrigation & post-harvest</div>
+                </div>
+                <div>
+                  <div class="metric-label" style="font-size:10px;">Total Value</div>
+                  <div>USD 95,000</div>
+                </div>
+                <div>
+                  <div class="metric-label" style="font-size:10px;">Contact Person</div>
+                  <div>Mr. Yusuke Tanaka</div>
+                </div>
+                <div>
+                  <div class="metric-label" style="font-size:10px;">Program Period</div>
+                  <div>Jun 2025 – May 2026</div>
+                </div>
+              </div>
+              <div class="divider"></div>
+              <div style="display:flex;gap:6px;"><span class="tag">Equipment</span><span class="tag">Tafea</span></div>
+              <div style="display:flex;gap:6px;margin-top:10px;"><button class="icon-btn"
+                  onclick="sendPrompt('Show full JICA Equipment Grant donor profile and what NFIs are pending setup')">View
+                  details ↗</button><button class="icon-btn">Edit</button></div>
+            </div>
+            <div class="card"
+              style="border-top:2px dashed var(--color-border-tertiary);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:180px;cursor:pointer;"
+              onclick="sendPrompt('Help me register a new donor for the NFI Management System with all required fields')">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="10" stroke="var(--color-border-secondary)" stroke-width="1.2" />
+                <line x1="12" y1="8" x2="12" y2="16" stroke="var(--color-text-secondary)" stroke-width="1.5"
+                  stroke-linecap="round" />
+                <line x1="8" y1="12" x2="16" y2="12" stroke="var(--color-text-secondary)" stroke-width="1.5"
+                  stroke-linecap="round" />
+              </svg>
+              <div style="font-size:13px;color:var(--color-text-secondary);">Register new donor ↗</div>
+            </div>
+          </div>
         </div>
-        <div class="divider"></div>
-        <div style="display:flex;gap:6px;"><span class="tag">Machinery</span><span class="tag">Malampa</span><span class="tag">Penama</span></div>
-        <div style="display:flex;gap:6px;margin-top:10px;"><button class="icon-btn" onclick="sendPrompt('Show me full details for ADB Machinery Support donor profile')">View details ↗</button><button class="icon-btn">Edit</button></div>
       </div>
-      <div class="card" style="border-left:3px solid #BA7517;border-radius:0 var(--border-radius-lg) var(--border-radius-lg) 0;">
-        <div style="display:flex;align-items:flex-start;justify-content:space-between;">
+
+      <!-- NFI CATALOG -->
+      <div id="catalog" class="hidden">
+        <div class="topbar">
           <div>
-            <div style="font-size:13px;font-weight:500;">Japan International Cooperation Agency</div>
-            <div style="font-size:11px;color:var(--color-text-secondary);margin-top:2px;">JICA-VAN-2025-12 · Equipment Grant</div>
+            <div class="page-title">NFI Catalog</div>
+            <div class="page-sub">Declared item listing, quantities, and specifications</div>
           </div>
-          <span class="metric-badge badge-amber">Pending setup</span>
+          <div class="topbar-actions">
+            <button class="btn">Import list</button>
+            <button class="btn btn-primary"
+              onclick="sendPrompt('Help me add a new NFI item to the catalog including specifications, donor link, unit of measure, and declared quantity')">+
+              Add NFI item ↗</button>
+          </div>
         </div>
-        <div class="divider"></div>
-        <div style="font-size:12px;display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-          <div><div class="metric-label" style="font-size:10px;">Purpose</div><div>Irrigation & post-harvest</div></div>
-          <div><div class="metric-label" style="font-size:10px;">Total Value</div><div>USD 95,000</div></div>
-          <div><div class="metric-label" style="font-size:10px;">Contact Person</div><div>Mr. Yusuke Tanaka</div></div>
-          <div><div class="metric-label" style="font-size:10px;">Program Period</div><div>Jun 2025 – May 2026</div></div>
+        <div class="content">
+          <div style="display:flex;gap:10px;margin-bottom:16px;">
+            <input type="text" class="form-input" placeholder="Search NFI items..." style="width:260px;">
+            <select class="form-select" style="width:160px;">
+              <option>All categories</option>
+              <option>Seeds</option>
+              <option>Machinery</option>
+              <option>Hand Tools</option>
+              <option>Post-harvest</option>
+            </select>
+            <select class="form-select" style="width:140px;">
+              <option>All donors</option>
+              <option>UN FAO</option>
+              <option>ADB</option>
+              <option>JICA</option>
+            </select>
+          </div>
+          <div class="card" style="padding:0;overflow:hidden;">
+            <table>
+              <thead>
+                <tr style="padding:12px;">
+                  <th style="padding:12px 12px 10px;">NFI Item</th>
+                  <th>Donor</th>
+                  <th>Category</th>
+                  <th>Unit</th>
+                  <th>Declared Qty</th>
+                  <th>Allocated</th>
+                  <th>Balance</th>
+                  <th>Condition</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding-left:12px;">
+                    <div style="font-weight:500;">Tomato seed (hybrid F1)</div>
+                    <div style="font-size:11px;color:var(--color-text-secondary);">NFI-2024-0041</div>
+                  </td>
+                  <td><span class="badge-teal metric-badge">UN FAO</span></td>
+                  <td>Seeds</td>
+                  <td>kg</td>
+                  <td>850</td>
+                  <td>612</td>
+                  <td><span class="metric-badge badge-green">238</span></td>
+                  <td><span class="metric-badge badge-green">Good</span></td>
+                  <td><button class="icon-btn" style="font-size:11px;padding:4px 8px;">Allocate</button></td>
+                </tr>
+                <tr>
+                  <td style="padding-left:12px;">
+                    <div style="font-weight:500;">Sweet potato vine cuttings</div>
+                    <div style="font-size:11px;color:var(--color-text-secondary);">NFI-2024-0042</div>
+                  </td>
+                  <td><span class="badge-teal metric-badge">UN FAO</span></td>
+                  <td>Seeds</td>
+                  <td>bundle</td>
+                  <td>4,000</td>
+                  <td>4,000</td>
+                  <td><span class="metric-badge badge-gray">0</span></td>
+                  <td><span class="metric-badge badge-green">Good</span></td>
+                  <td><button class="icon-btn" style="font-size:11px;padding:4px 8px;" disabled>Depleted</button></td>
+                </tr>
+                <tr>
+                  <td style="padding-left:12px;">
+                    <div style="font-weight:500;">Power tiller (diesel, 12HP)</div>
+                    <div style="font-size:11px;color:var(--color-text-secondary);">NFI-2025-0108</div>
+                  </td>
+                  <td><span class="metric-badge badge-blue">ADB</span></td>
+                  <td>Machinery</td>
+                  <td>unit</td>
+                  <td>24</td>
+                  <td>11</td>
+                  <td><span class="metric-badge badge-amber">13</span></td>
+                  <td><span class="metric-badge badge-green">Good</span></td>
+                  <td><button class="icon-btn" style="font-size:11px;padding:4px 8px;"
+                      onclick="sendPrompt('Allocate ADB power tiller units to implementing agencies')">Allocate
+                      ↗</button></td>
+                </tr>
+                <tr>
+                  <td style="padding-left:12px;">
+                    <div style="font-weight:500;">Rice thresher (pedal)</div>
+                    <div style="font-size:11px;color:var(--color-text-secondary);">NFI-2025-0109</div>
+                  </td>
+                  <td><span class="metric-badge badge-blue">ADB</span></td>
+                  <td>Post-harvest</td>
+                  <td>unit</td>
+                  <td>18</td>
+                  <td>12</td>
+                  <td><span class="metric-badge badge-green">6</span></td>
+                  <td><span class="metric-badge badge-amber">Fair</span></td>
+                  <td><button class="icon-btn" style="font-size:11px;padding:4px 8px;">Allocate</button></td>
+                </tr>
+                <tr>
+                  <td style="padding-left:12px;">
+                    <div style="font-weight:500;">Drip irrigation kit (0.5ha)</div>
+                    <div style="font-size:11px;color:var(--color-text-secondary);">NFI-2025-0201</div>
+                  </td>
+                  <td><span class="metric-badge badge-amber">JICA</span></td>
+                  <td>Equipment</td>
+                  <td>set</td>
+                  <td>30</td>
+                  <td>0</td>
+                  <td><span class="metric-badge badge-amber">30</span></td>
+                  <td><span class="metric-badge badge-blue">In transit</span></td>
+                  <td><button class="icon-btn" style="font-size:11px;padding:4px 8px;" disabled>Pending</button></td>
+                </tr>
+                <tr>
+                  <td style="padding-left:12px;">
+                    <div style="font-weight:500;">Machete/bush knife (set)</div>
+                    <div style="font-size:11px;color:var(--color-text-secondary);">NFI-2024-0089</div>
+                  </td>
+                  <td><span class="metric-badge badge-blue">ADB</span></td>
+                  <td>Hand Tools</td>
+                  <td>set</td>
+                  <td>500</td>
+                  <td>487</td>
+                  <td><span class="metric-badge badge-red">13</span></td>
+                  <td><span class="metric-badge badge-green">Good</span></td>
+                  <td><button class="icon-btn" style="font-size:11px;padding:4px 8px;">Allocate</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
-        <div class="divider"></div>
-        <div style="display:flex;gap:6px;"><span class="tag">Equipment</span><span class="tag">Tafea</span></div>
-        <div style="display:flex;gap:6px;margin-top:10px;"><button class="icon-btn" onclick="sendPrompt('Show full JICA Equipment Grant donor profile and what NFIs are pending setup')">View details ↗</button><button class="icon-btn">Edit</button></div>
       </div>
-      <div class="card" style="border-top:2px dashed var(--color-border-tertiary);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:180px;cursor:pointer;" onclick="sendPrompt('Help me register a new donor for the NFI Management System with all required fields')">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="var(--color-border-secondary)" stroke-width="1.2"/><line x1="12" y1="8" x2="12" y2="16" stroke="var(--color-text-secondary)" stroke-width="1.5" stroke-linecap="round"/><line x1="8" y1="12" x2="16" y2="12" stroke="var(--color-text-secondary)" stroke-width="1.5" stroke-linecap="round"/></svg>
-        <div style="font-size:13px;color:var(--color-text-secondary);">Register new donor ↗</div>
-      </div>
-    </div>
-  </div>
-</div>
 
-<!-- NFI CATALOG -->
-<div id="catalog" class="hidden">
-  <div class="topbar">
-    <div><div class="page-title">NFI Catalog</div><div class="page-sub">Declared item listing, quantities, and specifications</div></div>
-    <div class="topbar-actions">
-      <button class="btn">Import list</button>
-      <button class="btn btn-primary" onclick="sendPrompt('Help me add a new NFI item to the catalog including specifications, donor link, unit of measure, and declared quantity')">+ Add NFI item ↗</button>
-    </div>
-  </div>
-  <div class="content">
-    <div style="display:flex;gap:10px;margin-bottom:16px;">
-      <input type="text" class="form-input" placeholder="Search NFI items..." style="width:260px;">
-      <select class="form-select" style="width:160px;"><option>All categories</option><option>Seeds</option><option>Machinery</option><option>Hand Tools</option><option>Post-harvest</option></select>
-      <select class="form-select" style="width:140px;"><option>All donors</option><option>UN FAO</option><option>ADB</option><option>JICA</option></select>
-    </div>
-    <div class="card" style="padding:0;overflow:hidden;">
-      <table>
-        <thead><tr style="padding:12px;"><th style="padding:12px 12px 10px;">NFI Item</th><th>Donor</th><th>Category</th><th>Unit</th><th>Declared Qty</th><th>Allocated</th><th>Balance</th><th>Condition</th><th>Action</th></tr></thead>
-        <tbody>
-          <tr>
-            <td style="padding-left:12px;"><div style="font-weight:500;">Tomato seed (hybrid F1)</div><div style="font-size:11px;color:var(--color-text-secondary);">NFI-2024-0041</div></td>
-            <td><span class="badge-teal metric-badge">UN FAO</span></td>
-            <td>Seeds</td><td>kg</td>
-            <td>850</td><td>612</td>
-            <td><span class="metric-badge badge-green">238</span></td>
-            <td><span class="metric-badge badge-green">Good</span></td>
-            <td><button class="icon-btn" style="font-size:11px;padding:4px 8px;">Allocate</button></td>
-          </tr>
-          <tr>
-            <td style="padding-left:12px;"><div style="font-weight:500;">Sweet potato vine cuttings</div><div style="font-size:11px;color:var(--color-text-secondary);">NFI-2024-0042</div></td>
-            <td><span class="badge-teal metric-badge">UN FAO</span></td>
-            <td>Seeds</td><td>bundle</td>
-            <td>4,000</td><td>4,000</td>
-            <td><span class="metric-badge badge-gray">0</span></td>
-            <td><span class="metric-badge badge-green">Good</span></td>
-            <td><button class="icon-btn" style="font-size:11px;padding:4px 8px;" disabled>Depleted</button></td>
-          </tr>
-          <tr>
-            <td style="padding-left:12px;"><div style="font-weight:500;">Power tiller (diesel, 12HP)</div><div style="font-size:11px;color:var(--color-text-secondary);">NFI-2025-0108</div></td>
-            <td><span class="metric-badge badge-blue">ADB</span></td>
-            <td>Machinery</td><td>unit</td>
-            <td>24</td><td>11</td>
-            <td><span class="metric-badge badge-amber">13</span></td>
-            <td><span class="metric-badge badge-green">Good</span></td>
-            <td><button class="icon-btn" style="font-size:11px;padding:4px 8px;" onclick="sendPrompt('Allocate ADB power tiller units to implementing agencies')">Allocate ↗</button></td>
-          </tr>
-          <tr>
-            <td style="padding-left:12px;"><div style="font-weight:500;">Rice thresher (pedal)</div><div style="font-size:11px;color:var(--color-text-secondary);">NFI-2025-0109</div></td>
-            <td><span class="metric-badge badge-blue">ADB</span></td>
-            <td>Post-harvest</td><td>unit</td>
-            <td>18</td><td>12</td>
-            <td><span class="metric-badge badge-green">6</span></td>
-            <td><span class="metric-badge badge-amber">Fair</span></td>
-            <td><button class="icon-btn" style="font-size:11px;padding:4px 8px;">Allocate</button></td>
-          </tr>
-          <tr>
-            <td style="padding-left:12px;"><div style="font-weight:500;">Drip irrigation kit (0.5ha)</div><div style="font-size:11px;color:var(--color-text-secondary);">NFI-2025-0201</div></td>
-            <td><span class="metric-badge badge-amber">JICA</span></td>
-            <td>Equipment</td><td>set</td>
-            <td>30</td><td>0</td>
-            <td><span class="metric-badge badge-amber">30</span></td>
-            <td><span class="metric-badge badge-blue">In transit</span></td>
-            <td><button class="icon-btn" style="font-size:11px;padding:4px 8px;" disabled>Pending</button></td>
-          </tr>
-          <tr>
-            <td style="padding-left:12px;"><div style="font-weight:500;">Machete/bush knife (set)</div><div style="font-size:11px;color:var(--color-text-secondary);">NFI-2024-0089</div></td>
-            <td><span class="metric-badge badge-blue">ADB</span></td>
-            <td>Hand Tools</td><td>set</td>
-            <td>500</td><td>487</td>
-            <td><span class="metric-badge badge-red">13</span></td>
-            <td><span class="metric-badge badge-green">Good</span></td>
-            <td><button class="icon-btn" style="font-size:11px;padding:4px 8px;">Allocate</button></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</div>
+      <!-- ALLOCATION -->
+      <div id="allocation" class="hidden">
+        <div class="topbar">
+          <div>
+            <div class="page-title">NFI Allocation</div>
+            <div class="page-sub">Assign items to implementing agencies and track distribution</div>
+          </div>
+          <div class="topbar-actions">
+            <button class="btn btn-primary"
+              onclick="sendPrompt('Create a new NFI allocation order for an implementing agency')">+ New allocation
+              ↗</button>
+          </div>
+        </div>
+        <div class="content">
+          <div class="grid-3">
+            <div class="metric">
+              <div class="metric-label">Allocation Orders</div>
+              <div class="metric-value">47</div>
+              <div class="metric-sub">This program cycle</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Implementing Agencies</div>
+              <div class="metric-value">9</div>
+              <div class="metric-sub">Active recipients</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Items Dispatched</div>
+              <div class="metric-value">1,842</div>
+              <div class="metric-sub">Units / bundles / kg</div>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head"><span class="card-title">Allocation Order — NEW</span></div>
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">Implementing Agency</label><select
+                    class="form-select">
+                    <option>Vanuatu Farmers Federation (VFFA)</option>
+                    <option>Malekula Cooperative Society</option>
+                    <option>Tanna Agriculture Office</option>
+                    <option>Sanma Livestock Assoc.</option>
+                  </select></div>
+                <div class="form-group"><label class="form-label">Donor Program</label><select class="form-select">
+                    <option>UN FAO — Seed Programme</option>
+                    <option>ADB — Machinery Support</option>
+                    <option>JICA — Equipment Grant</option>
+                  </select></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">NFI Item</label><select class="form-select">
+                    <option>Tomato seed (hybrid F1)</option>
+                    <option>Power tiller 12HP</option>
+                    <option>Drip irrigation kit</option>
+                  </select></div>
+                <div class="form-group"><label class="form-label">Quantity</label><input type="number"
+                    class="form-input" placeholder="Enter quantity"></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">Dispatch Date</label><input type="date"
+                    class="form-input"></div>
+                <div class="form-group"><label class="form-label">Target Location</label><input type="text"
+                    class="form-input" placeholder="Village / area"></div>
+              </div>
+              <div class="form-group" style="margin-bottom:12px;"><label class="form-label">Purpose /
+                  Notes</label><input type="text" class="form-input"
+                  placeholder="Describe intended use and beneficiary group"></div>
+              <div style="display:flex;gap:8px;"><button class="btn btn-primary"
+                  onclick="sendPrompt('Confirm this NFI allocation order and generate a dispatch waybill')">Save &
+                  Generate Waybill ↗</button><button class="btn">Save Draft</button></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><span class="card-title">Recent Allocations</span></div>
+              <div class="aquit-row">
+                <div>
+                  <div class="aquit-label">VFFA — Tomato seeds 120kg</div>
+                  <div class="aquit-sub">2 Apr 2026 · Sanma · UN FAO</div>
+                </div>
+                <span class="metric-badge badge-green">Delivered</span>
+              </div>
+              <div class="aquit-row">
+                <div>
+                  <div class="aquit-label">Malekula Coop — 2x Rice thresher</div>
+                  <div class="aquit-sub">31 Mar 2026 · Malampa · ADB</div>
+                </div>
+                <span class="metric-badge badge-green">Delivered</span>
+              </div>
+              <div class="aquit-row">
+                <div>
+                  <div class="aquit-label">Tanna Ag Office — 80x Machete sets</div>
+                  <div class="aquit-sub">28 Mar 2026 · Tafea · ADB</div>
+                </div>
+                <span class="metric-badge badge-amber">In transit</span>
+              </div>
+              <div class="aquit-row">
+                <div>
+                  <div class="aquit-label">Sanma Livestock — Tiller x3</div>
+                  <div class="aquit-sub">20 Mar 2026 · Sanma · ADB</div>
+                </div>
+                <span class="metric-badge badge-green">Delivered</span>
+              </div>
+              <div class="aquit-row">
+                <div>
+                  <div class="aquit-label">VFFA — SP vine cuttings 500 bdles</div>
+                  <div class="aquit-sub">15 Mar 2026 · Shefa · UN FAO</div>
+                </div>
+                <span class="metric-badge badge-green">Delivered</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
 
-<!-- ALLOCATION -->
-<div id="allocation" class="hidden">
-  <div class="topbar">
-    <div><div class="page-title">NFI Allocation</div><div class="page-sub">Assign items to implementing agencies and track distribution</div></div>
-    <div class="topbar-actions">
-      <button class="btn btn-primary" onclick="sendPrompt('Create a new NFI allocation order for an implementing agency')">+ New allocation ↗</button>
-    </div>
-  </div>
-  <div class="content">
-    <div class="grid-3">
-      <div class="metric"><div class="metric-label">Allocation Orders</div><div class="metric-value">47</div><div class="metric-sub">This program cycle</div></div>
-      <div class="metric"><div class="metric-label">Implementing Agencies</div><div class="metric-value">9</div><div class="metric-sub">Active recipients</div></div>
-      <div class="metric"><div class="metric-label">Items Dispatched</div><div class="metric-value">1,842</div><div class="metric-sub">Units / bundles / kg</div></div>
-    </div>
-    <div class="grid-2">
-      <div class="card">
-        <div class="card-head"><span class="card-title">Allocation Order — NEW</span></div>
-        <div class="form-row">
-          <div class="form-group"><label class="form-label">Implementing Agency</label><select class="form-select"><option>Vanuatu Farmers Federation (VFFA)</option><option>Malekula Cooperative Society</option><option>Tanna Agriculture Office</option><option>Sanma Livestock Assoc.</option></select></div>
-          <div class="form-group"><label class="form-label">Donor Program</label><select class="form-select"><option>UN FAO — Seed Programme</option><option>ADB — Machinery Support</option><option>JICA — Equipment Grant</option></select></div>
+      <!-- BENEFICIARIES -->
+      <div id="beneficiary" class="hidden">
+        <div class="topbar">
+          <div>
+            <div class="page-title">Beneficiary Registry</div>
+            <div class="page-sub">Track households, groups, and communities receiving NFI support</div>
+          </div>
+          <div class="topbar-actions">
+            <button class="btn btn-primary"
+              onclick="sendPrompt('Register a new beneficiary household or group in the NFI system')">+ Register
+              Beneficiary ↗</button>
+          </div>
         </div>
-        <div class="form-row">
-          <div class="form-group"><label class="form-label">NFI Item</label><select class="form-select"><option>Tomato seed (hybrid F1)</option><option>Power tiller 12HP</option><option>Drip irrigation kit</option></select></div>
-          <div class="form-group"><label class="form-label">Quantity</label><input type="number" class="form-input" placeholder="Enter quantity"></div>
+        <div class="content">
+          <div class="grid-4">
+            <div class="metric">
+              <div class="metric-label">Total Households</div>
+              <div class="metric-value">3,824</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Female-headed HH</div>
+              <div class="metric-value">1,241</div>
+              <div class="metric-sub"><span class="metric-badge badge-teal">32%</span></div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Communities Reached</div>
+              <div class="metric-value">87</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Avg. NFIs per HH</div>
+              <div class="metric-value">2.4</div>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head"><span class="card-title">Beneficiary record</span><button class="card-action"
+                  onclick="sendPrompt('Show me all beneficiary records for the UN FAO Seed Programme')">View all
+                  →</button></div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Name / HH</th>
+                    <th>Province</th>
+                    <th>NFIs Received</th>
+                    <th>Agency</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <div style="font-weight:500;">Siosaia Taufa</div>
+                      <div style="font-size:11px;color:var(--color-text-secondary);">BNF-00412 · 4 HH members</div>
+                    </td>
+                    <td>Sanma</td>
+                    <td><span class="tag">Seeds 2kg</span></td>
+                    <td>VFFA</td>
+                    <td><span class="metric-badge badge-green">Confirmed</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div style="font-weight:500;">Marie Kalsakau</div>
+                      <div style="font-size:11px;color:var(--color-text-secondary);">BNF-00413 · 6 HH members</div>
+                    </td>
+                    <td>Shefa</td>
+                    <td><span class="tag">Tiller share</span></td>
+                    <td>VFFA</td>
+                    <td><span class="metric-badge badge-green">Confirmed</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div style="font-weight:500;">John Shem (Group)</div>
+                      <div style="font-size:11px;color:var(--color-text-secondary);">BNF-00418 · 12 members</div>
+                    </td>
+                    <td>Malampa</td>
+                    <td><span class="tag">Thresher</span><span class="tag">Tools</span></td>
+                    <td>Malekula Coop</td>
+                    <td><span class="metric-badge badge-amber">Pending signature</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div style="font-weight:500;">Noemi Bule</div>
+                      <div style="font-size:11px;color:var(--color-text-secondary);">BNF-00421 · 3 HH members</div>
+                    </td>
+                    <td>Tafea</td>
+                    <td><span class="tag">Seeds 1kg</span></td>
+                    <td>Tanna Ag</td>
+                    <td><span class="metric-badge badge-green">Confirmed</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card">
+              <div class="card-head"><span class="card-title">Community impact — Lenakel Village, Tafea</span></div>
+              <div class="timeline">
+                <div class="tl-item">
+                  <div class="tl-dot"></div>
+                  <div class="tl-date">Mar 2026</div>
+                  <div class="tl-text">38 HH received tomato & sweet potato seeds</div>
+                  <div class="tl-sub">1st growing cycle planted — 0.5ha avg per HH</div>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-dot" style="background:#378ADD;"></div>
+                  <div class="tl-date">Feb 2026</div>
+                  <div class="tl-text">2 shared tillers deployed by Tanna Ag Office</div>
+                  <div class="tl-sub">Servicing 25 farmers in rotation schedule</div>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-dot" style="background:#BA7517;"></div>
+                  <div class="tl-date">Jan 2026</div>
+                  <div class="tl-text">Baseline survey completed — 38 HH enrolled</div>
+                  <div class="tl-sub">Average land holding: 0.8ha · Avg HH: 5.2 persons</div>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-dot" style="background:#639922;"></div>
+                  <div class="tl-date">Nov 2025</div>
+                  <div class="tl-text">Community selected and agreements signed</div>
+                  <div class="tl-sub">JICA program targeting recovery post-TC Lola</div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="form-row">
-          <div class="form-group"><label class="form-label">Dispatch Date</label><input type="date" class="form-input"></div>
-          <div class="form-group"><label class="form-label">Target Location</label><input type="text" class="form-input" placeholder="Village / area"></div>
-        </div>
-        <div class="form-group" style="margin-bottom:12px;"><label class="form-label">Purpose / Notes</label><input type="text" class="form-input" placeholder="Describe intended use and beneficiary group"></div>
-        <div style="display:flex;gap:8px;"><button class="btn btn-primary" onclick="sendPrompt('Confirm this NFI allocation order and generate a dispatch waybill')">Save & Generate Waybill ↗</button><button class="btn">Save Draft</button></div>
       </div>
-      <div class="card">
-        <div class="card-head"><span class="card-title">Recent Allocations</span></div>
-        <div class="aquit-row">
-          <div><div class="aquit-label">VFFA — Tomato seeds 120kg</div><div class="aquit-sub">2 Apr 2026 · Sanma · UN FAO</div></div>
-          <span class="metric-badge badge-green">Delivered</span>
-        </div>
-        <div class="aquit-row">
-          <div><div class="aquit-label">Malekula Coop — 2x Rice thresher</div><div class="aquit-sub">31 Mar 2026 · Malampa · ADB</div></div>
-          <span class="metric-badge badge-green">Delivered</span>
-        </div>
-        <div class="aquit-row">
-          <div><div class="aquit-label">Tanna Ag Office — 80x Machete sets</div><div class="aquit-sub">28 Mar 2026 · Tafea · ADB</div></div>
-          <span class="metric-badge badge-amber">In transit</span>
-        </div>
-        <div class="aquit-row">
-          <div><div class="aquit-label">Sanma Livestock — Tiller x3</div><div class="aquit-sub">20 Mar 2026 · Sanma · ADB</div></div>
-          <span class="metric-badge badge-green">Delivered</span>
-        </div>
-        <div class="aquit-row">
-          <div><div class="aquit-label">VFFA — SP vine cuttings 500 bdles</div><div class="aquit-sub">15 Mar 2026 · Shefa · UN FAO</div></div>
-          <span class="metric-badge badge-green">Delivered</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
 
-<!-- BENEFICIARIES -->
-<div id="beneficiary" class="hidden">
-  <div class="topbar">
-    <div><div class="page-title">Beneficiary Registry</div><div class="page-sub">Track households, groups, and communities receiving NFI support</div></div>
-    <div class="topbar-actions">
-      <button class="btn btn-primary" onclick="sendPrompt('Register a new beneficiary household or group in the NFI system')">+ Register Beneficiary ↗</button>
-    </div>
-  </div>
-  <div class="content">
-    <div class="grid-4">
-      <div class="metric"><div class="metric-label">Total Households</div><div class="metric-value">3,824</div></div>
-      <div class="metric"><div class="metric-label">Female-headed HH</div><div class="metric-value">1,241</div><div class="metric-sub"><span class="metric-badge badge-teal">32%</span></div></div>
-      <div class="metric"><div class="metric-label">Communities Reached</div><div class="metric-value">87</div></div>
-      <div class="metric"><div class="metric-label">Avg. NFIs per HH</div><div class="metric-value">2.4</div></div>
-    </div>
-    <div class="grid-2">
-      <div class="card">
-        <div class="card-head"><span class="card-title">Beneficiary record</span><button class="card-action" onclick="sendPrompt('Show me all beneficiary records for the UN FAO Seed Programme')">View all →</button></div>
-        <table>
-          <thead><tr><th>Name / HH</th><th>Province</th><th>NFIs Received</th><th>Agency</th><th>Status</th></tr></thead>
-          <tbody>
-            <tr><td><div style="font-weight:500;">Siosaia Taufa</div><div style="font-size:11px;color:var(--color-text-secondary);">BNF-00412 · 4 HH members</div></td><td>Sanma</td><td><span class="tag">Seeds 2kg</span></td><td>VFFA</td><td><span class="metric-badge badge-green">Confirmed</span></td></tr>
-            <tr><td><div style="font-weight:500;">Marie Kalsakau</div><div style="font-size:11px;color:var(--color-text-secondary);">BNF-00413 · 6 HH members</div></td><td>Shefa</td><td><span class="tag">Tiller share</span></td><td>VFFA</td><td><span class="metric-badge badge-green">Confirmed</span></td></tr>
-            <tr><td><div style="font-weight:500;">John Shem (Group)</div><div style="font-size:11px;color:var(--color-text-secondary);">BNF-00418 · 12 members</div></td><td>Malampa</td><td><span class="tag">Thresher</span><span class="tag">Tools</span></td><td>Malekula Coop</td><td><span class="metric-badge badge-amber">Pending signature</span></td></tr>
-            <tr><td><div style="font-weight:500;">Noemi Bule</div><div style="font-size:11px;color:var(--color-text-secondary);">BNF-00421 · 3 HH members</div></td><td>Tafea</td><td><span class="tag">Seeds 1kg</span></td><td>Tanna Ag</td><td><span class="metric-badge badge-green">Confirmed</span></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="card">
-        <div class="card-head"><span class="card-title">Community impact — Lenakel Village, Tafea</span></div>
-        <div class="timeline">
-          <div class="tl-item"><div class="tl-dot"></div><div class="tl-date">Mar 2026</div><div class="tl-text">38 HH received tomato & sweet potato seeds</div><div class="tl-sub">1st growing cycle planted — 0.5ha avg per HH</div></div>
-          <div class="tl-item"><div class="tl-dot" style="background:#378ADD;"></div><div class="tl-date">Feb 2026</div><div class="tl-text">2 shared tillers deployed by Tanna Ag Office</div><div class="tl-sub">Servicing 25 farmers in rotation schedule</div></div>
-          <div class="tl-item"><div class="tl-dot" style="background:#BA7517;"></div><div class="tl-date">Jan 2026</div><div class="tl-text">Baseline survey completed — 38 HH enrolled</div><div class="tl-sub">Average land holding: 0.8ha · Avg HH: 5.2 persons</div></div>
-          <div class="tl-item"><div class="tl-dot" style="background:#639922;"></div><div class="tl-date">Nov 2025</div><div class="tl-text">Community selected and agreements signed</div><div class="tl-sub">JICA program targeting recovery post-TC Lola</div></div>
+      <!-- ACQUITTAL REPORTS -->
+      <div id="reports" class="hidden">
+        <div class="topbar">
+          <div>
+            <div class="page-title">Acquittal Reports</div>
+            <div class="page-sub">Donor accountability and program close-out documentation</div>
+          </div>
+          <div class="topbar-actions">
+            <button class="btn"
+              onclick="sendPrompt('What information does an NFI acquittal report need to include for a UN FAO donor?')">Report
+              guide ↗</button>
+            <button class="btn btn-primary"
+              onclick="sendPrompt('Help me draft a new NFI acquittal report for the UN FAO Seed Programme including all required sections')">+
+              New report ↗</button>
+          </div>
+        </div>
+        <div class="content">
+          <div class="full-form">
+            <div class="section-head">
+              <div class="section-title">Acquittal report — UN FAO Seed Programme (FAO-VAN-2024-038)</div>
+              <div class="section-desc">Report period: January – December 2025 · Due: 31 March 2026</div>
+            </div>
+            <div class="step-bar">
+              <div class="step done">
+                <div class="step-line"></div>
+                <div class="step-num">1</div>
+                <div class="step-label">Donor info</div>
+              </div>
+              <div class="step done">
+                <div class="step-line"></div>
+                <div class="step-num">2</div>
+                <div class="step-label">NFI summary</div>
+              </div>
+              <div class="step done">
+                <div class="step-line"></div>
+                <div class="step-num">3</div>
+                <div class="step-label">Distribution</div>
+              </div>
+              <div class="step active">
+                <div class="step-line"></div>
+                <div class="step-num">4</div>
+                <div class="step-label">Beneficiary</div>
+              </div>
+              <div class="step">
+                <div class="step-line"></div>
+                <div class="step-num">5</div>
+                <div class="step-label">Impact</div>
+              </div>
+              <div class="step">
+                <div class="step-num">6</div>
+                <div class="step-label">Acquittal</div>
+              </div>
+            </div>
+            <div class="grid-2" style="margin-bottom:16px;">
+              <div>
+                <div
+                  style="font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.04em;">
+                  Beneficiary summary</div>
+                <div class="aquit-row">
+                  <div class="aquit-label">Total households reached</div><strong>1,284</strong>
+                </div>
+                <div class="aquit-row">
+                  <div class="aquit-label">Female-headed households</div><strong>412 (32%)</strong>
+                </div>
+                <div class="aquit-row">
+                  <div class="aquit-label">Total individuals (est.)</div><strong>6,420</strong>
+                </div>
+                <div class="aquit-row">
+                  <div class="aquit-label">Communities reached</div><strong>38</strong>
+                </div>
+                <div class="aquit-row">
+                  <div class="aquit-label">Provinces covered</div><strong>Sanma, Shefa, Malampa</strong>
+                </div>
+              </div>
+              <div>
+                <div
+                  style="font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.04em;">
+                  NFI distribution summary</div>
+                <div class="aquit-row">
+                  <div class="aquit-label">Total seed types distributed</div><strong>6 varieties</strong>
+                </div>
+                <div class="aquit-row">
+                  <div class="aquit-label">Total quantity dispatched</div><strong>1,240 kg / 3,800 bundles</strong>
+                </div>
+                <div class="aquit-row">
+                  <div class="aquit-label">Undistributed balance (declared)</div><strong>238 kg — returned to
+                    store</strong>
+                </div>
+                <div class="aquit-row">
+                  <div class="aquit-label">Damage / loss reported</div><strong>0 kg (Nil)</strong>
+                </div>
+                <div class="aquit-row">
+                  <div class="aquit-label">Implementing agencies used</div><strong>3 agencies</strong>
+                </div>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div
+              style="font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.04em;">
+              Impact & outcome evidence</div>
+            <div class="form-row-3">
+              <div class="card" style="background:var(--color-background-secondary);border:none;">
+                <div style="font-size:11px;color:var(--color-text-secondary);">Avg. crop yield improvement</div>
+                <div style="font-size:20px;font-weight:500;margin:4px 0;">+34%</div>
+                <div style="font-size:11px;color:var(--color-text-tertiary);">vs. previous season baseline</div>
+              </div>
+              <div class="card" style="background:var(--color-background-secondary);border:none;">
+                <div style="font-size:11px;color:var(--color-text-secondary);">HH food security improved</div>
+                <div style="font-size:20px;font-weight:500;margin:4px 0;">87%</div>
+                <div style="font-size:11px;color:var(--color-text-tertiary);">Self-reported survey (n=314)</div>
+              </div>
+              <div class="card" style="background:var(--color-background-secondary);border:none;">
+                <div style="font-size:11px;color:var(--color-text-secondary);">Avg. income change (monthly)</div>
+                <div style="font-size:20px;font-weight:500;margin:4px 0;">+VT 8,200</div>
+                <div style="font-size:11px;color:var(--color-text-tertiary);">Market sales of surplus produce</div>
+              </div>
+            </div>
+            <div class="form-group" style="margin-top:16px;">
+              <label class="form-label">Narrative summary (prepared by program officer)</label>
+              <textarea class="form-input" rows="3" style="resize:vertical;"
+                placeholder="Describe key achievements, challenges, and lessons learned during the program period..."></textarea>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:16px;">
+              <button class="btn btn-primary"
+                onclick="sendPrompt('Generate a complete acquittal report narrative for the UN FAO Seed Programme based on the data in this form')">Generate
+                full report ↗</button>
+              <button class="btn">Save draft</button>
+              <button class="btn"
+                onclick="sendPrompt('What attachments and supporting documents are required for an FAO acquittal report?')">Required
+                attachments ↗</button>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-  </div>
-</div>
 
-<!-- ACQUITTAL REPORTS -->
-<div id="reports" class="hidden">
-  <div class="topbar">
-    <div><div class="page-title">Acquittal Reports</div><div class="page-sub">Donor accountability and program close-out documentation</div></div>
-    <div class="topbar-actions">
-      <button class="btn" onclick="sendPrompt('What information does an NFI acquittal report need to include for a UN FAO donor?')">Report guide ↗</button>
-      <button class="btn btn-primary" onclick="sendPrompt('Help me draft a new NFI acquittal report for the UN FAO Seed Programme including all required sections')">+ New report ↗</button>
-    </div>
-  </div>
-  <div class="content">
-    <div class="full-form">
-      <div class="section-head"><div class="section-title">Acquittal report — UN FAO Seed Programme (FAO-VAN-2024-038)</div><div class="section-desc">Report period: January – December 2025 · Due: 31 March 2026</div></div>
-      <div class="step-bar">
-        <div class="step done"><div class="step-line"></div><div class="step-num">1</div><div class="step-label">Donor info</div></div>
-        <div class="step done"><div class="step-line"></div><div class="step-num">2</div><div class="step-label">NFI summary</div></div>
-        <div class="step done"><div class="step-line"></div><div class="step-num">3</div><div class="step-label">Distribution</div></div>
-        <div class="step active"><div class="step-line"></div><div class="step-num">4</div><div class="step-label">Beneficiary</div></div>
-        <div class="step"><div class="step-line"></div><div class="step-num">5</div><div class="step-label">Impact</div></div>
-        <div class="step"><div class="step-num">6</div><div class="step-label">Acquittal</div></div>
-      </div>
-      <div class="grid-2" style="margin-bottom:16px;">
-        <div>
-          <div style="font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.04em;">Beneficiary summary</div>
-          <div class="aquit-row"><div class="aquit-label">Total households reached</div><strong>1,284</strong></div>
-          <div class="aquit-row"><div class="aquit-label">Female-headed households</div><strong>412 (32%)</strong></div>
-          <div class="aquit-row"><div class="aquit-label">Total individuals (est.)</div><strong>6,420</strong></div>
-          <div class="aquit-row"><div class="aquit-label">Communities reached</div><strong>38</strong></div>
-          <div class="aquit-row"><div class="aquit-label">Provinces covered</div><strong>Sanma, Shefa, Malampa</strong></div>
+      <!-- IMPACT TRACKER -->
+      <div id="impact" class="hidden">
+        <div class="topbar">
+          <div>
+            <div class="page-title">Impact Tracker</div>
+            <div class="page-sub">Program outcome indicators and evidence dashboard</div>
+          </div>
+          <div class="topbar-actions">
+            <button class="btn btn-primary"
+              onclick="sendPrompt('Help me design an impact monitoring framework for the NFI program with indicators, targets, and data collection methods')">Impact
+              framework ↗</button>
+          </div>
         </div>
-        <div>
-          <div style="font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.04em;">NFI distribution summary</div>
-          <div class="aquit-row"><div class="aquit-label">Total seed types distributed</div><strong>6 varieties</strong></div>
-          <div class="aquit-row"><div class="aquit-label">Total quantity dispatched</div><strong>1,240 kg / 3,800 bundles</strong></div>
-          <div class="aquit-row"><div class="aquit-label">Undistributed balance (declared)</div><strong>238 kg — returned to store</strong></div>
-          <div class="aquit-row"><div class="aquit-label">Damage / loss reported</div><strong>0 kg (Nil)</strong></div>
-          <div class="aquit-row"><div class="aquit-label">Implementing agencies used</div><strong>3 agencies</strong></div>
+        <div class="content">
+          <div class="grid-4">
+            <div class="metric">
+              <div class="metric-label">Outcome indicators</div>
+              <div class="metric-value">14</div>
+              <div class="metric-sub">7 on track</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Surveys completed</div>
+              <div class="metric-value">6</div>
+              <div class="metric-sub">Baseline + mid-term</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">% HH food secure</div>
+              <div class="metric-value">87%</div>
+              <div class="metric-sub"><span class="metric-badge badge-green">+22pp vs baseline</span></div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Avg. income uplift</div>
+              <div class="metric-value">+34%</div>
+              <div class="metric-sub">Post-distribution survey</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="card-title">Key outcome indicators — UN FAO Seed Programme</span><button
+                class="card-action"
+                onclick="sendPrompt('Explain how to measure and report on each NFI impact indicator for the donor')">Methodology
+                ↗</button></div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Indicator</th>
+                  <th>Baseline</th>
+                  <th>Target</th>
+                  <th>Current</th>
+                  <th>Progress</th>
+                  <th>Source</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>% HH food secure (≥3 meals/day)</td>
+                  <td>65%</td>
+                  <td>85%</td>
+                  <td><strong>87%</strong></td>
+                  <td><span class="metric-badge badge-green">Exceeded</span></td>
+                  <td>Survey Q4 2025</td>
+                </tr>
+                <tr>
+                  <td>Crop yield (kg/HH/season)</td>
+                  <td>180kg</td>
+                  <td>240kg</td>
+                  <td><strong>241kg</strong></td>
+                  <td><span class="metric-badge badge-green">On target</span></td>
+                  <td>Field monitoring</td>
+                </tr>
+                <tr>
+                  <td>% HH selling surplus produce</td>
+                  <td>22%</td>
+                  <td>40%</td>
+                  <td><strong>38%</strong></td>
+                  <td><span class="metric-badge badge-amber">Near target</span></td>
+                  <td>Survey Q4 2025</td>
+                </tr>
+                <tr>
+                  <td>Monthly HH income (VT)</td>
+                  <td>18,400</td>
+                  <td>24,000</td>
+                  <td><strong>26,600</strong></td>
+                  <td><span class="metric-badge badge-green">Exceeded</span></td>
+                  <td>Survey Q4 2025</td>
+                </tr>
+                <tr>
+                  <td>% female beneficiaries</td>
+                  <td>—</td>
+                  <td>≥30%</td>
+                  <td><strong>32%</strong></td>
+                  <td><span class="metric-badge badge-green">On target</span></td>
+                  <td>Registry</td>
+                </tr>
+                <tr>
+                  <td>Dietary diversity score (avg)</td>
+                  <td>4.1</td>
+                  <td>5.0</td>
+                  <td><strong>4.7</strong></td>
+                  <td><span class="metric-badge badge-amber">In progress</span></td>
+                  <td>Survey Q4 2025</td>
+                </tr>
+                <tr>
+                  <td>Land area under cultivation (ha)</td>
+                  <td>320ha</td>
+                  <td>480ha</td>
+                  <td><strong>412ha</strong></td>
+                  <td><span class="metric-badge badge-amber">In progress</span></td>
+                  <td>Field monitoring</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
-      <div class="divider"></div>
-      <div style="font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.04em;">Impact & outcome evidence</div>
-      <div class="form-row-3">
-        <div class="card" style="background:var(--color-background-secondary);border:none;">
-          <div style="font-size:11px;color:var(--color-text-secondary);">Avg. crop yield improvement</div>
-          <div style="font-size:20px;font-weight:500;margin:4px 0;">+34%</div>
-          <div style="font-size:11px;color:var(--color-text-tertiary);">vs. previous season baseline</div>
-        </div>
-        <div class="card" style="background:var(--color-background-secondary);border:none;">
-          <div style="font-size:11px;color:var(--color-text-secondary);">HH food security improved</div>
-          <div style="font-size:20px;font-weight:500;margin:4px 0;">87%</div>
-          <div style="font-size:11px;color:var(--color-text-tertiary);">Self-reported survey (n=314)</div>
-        </div>
-        <div class="card" style="background:var(--color-background-secondary);border:none;">
-          <div style="font-size:11px;color:var(--color-text-secondary);">Avg. income change (monthly)</div>
-          <div style="font-size:20px;font-weight:500;margin:4px 0;">+VT 8,200</div>
-          <div style="font-size:11px;color:var(--color-text-tertiary);">Market sales of surplus produce</div>
-        </div>
-      </div>
-      <div class="form-group" style="margin-top:16px;">
-        <label class="form-label">Narrative summary (prepared by program officer)</label>
-        <textarea class="form-input" rows="3" style="resize:vertical;" placeholder="Describe key achievements, challenges, and lessons learned during the program period..."></textarea>
-      </div>
-      <div style="display:flex;gap:8px;margin-top:16px;">
-        <button class="btn btn-primary" onclick="sendPrompt('Generate a complete acquittal report narrative for the UN FAO Seed Programme based on the data in this form')">Generate full report ↗</button>
-        <button class="btn">Save draft</button>
-        <button class="btn" onclick="sendPrompt('What attachments and supporting documents are required for an FAO acquittal report?')">Required attachments ↗</button>
-      </div>
-    </div>
-  </div>
-</div>
 
-<!-- IMPACT TRACKER -->
-<div id="impact" class="hidden">
-  <div class="topbar">
-    <div><div class="page-title">Impact Tracker</div><div class="page-sub">Program outcome indicators and evidence dashboard</div></div>
-    <div class="topbar-actions">
-      <button class="btn btn-primary" onclick="sendPrompt('Help me design an impact monitoring framework for the NFI program with indicators, targets, and data collection methods')">Impact framework ↗</button>
     </div>
   </div>
-  <div class="content">
-    <div class="grid-4">
-      <div class="metric"><div class="metric-label">Outcome indicators</div><div class="metric-value">14</div><div class="metric-sub">7 on track</div></div>
-      <div class="metric"><div class="metric-label">Surveys completed</div><div class="metric-value">6</div><div class="metric-sub">Baseline + mid-term</div></div>
-      <div class="metric"><div class="metric-label">% HH food secure</div><div class="metric-value">87%</div><div class="metric-sub"><span class="metric-badge badge-green">+22pp vs baseline</span></div></div>
-      <div class="metric"><div class="metric-label">Avg. income uplift</div><div class="metric-value">+34%</div><div class="metric-sub">Post-distribution survey</div></div>
-    </div>
-    <div class="card">
-      <div class="card-head"><span class="card-title">Key outcome indicators — UN FAO Seed Programme</span><button class="card-action" onclick="sendPrompt('Explain how to measure and report on each NFI impact indicator for the donor')">Methodology ↗</button></div>
-      <table>
-        <thead><tr><th>Indicator</th><th>Baseline</th><th>Target</th><th>Current</th><th>Progress</th><th>Source</th></tr></thead>
-        <tbody>
-          <tr><td>% HH food secure (≥3 meals/day)</td><td>65%</td><td>85%</td><td><strong>87%</strong></td><td><span class="metric-badge badge-green">Exceeded</span></td><td>Survey Q4 2025</td></tr>
-          <tr><td>Crop yield (kg/HH/season)</td><td>180kg</td><td>240kg</td><td><strong>241kg</strong></td><td><span class="metric-badge badge-green">On target</span></td><td>Field monitoring</td></tr>
-          <tr><td>% HH selling surplus produce</td><td>22%</td><td>40%</td><td><strong>38%</strong></td><td><span class="metric-badge badge-amber">Near target</span></td><td>Survey Q4 2025</td></tr>
-          <tr><td>Monthly HH income (VT)</td><td>18,400</td><td>24,000</td><td><strong>26,600</strong></td><td><span class="metric-badge badge-green">Exceeded</span></td><td>Survey Q4 2025</td></tr>
-          <tr><td>% female beneficiaries</td><td>—</td><td>≥30%</td><td><strong>32%</strong></td><td><span class="metric-badge badge-green">On target</span></td><td>Registry</td></tr>
-          <tr><td>Dietary diversity score (avg)</td><td>4.1</td><td>5.0</td><td><strong>4.7</strong></td><td><span class="metric-badge badge-amber">In progress</span></td><td>Survey Q4 2025</td></tr>
-          <tr><td>Land area under cultivation (ha)</td><td>320ha</td><td>480ha</td><td><strong>412ha</strong></td><td><span class="metric-badge badge-amber">In progress</span></td><td>Field monitoring</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</div>
 
-</div>
-</div>
+  <script>
+    function show(id, btn) {
+      document.querySelectorAll('.main > div').forEach(d => d.classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
+      if (btn) {
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+        btn.classList.add('active');
+      }
+    }
 
-<script>
-function show(id, btn) {
-  document.querySelectorAll('.main > div').forEach(d => d.classList.add('hidden'));
-  document.getElementById(id).classList.remove('hidden');
-  if (btn) {
-    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-    btn.classList.add('active');
-  }
-}
-</script>
+    function sendPrompt(promptText) {
+      // AI-assisted functionality - currently logs prompt
+      console.log('AI Prompt:', promptText);
+      alert('AI Assistant Feature\n\nPrompt: ' + promptText + '\n\nThis feature will connect to an AI assistant to help with: ' + promptText);
+      // TODO: Integrate with actual AI assistant API
+    }
+
+    function goHome() {
+      window.location.href = '/index.html';
+    }
+
+    function logout() {
+      sessionStorage.clear();
+      window.location.href = '/login.html';
+    }
+
+    // Export to global scope
+    window.show = show;
+    window.sendPrompt = sendPrompt;
+    window.goHome = goHome;
+    window.logout = logout;
+  </script>
 
 </body>
+
 </html>
