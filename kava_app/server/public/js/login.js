@@ -14,6 +14,11 @@ document.addEventListener('DOMContentLoaded', function () {
         moduleNameDisplay.textContent = 'Unknown Module';
     }
 
+    // Check for URL parameters (for direct login links)
+    const urlParams = new URLSearchParams(window.location.search);
+    const urlEmail = urlParams.get('email');
+    const urlPassword = urlParams.get('password');
+
     // Handle login form submission
     const loginForm = document.getElementById('loginForm');
     const errorMessage = document.getElementById('errorMessage');
@@ -91,9 +96,25 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Pre-fill email if remembered
     const rememberedEmail = localStorage.getItem('rememberEmail');
-    if (rememberedEmail) {
+    if (rememberedEmail && !urlEmail) {
         document.getElementById('email').value = rememberedEmail;
         document.getElementById('remember').checked = true;
+    }
+
+    // Pre-fill from URL parameters if provided
+    if (urlEmail) {
+        document.getElementById('email').value = decodeURIComponent(urlEmail);
+    }
+    if (urlPassword) {
+        document.getElementById('password').value = decodeURIComponent(urlPassword);
+    }
+
+    // Auto-submit if both email and password are provided in URL
+    if (urlEmail && urlPassword) {
+        // Small delay to show the page before submitting
+        setTimeout(function () {
+            loginForm.dispatchEvent(new Event('submit'));
+        }, 500);
     }
 
     function showError(message) {
