@@ -109,136 +109,50 @@ const projectsData = {
 let currentDept = null;
 let currentProject = null;
 
-function setActiveSb(id) {
-    document.querySelectorAll('.sb-item').forEach(i => i.classList.remove('active'));
-    if (id) {
-        const el = document.getElementById(id);
-        if (el) el.classList.add('active');
-    }
-}
-
 /**
- * Navigate to a specific view (main pane only; sidebar is set by callers).
+ * Navigate to a specific view
  */
 function showView(viewId) {
     document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
     const el = document.getElementById('view-' + viewId);
     if (el) el.classList.add('active');
+
+    document.querySelectorAll('.sb-item').forEach(i => i.classList.remove('active'));
+    updateBreadcrumb([]);
 }
 
-function goHomeUI() {
+/**
+ * Go to home dashboard
+ */
+function goHome() {
     showView('home');
-    setActiveSb('sb-home');
+    document.getElementById('sb-home').classList.add('active');
     updateBreadcrumb([{ label: '🏠 Home', fn: goHome }]);
 }
 
 /**
- * Go to home dashboard (syncs hash when PM router is available).
- */
-function goHome() {
-    goHomeUI();
-    if (window.pmRouter) {
-        window.pmRouter.navigate('home');
-    }
-}
-
-const PM_CAT_LABELS = {
-    gip: 'MALFB GIP Projects',
-    ext: 'External Ministry GIP Projects',
-    soe: 'MALFB State-Owned Enterprise Projects',
-    ika: 'In-Kind Partnership Agreement'
-};
-
-/**
- * Category screens (GIP department hub, or dedicated registers for ext / soe / ika).
- */
-function showCategoryInternal(cat) {
-    const catNames = PM_CAT_LABELS;
-
-    const sb = document.getElementById('sb-' + cat);
-    if (sb) setActiveSb(sb.id);
-
-    if (cat === 'gip') {
-        showView('category');
-        document.getElementById('cat-title').textContent = 'MALFB GIP Projects';
-        document.getElementById('cat-sub').textContent =
-            'Government Investment Portfolio Projects — Select a department to view projects.';
-        updateBreadcrumb([
-            { label: '🏠 Home', fn: goHome },
-            { label: catNames[cat], fn: () => navigatePm('gip-projects') }
-        ]);
-        return;
-    }
-
-    if (cat === 'ext') {
-        showView('external-ministry');
-        updateBreadcrumb([
-            { label: '🏠 Home', fn: goHome },
-            { label: catNames[cat], fn: () => navigatePm('external-ministry') }
-        ]);
-        return;
-    }
-
-    if (cat === 'soe') {
-        showView('soe-register');
-        updateBreadcrumb([
-            { label: '🏠 Home', fn: goHome },
-            { label: catNames[cat], fn: () => navigatePm('soe-projects') }
-        ]);
-        return;
-    }
-
-    if (cat === 'ika') {
-        showView('inkind');
-        updateBreadcrumb([
-            { label: '🏠 Home', fn: goHome },
-            { label: catNames[cat], fn: () => navigatePm('in-kind-partnerships') }
-        ]);
-        return;
-    }
-
-    showView('category');
-    document.getElementById('cat-title').textContent = catNames[cat] || 'Projects';
-    document.getElementById('cat-sub').textContent = 'Select a department to view projects';
-    updateBreadcrumb([
-        { label: '🏠 Home', fn: goHome },
-        { label: catNames[cat] || 'Projects', fn: () => {} }
-    ]);
-}
-
-/**
- * Public entry: updates hash when router exists so URLs are bookmarkable.
+ * Show a project category
  */
 function showCategory(cat) {
-    const pathByCat = {
-        gip: 'gip-projects',
-        ext: 'external-ministry',
-        soe: 'soe-projects',
-        ika: 'in-kind-partnerships'
+    document.querySelectorAll('.sb-item').forEach(i => i.classList.remove('active'));
+    const catNames = {
+        gip: 'MALFB GIP Projects',
+        ext: 'External Ministry GIP',
+        soe: 'State-Owned Enterprise',
+        ika: 'In-Kind Partnership'
     };
-    const path = pathByCat[cat];
-    if (window.pmRouter && path) {
-        window.pmRouter.navigate(path);
-    } else {
-        showCategoryInternal(cat);
-    }
-}
 
-function showPortfolioReports() {
-    showView('reports');
-    setActiveSb('sb-reports');
+    const sb = document.getElementById('sb-' + cat);
+    if (sb) sb.classList.add('active');
+
+    showView('category');
+
+    document.getElementById('cat-title').textContent = catNames[cat] || 'Projects';
+    document.getElementById('cat-sub').textContent = 'Select a department to view projects';
+
     updateBreadcrumb([
         { label: '🏠 Home', fn: goHome },
-        { label: 'Portfolio Reports & Exports', fn: () => navigatePm('portfolio-reports') }
-    ]);
-}
-
-function showAdmin(which) {
-    showView('admin');
-    setActiveSb(which === 'users' ? 'sb-admin-users' : 'sb-admin-add');
-    updateBreadcrumb([
-        { label: '🏠 Home', fn: goHome },
-        { label: 'Administration', fn: () => navigatePm('admin') }
+        { label: catNames[cat], fn: () => showCategory(cat) }
     ]);
 }
 
@@ -388,9 +302,8 @@ function updateBreadcrumb(items) {
  * Initialize on page load
  */
 document.addEventListener('DOMContentLoaded', function () {
-    if (!window.pmRouter) {
-        goHomeUI();
-    }
+    // Set default view
+    goHome();
 
     // Add search functionality
     const searchInput = document.getElementById('proj-search');
@@ -406,103 +319,20 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 });
 
+/**
+ * Logout and return to login page
+ */
+function logout() {
+    sessionStorage.clear();
+    window.location.href = '/login.html';
+}
+
 // Export functions to global scope
 window.showView = showView;
 window.goHome = goHome;
-window.goHomeUI = goHomeUI;
 window.showCategory = showCategory;
-window.showCategoryInternal = showCategoryInternal;
 window.showDept = showDept;
 window.showProjectDetail = showProjectDetail;
 window.showTab = showTab;
-window.showPortfolioReports = showPortfolioReports;
-window.showAdmin = showAdmin;
 window.statusBadge = statusBadge;
-
-function pmNavFallback(path) {
-    const p = (path || '').split('?')[0];
-    if (p === 'home' || p === 'dashboard' || p === 'active' || p === 'milestones' || !p) {
-        goHomeUI();
-    } else if (p === 'gip-projects' || p === 'gip') {
-        showCategoryInternal('gip');
-    } else if (p === 'external-ministry' || p === 'ext' || p === 'external') {
-        showCategoryInternal('ext');
-    } else if (p === 'soe-projects' || p === 'soe') {
-        showCategoryInternal('soe');
-    } else if (p === 'in-kind-partnerships' || p === 'in-kind' || p === 'ika') {
-        showCategoryInternal('ika');
-    } else if (p === 'portfolio-reports' || p === 'reports') {
-        showPortfolioReports();
-    } else if (p === 'admin-users' || p === 'users') {
-        showAdmin('users');
-    } else if (p === 'admin') {
-        showAdmin('add');
-    } else {
-        goHomeUI();
-    }
-}
-
-function navigatePm(path) {
-    if (window.pmRouter) {
-        window.pmRouter.navigate(path);
-    } else {
-        pmNavFallback(path);
-    }
-}
-
-window.navigatePm = navigatePm;
-
-// ═══ SUB-ROUTER INTEGRATION ══════════════════════════════════════════════════
-
-/**
- * navigateToView - Wrapper for SubRouter integration (legacy / external callers)
- */
-window.navigateToView = function (viewName) {
-    const legacy = {
-        dashboard: 'home',
-        home: 'home',
-        active: 'active',
-        milestones: 'milestones',
-        reports: 'portfolio-reports',
-        gip: 'gip-projects',
-        ext: 'external-ministry',
-        soe: 'soe-projects',
-        ika: 'in-kind-partnerships'
-    };
-    const path = legacy[viewName] || viewName;
-    navigatePm(path);
-};
-
-if (typeof SubRouter !== 'undefined') {
-    window.pmRouter = new SubRouter({ defaultRoute: 'home' });
-
-    const reg = (path, handler, title) => {
-        window.pmRouter.register(path, handler, { requiresAuth: false, title: title || path });
-    };
-
-    reg('home', () => goHomeUI(), 'PMU Database');
-    reg('dashboard', () => goHomeUI(), 'PMU Database');
-    reg('active', () => goHomeUI(), 'Active Projects');
-    reg('milestones', () => goHomeUI(), 'Milestones');
-
-    reg('gip-projects', () => showCategoryInternal('gip'), 'GIP Projects');
-    reg('gip', () => showCategoryInternal('gip'), 'GIP Projects');
-
-    reg('external-ministry', () => showCategoryInternal('ext'), 'External Ministry GIP');
-    reg('ext', () => showCategoryInternal('ext'), 'External Ministry GIP');
-    reg('external', () => showCategoryInternal('ext'), 'External Ministry GIP');
-
-    reg('soe-projects', () => showCategoryInternal('soe'), 'SOE Projects');
-    reg('soe', () => showCategoryInternal('soe'), 'SOE Projects');
-
-    reg('in-kind-partnerships', () => showCategoryInternal('ika'), 'In-Kind Partnerships');
-    reg('in-kind', () => showCategoryInternal('ika'), 'In-Kind Partnerships');
-    reg('ika', () => showCategoryInternal('ika'), 'In-Kind Partnerships');
-
-    reg('portfolio-reports', () => showPortfolioReports(), 'Portfolio Reports');
-    reg('reports', () => showPortfolioReports(), 'Portfolio Reports');
-
-    reg('admin', () => showAdmin('add'), 'Administration');
-    reg('admin-users', () => showAdmin('users'), 'Users & Access');
-    reg('users', () => showAdmin('users'), 'Users & Access');
-}
+window.logout = logout;

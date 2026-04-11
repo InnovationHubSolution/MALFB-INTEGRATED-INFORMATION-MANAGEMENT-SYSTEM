@@ -24,6 +24,8 @@ document.addEventListener('DOMContentLoaded', function () {
     // Handle login form submission
     const loginForm = document.getElementById('loginForm');
     const errorMessage = document.getElementById('errorMessage');
+    const errorAlert = document.getElementById('errorAlert');
+    const errorText = document.getElementById('errorText');
 
     if (!loginForm) {
         console.error('Login form not found');
@@ -48,15 +50,8 @@ document.addEventListener('DOMContentLoaded', function () {
             return;
         }
 
-        if (password.length < 6) {
-            showError('Password must be at least 6 characters long');
-            return;
-        }
-
         // Hide error message
-        if (errorMessage) {
-            errorMessage.style.display = 'none';
-        }
+        hideError();
 
         // Show loading state
         const submitButton = loginForm.querySelector('button[type="submit"]');
@@ -64,36 +59,90 @@ document.addEventListener('DOMContentLoaded', function () {
         submitButton.textContent = 'Logging in...';
         submitButton.disabled = true;
 
-        // Simulate login request
+        // Simulate async login request
         setTimeout(function () {
-            // TODO: Replace with actual authentication API call
-            console.log('Login attempt:', { email, password, remember });
+            // Validate credentials using credentials.js
+            let user = null;
+            if (typeof validateLogin === 'function') {
+                user = validateLogin(email, password);
+            }
 
-            // Store login info in sessionStorage
+            if (!user) {
+                // Invalid credentials
+                showError('Invalid email or password');
+                submitButton.textContent = originalText;
+                submitButton.disabled = false;
+                return;
+            }
+
+            console.log('Login successful:', user.email);
+
+            // Store login info
             if (remember) {
                 localStorage.setItem('rememberEmail', email);
             }
 
-            sessionStorage.setItem('userEmail', email);
+            // Set all required session storage items for auth-guard.js
+            sessionStorage.setItem('userEmail', user.email);
+            sessionStorage.setItem('userName', user.name);
+            sessionStorage.setItem('userRole', user.role);
+            sessionStorage.setItem('userDepartment', user.department);
+            sessionStorage.setItem('userId', user.id);
+            sessionStorage.setItem('userPermissions', JSON.stringify(user.permissions || []));
             sessionStorage.setItem('loginTime', new Date().toISOString());
 
-            // Redirect to appropriate module
-            const module = sessionStorage.getItem('selectedModule') || 'Project Management';
-            let redirectUrl = '/project-management.html'; // Default
+            // Log the login event
+            try {
+                const logs = JSON.parse(localStorage.getItem('malfb_audit_logs') || '[]');
+                logs.push({
+                    id: 'log_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9),
+                    timestamp: new Date().toISOString(),
+                    action: 'login',
+                    user: user.name,
+                    userId: user.id,
+                    userEmail: user.email,
+                    userRole: user.role,
+                    department: user.department,
+                    details: { description: 'User logged in' },
+                    userAgent: navigator.userAgent,
+                    sessionId: sessionStorage.getItem('loginTime')
+                });
+                if (logs.length > 1000) logs.splice(0, logs.length - 1000);
+                localStorage.setItem('malfb_audit_logs', JSON.stringify(logs));
 
-            // Map module names to URLs
-            const moduleRoutes = {
-                'Project Management': '/project-management.html',
-                'NFI Inventory': '/nfi-management-system.html',
-                'NFI Management System': '/nfi-management-system.html',
-                'Procurement': '/procurement.html',
-                'Executive Tasks': '/malfb-executive-todo.html',
-                'MALFB Executive Todo': '/malfb-executive-todo.html',
-                'Annual Business Plan Tracker': '/annual-business-plan.html',
-                'FSI': '/fsi.html'
-            };
+                // Add to active sessions
+                const sessions = JSON.parse(localStorage.getItem('malfb_active_sessions') || '[]');
+                sessions.push({
+                    email: user.email,
+                    name: user.name,
+                    role: user.role,
+                    department: user.department,
+                    loginTime: sessionStorage.getItem('loginTime')
+                });
+                localStorage.setItem('malfb_active_sessions', JSON.stringify(sessions));
+            } catch (e) {
+                console.error('Failed to log login event:', e);
+            }
 
-            redirectUrl = moduleRoutes[module] || '/project-management.html';
+            // Redirect to appropriate module or dashboard
+            const module = sessionStorage.getItem('selectedModule');
+            let redirectUrl = '/dashboard.html'; // Default to dashboard
+
+            // Map module names to URLs if specific module was selected
+            if (module) {
+                const moduleRoutes = {
+                    'Project Management': '/project-management.html',
+                    'NFI Inventory': '/nfi-management-system.html',
+                    'NFI Management System': '/nfi-management-system.html',
+                    'Procurement': '/procurement.html',
+                    'Executive Tasks': '/malfb-executive-todo.html',
+                    'MALFB Executive Todo': '/malfb-executive-todo.html',
+                    'Annual Business Plan Tracker': '/annual-business-plan.html',
+                    'FSI': '/fsi.html'
+                };
+                redirectUrl = moduleRoutes[module] || '/dashboard.html';
+            }
+
             window.location.href = redirectUrl;
 
             // Reset form
@@ -132,12 +181,29 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function showError(message) {
         console.error('Login error:', message);
-        if (errorMessage) {
+
+        // Try production HTML elements first (errorAlert + errorText)
+        if (errorAlert && errorText) {
+            errorText.textContent = message;
+            errorAlert.classList.remove('d-none');
+        }
+        // Fallback to dev HTML element (errorMessage)
+        else if (errorMessage) {
             errorMessage.textContent = message;
             errorMessage.style.display = 'block';
-        } else {
-            // Fallback to alert if error message element not found
+        }
+        // Last resort - use alert
+        else {
             alert(message);
+        }
+    }
+
+    function hideError() {
+        if (errorAlert) {
+            errorAlert.classList.add('d-none');
+        }
+        if (errorMessage) {
+            errorMessage.style.display = 'none';
         }
     }
 

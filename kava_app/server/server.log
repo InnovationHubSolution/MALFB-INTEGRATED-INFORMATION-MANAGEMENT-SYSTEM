@@ -2,25 +2,5 @@
 > kava-app-server@1.0.0 start
 > node index.js
 
-node:internal/modules/cjs/loader:1424
-  throw err;
-  ^
-
-Error: Cannot find module 'better-sqlite3'
-Require stack:
-- /root/all_in_one_MALFB/kava_app/server/index.js
-    at Module._resolveFilename (node:internal/modules/cjs/loader:1421:15)
-    at defaultResolveImpl (node:internal/modules/cjs/loader:1059:19)
-    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1064:22)
-    at Module._load (node:internal/modules/cjs/loader:1227:37)
-    at TracingChannel.traceSync (node:diagnostics_channel:328:14)
-    at wrapModuleLoad (node:internal/modules/cjs/loader:245:24)
-    at Module.require (node:internal/modules/cjs/loader:1504:12)
-    at require (node:internal/modules/helpers:152:16)
-    at Object.<anonymous> (/root/all_in_one_MALFB/kava_app/server/index.js:4:18)
-    at Module._compile (node:internal/modules/cjs/loader:1761:14) {
-  code: 'MODULE_NOT_FOUND',
-  requireStack: [ '/root/all_in_one_MALFB/kava_app/server/index.js' ]
-}
-
-Node.js v24.13.0
+🥥 Kava Server running on http://0.0.0.0:3000
+   API: http://localhost:3000/api
