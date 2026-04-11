@@ -8,10 +8,12 @@ document.addEventListener('DOMContentLoaded', function () {
     const selectedModule = sessionStorage.getItem('selectedModule');
     const moduleNameDisplay = document.getElementById('moduleNameDisplay');
 
-    if (selectedModule) {
-        moduleNameDisplay.textContent = selectedModule;
-    } else {
-        moduleNameDisplay.textContent = 'Unknown Module';
+    if (moduleNameDisplay) {
+        if (selectedModule) {
+            moduleNameDisplay.textContent = selectedModule;
+        } else {
+            moduleNameDisplay.textContent = 'Unknown Module';
+        }
     }
 
     // Check for URL parameters (for direct login links)
@@ -22,6 +24,11 @@ document.addEventListener('DOMContentLoaded', function () {
     // Handle login form submission
     const loginForm = document.getElementById('loginForm');
     const errorMessage = document.getElementById('errorMessage');
+
+    if (!loginForm) {
+        console.error('Login form not found');
+        return;
+    }
 
     loginForm.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -47,7 +54,9 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         // Hide error message
-        errorMessage.style.display = 'none';
+        if (errorMessage) {
+            errorMessage.style.display = 'none';
+        }
 
         // Show loading state
         const submitButton = loginForm.querySelector('button[type="submit"]');
@@ -113,13 +122,23 @@ document.addEventListener('DOMContentLoaded', function () {
     if (urlEmail && urlPassword) {
         // Small delay to show the page before submitting
         setTimeout(function () {
-            loginForm.dispatchEvent(new Event('submit'));
-        }, 500);
+            // Click the submit button to trigger the form submission
+            const submitButton = loginForm.querySelector('button[type="submit"]');
+            if (submitButton) {
+                submitButton.click();
+            }
+        }, 800);
     }
 
     function showError(message) {
-        errorMessage.textContent = message;
-        errorMessage.style.display = 'block';
+        console.error('Login error:', message);
+        if (errorMessage) {
+            errorMessage.textContent = message;
+            errorMessage.style.display = 'block';
+        } else {
+            // Fallback to alert if error message element not found
+            alert(message);
+        }
     }
 
     function isValidEmail(email) {
