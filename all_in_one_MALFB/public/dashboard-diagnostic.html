@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Diagnostic Test - MALFB</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f7f9;
+        }
+
+        .test-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .test-card h2 {
+            margin-top: 0;
+            color: #1a3a52;
+        }
+
+        .result {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 13px;
+        }
+
+        .pass {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .fail {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        button {
+            background: #1a3a52;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        button:hover {
+            background: #0f2438;
+        }
+
+        pre {
+            background: #f4f4f4;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .section {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🔍 MALFB Dashboard Diagnostic Tool</h1>
+    <p>This page helps diagnose why modules might not be showing in the dashboard.</p>
+
+    <div class="test-card">
+        <h2>1. Session Storage Check</h2>
+        <button onclick="checkSessionStorage()">Check Session Data</button>
+        <div id="sessionResults"></div>
+    </div>
+
+    <div class="test-card">
+        <h2>2. Routes.js Module Check</h2>
+        <button onclick="checkRoutes()">Check Routes</button>
+        <div id="routesResults"></div>
+    </div>
+
+    <div class="test-card">
+        <h2>3. Permission Check</h2>
+        <button onclick="checkPermissions()">Check Permissions</button>
+        <div id="permissionsResults"></div>
+    </div>
+
+    <div class="test-card">
+        <h2>4. Module Filter Simulation</h2>
+        <button onclick="simulateFilter()">Simulate Module Filter</button>
+        <div id="filterResults"></div>
+    </div>
+
+    <div class="test-card">
+        <h2>5. System Admin Login Test</h2>
+        <button onclick="testSysAdminLogin()">Simulate Sys Admin Login</button>
+        <div id="loginResults"></div>
+    </div>
+
+    <div class="test-card">
+        <h2>Quick Actions</h2>
+        <button onclick="clearSession()">Clear Session Storage</button>
+        <button onclick="window.location.href='login.html'">Go to Login</button>
+        <button onclick="window.location.href='dashboard.html'">Go to Dashboard</button>
+    </div>
+
+    <script src="js/routes.js"></script>
+    <script src="js/credentials.js"></script>
+    <script>
+        function checkSessionStorage() {
+            const results = document.getElementById('sessionResults');
+            results.innerHTML = '<div class="section"><h3>Session Storage Contents:</h3>';
+
+            const keys = [
+                'userEmail',
+                'userName',
+                'userRole',
+                'userDepartment',
+                'userId',
+                'userPermissions',
+                'loginTime'
+            ];
+
+            let allPresent = true;
+            keys.forEach(key => {
+                const value = sessionStorage.getItem(key);
+                if (value) {
+                    results.innerHTML += `<div class="result pass">✅ ${key}: ${value}</div>`;
+                } else {
+                    results.innerHTML += `<div class="result fail">❌ ${key}: NOT FOUND</div>`;
+                    allPresent = false;
+                }
+            });
+
+            if (!allPresent) {
+                results.innerHTML += '<div class="result info">⚠️ Some session data is missing. You may need to login again.</div>';
+            }
+            results.innerHTML += '</div>';
+        }
+
+        function checkRoutes() {
+            const results = document.getElementById('routesResults');
+            results.innerHTML = '<div class="section"><h3>Routes Check:</h3>';
+
+            // Check if getAllModules function exists
+            if (typeof getAllModules !== 'function') {
+                results.innerHTML += '<div class="result fail">❌ getAllModules function NOT FOUND<br>routes.js may not be loaded properly.</div>';
+                return;
+            }
+            results.innerHTML += '<div class="result pass">✅ getAllModules function is defined</div>';
+
+            // Check if MALFB_ROUTES exists
+            if (typeof MALFB_ROUTES === 'undefined') {
+                results.innerHTML += '<div class="result fail">❌ MALFB_ROUTES object NOT FOUND</div>';
+                return;
+            }
+            results.innerHTML += '<div class="result pass">✅ MALFB_ROUTES object is defined</div>';
+
+            // Get all modules
+            try {
+                const modules = getAllModules();
+                results.innerHTML += `<div class="result pass">✅ Total modules available: ${modules.length}</div>`;
+
+                results.innerHTML += '<div class="section"><h4>Available Modules:</h4><pre>';
+                modules.forEach(mod => {
+                    results.innerHTML += `${mod.name} (${mod.department})\n`;
+                });
+                results.innerHTML += '</pre></div>';
+            } catch (error) {
+                results.innerHTML += `<div class="result fail">❌ Error calling getAllModules(): ${error.message}</div>`;
+            }
+            results.innerHTML += '</div>';
+        }
+
+        function checkPermissions() {
+            const results = document.getElementById('permissionsResults');
+            results.innerHTML = '<div class="section"><h3>Permission Analysis:</h3>';
+
+            let permissions = [];
+            try {
+                const permStr = sessionStorage.getItem('userPermissions');
+                results.innerHTML += `<div class="result info">Raw permissions string: ${permStr || 'NOT FOUND'}</div>`;
+
+                permissions = JSON.parse(permStr || '[]');
+                results.innerHTML += `<div class="result pass">✅ Permissions parsed: ${JSON.stringify(permissions)}</div>`;
+            } catch (e) {
+                results.innerHTML += `<div class="result fail">❌ Error parsing permissions: ${e.message}</div>`;
+                results.innerHTML += '</div>';
+                return;
+            }
+
+            const hasAllAccess = permissions.includes('*');
+            if (hasAllAccess) {
+                results.innerHTML += '<div class="result pass">✅ User has ALL ACCESS (wildcard *)</div>';
+            } else {
+                results.innerHTML += `<div class="result info">ℹ️ User has specific permissions: ${permissions.join(', ') || 'NONE'}</div>`;
+            }
+
+            const userRole = sessionStorage.getItem('userRole');
+            results.innerHTML += `<div class="result info">Current Role: ${userRole || 'NOT SET'}</div>`;
+            results.innerHTML += '</div>';
+        }
+
+        function simulateFilter() {
+            const results = document.getElementById('filterResults');
+            results.innerHTML = '<div class="section"><h3>Module Filter Simulation:</h3>';
+
+            if (typeof getAllModules !== 'function') {
+                results.innerHTML += '<div class="result fail">❌ Cannot simulate - getAllModules not available</div></div>';
+                return;
+            }
+
+            const allModules = getAllModules();
+            let permissions = [];
+            try {
+                permissions = JSON.parse(sessionStorage.getItem('userPermissions') || '[]');
+            } catch (e) {
+                permissions = [];
+            }
+
+            const hasAllAccess = permissions.includes('*');
+            results.innerHTML += `<div class="result info">Total modules: ${allModules.length}<br>Permissions: ${JSON.stringify(permissions)}<br>Has all access: ${hasAllAccess}</div>`;
+
+            let visibleCount = 0;
+            results.innerHTML += '<div class="section"><h4>Module Filtering Results:</h4>';
+            allModules.forEach(mod => {
+                const canAccess = hasAllAccess || permissions.includes(mod.name);
+                if (canAccess) {
+                    results.innerHTML += `<div class="result pass">✅ ${mod.name} - VISIBLE</div>`;
+                    visibleCount++;
+                } else {
+                    results.innerHTML += `<div class="result fail">❌ ${mod.name} - FILTERED OUT</div>`;
+                }
+            });
+
+            results.innerHTML += `<div class="result ${visibleCount > 0 ? 'pass' : 'fail'}">Total visible modules: ${visibleCount}</div>`;
+            results.innerHTML += '</div></div>';
+        }
+
+        function testSysAdminLogin() {
+            const results = document.getElementById('loginResults');
+            results.innerHTML = '<div class="section"><h3>System Admin Login Test:</h3>';
+
+            // Check if credentials.js is loaded
+            if (typeof getUsers !== 'function') {
+                results.innerHTML += '<div class="result fail">❌ getUsers function not found. credentials.js may not be loaded.</div></div>';
+                return;
+            }
+
+            const users = getUsers();
+            const sysAdmin = users.find(u => u.roleCode === 'ROLE_SYSADMIN' || u.role === 'System Administrator');
+
+            if (!sysAdmin) {
+                results.innerHTML += '<div class="result fail">❌ System Administrator user not found in credentials!</div></div>';
+                return;
+            }
+
+            results.innerHTML += '<div class="result pass">✅ System Administrator user found</div>';
+            results.innerHTML += `<div class="result info">Email: ${sysAdmin.email}</div>`;
+            results.innerHTML += `<div class="result info">Name: ${sysAdmin.name}</div>`;
+            results.innerHTML += `<div class="result info">Role: ${sysAdmin.role}</div>`;
+            results.innerHTML += `<div class="result info">Permissions: ${JSON.stringify(sysAdmin.permissions)}</div>`;
+
+            const hasWildcard = sysAdmin.permissions && sysAdmin.permissions.includes('*');
+            if (hasWildcard) {
+                results.innerHTML += '<div class="result pass">✅ Has wildcard (*) permission - should see all modules</div>';
+            } else {
+                results.innerHTML += '<div class="result fail">❌ Missing wildcard permission - will not see all modules!</div>';
+            }
+
+            results.innerHTML += '</div>';
+        }
+
+        function clearSession() {
+            if (confirm('Clear all session storage? You will need to login again.')) {
+                sessionStorage.clear();
+                alert('Session storage cleared!');
+                location.reload();
+            }
+        }
+
+        // Auto-run on load
+        window.addEventListener('DOMContentLoaded', function () {
+            checkSessionStorage();
+            checkRoutes();
+            checkPermissions();
+        });
+    </script>
+</body>
+
+</html>

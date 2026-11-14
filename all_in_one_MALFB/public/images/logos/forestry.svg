@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Circular background -->
+  <circle cx="100" cy="100" r="95" fill="#66BB6A" stroke="#1B5E20" stroke-width="3"/>
+  
+  <!-- Outer text circle - upper half -->
+  <path id="textPath1" d="M 30,100 A 70,70 0 0,1 170,100" fill="none"/>
+  <text font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#1565C0">
+    <textPath href="#textPath1" startOffset="50%" text-anchor="middle">
+      DEPARTEMENT DE FORESTERIE
+    </textPath>
+  </text>
+  
+  <!-- Outer text circle - lower half -->
+  <path id="textPath2" d="M 170,100 A 70,70 0 0,1 30,100" fill="none"/>
+  <text font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#1565C0">
+    <textPath href="#textPath2" startOffset="50%" text-anchor="middle">
+      VANUATU
+    </textPath>
+  </text>
+  
+  <!-- Tree icon in center -->
+  <g transform="translate(100, 105)">
+    <!-- Trunk -->
+    <rect x="-6" y="10" width="12" height="30" fill="#5D4037" stroke="#3E2723" stroke-width="1.5"/>
+    
+    <!-- Tree crown - layered triangles -->
+    <path d="M 0,-35 L -25,-10 L 25,-10 Z" fill="#2E7D32" stroke="#1B5E20" stroke-width="2"/>
+    <path d="M 0,-25 L -22,0 L 22,0 Z" fill="#388E3C" stroke="#1B5E20" stroke-width="2"/>
+    <path d="M 0,-15 L -20,10 L 20,10 Z" fill="#43A047" stroke="#1B5E20" stroke-width="2"/>
+    
+    <!-- Smaller tree on left -->
+    <g transform="translate(-30, 15) scale(0.6)">
+      <rect x="-4" y="10" width="8" height="20" fill="#6D4C41"/>
+      <path d="M 0,-20 L -15,0 L 15,0 Z" fill="#2E7D32"/>
+      <path d="M 0,-10 L -13,10 L 13,10 Z" fill="#388E3C"/>
+    </g>
+    
+    <!-- Smaller tree on right -->
+    <g transform="translate(30, 15) scale(0.6)">
+      <rect x="-4" y="10" width="8" height="20" fill="#6D4C41"/>
+      <path d="M 0,-20 L -15,0 L 15,0 Z" fill="#2E7D32"/>
+      <path d="M 0,-10 L -13,10 L 13,10 Z" fill="#388E3C"/>
+    </g>
+    
+    <!-- Ground -->
+    <ellipse cx="0" cy="40" rx="45" ry="5" fill="#795548" opacity="0.6"/>
+  </g>
+</svg>

@@ -1,0 +1,4 @@
+# Local venv for PDF manual build (scripts/build_malfb_user_manual_pdf.py)
+.venv-guide/
+
+node_modules/

@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MALFB Annual Business Plan Performance Management System</title>
+    <link rel="stylesheet" href="css/annual-business-plan.css">
+</head>
+
+<body>
+    <!-- Auth guard must load FIRST to protect the page -->
+    <script src="js/auth-guard.js"></script>
+    <script src="js/routes.js"></script>
+    <script src="js/sub-router.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/data-sync.js"></script>
+    <script src="js/data-sync-ui.js"></script>
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+        <div class="topbar-brand">
+            <div class="dept-logo" id="deptLogo" style="font-size: 32px; margin-right: 12px;">📊</div>
+            <div class="topbar-name">
+                <strong>MALFB Performance Tracker</strong>
+                <span>Annual Business Plan 2026</span>
+            </div>
+        </div>
+        <script>
+            // Display department logo
+            (function () {
+                const deptInfo = getDepartmentInfo('Planning');
+                const logoEl = document.getElementById('deptLogo');
+                if (logoEl && deptInfo) {
+                    logoEl.textContent = deptInfo.logo;
+                    logoEl.style.color = deptInfo.color;
+                }
+            })();
+        </script>
+        <nav class="topbar-nav">
+            <div class="tn active" onclick="navigateToView('dashboard')">Dashboard</div>
+            <div class="tn" onclick="navigateToView('programs')">Programs</div>
+            <div class="tn" onclick="navigateToView('departments')">Departments</div>
+            <div class="tn" onclick="navigateToView('entry')">Update Progress</div>
+            <div class="tn" onclick="navigateToView('reports')">Reports</div>
+            <div class="tn" onclick="navigateToView('settings')">Settings</div>
+        </nav>
+        <div class="topbar-right">
+            <span class="year-badge">FY 2026</span>
+            <div class="user-chip">
+                <div class="user-av">DG</div>
+                <span>Director General</span>
+            </div>
+            <button onclick="navigateToMainDashboard()"
+                style="background:#2E7D50;color:#fff;border:none;padding:8px 16px;border-radius:4px;cursor:pointer;font-size:13px;font-weight:500;margin-left:12px;transition:all 0.3s;"
+                onmouseover="this.style.background='#1A6B3C';this.style.transform='translateY(-1px)'"
+                onmouseout="this.style.background='#2E7D50';this.style.transform='translateY(0)'">🏠 All
+                Modules</button>
+            <button onclick="logout()"
+                style="background:#C0392B;color:#fff;border:none;padding:8px 16px;border-radius:4px;cursor:pointer;font-size:13px;font-weight:500;margin-left:12px;transition:background 0.3s;"
+                onmouseover="this.style.background='#A93226'" onmouseout="this.style.background='#C0392B'">🚪
+                Logout</button>
+        </div>
+    </div>
+
+    <div class="layout">
+
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <div class="sb-section">Overview</div>
+            <div class="sb-item active" onclick="navigateToView('dashboard')"><span class="sb-icon">🏠</span>Dashboard
+            </div>
+            <div class="sb-item" onclick="navigateToView('programs')"><span class="sb-icon">🎯</span>Strategic Programs
+            </div>
+            <div class="sb-item" onclick="navigateToView('departments')"><span class="sb-icon">🏢</span>Departments
+            </div>
+
+            <div class="sb-section">Tracking</div>
+            <div class="sb-item tracking-alert" onclick="navigateToView('entry')"><span class="sb-icon">✏️</span>Update
+                Progress</div>
+            <div class="sb-item tracking-alert" onclick="navigateToView('subprograms')"><span
+                    class="sb-icon">📋</span>Sub-Programs
+                <span class="sb-badge">32</span>
+            </div>
+            <div class="sb-item tracking-alert" onclick="navigateToView('behind-schedule')"><span
+                    class="sb-icon">⚠️</span>Behind
+                Schedule <span class="sb-badge">7</span></div>
+            <div class="sb-item" onclick="navigateToView('on-track')"><span class="sb-icon">✅</span>On Track <span
+                    class="sb-badge g">19</span></div>
+
+            <div class="sb-section">Reports</div>
+            <div class="sb-item" onclick="navigateToView('quarterly-report')"><span class="sb-icon">📊</span>Quarterly
+                Report</div>
+            <div class="sb-item" onclick="navigateToView('kpi-summary')"><span class="sb-icon">📈</span>KPI Summary
+            </div>
+            <div class="sb-item tracking-alert" onclick="navigateToView('budget-utilisation')"><span
+                    class="sb-icon">💰</span>Budget
+                Utilisation</div>
+            <div class="sb-item" onclick="navigateToView('settings')"><span class="sb-icon">⚙️</span>Settings</div>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="main" id="main">
+
+            <!-- ═══ DASHBOARD ═══ -->
+            <div class="view active" id="view-dashboard">
+                <div class="page-title">Performance Dashboard — MALFB Annual Business Plan 2026</div>
+                <div class="page-sub">Ministry of Agriculture, Livestock, Forestry and Biosecurity · Quarter 1 Progress
+                    as at April 2026</div>
+
+                <div class="alert warn">
+                    <span>⚠️</span>
+                    <span><strong>Q1 Reporting Due:</strong> 7 sub-programs have not submitted Q1 progress updates.
+                        Deadline: 30 April 2026. Contact M&E Unit for assistance.</span>
+                </div>
+
+                <!-- KPI CARDS -->
+                <div class="kpi-grid">
+                    <div class="kpi navy">
+                        <div class="kpi-label">Total Sub-Programs</div>
+                        <div class="kpi-val">32</div>
+                        <div class="kpi-sub">Across 5 departments</div>
+                    </div>
+                    <div class="kpi green">
+                        <div class="kpi-label">On Track</div>
+                        <div class="kpi-val">19</div>
+                        <div class="kpi-sub">59% of sub-programs</div>
+                    </div>
+                    <div class="kpi amber">
+                        <div class="kpi-label">At Risk</div>
+                        <div class="kpi-val">6</div>
+                        <div class="kpi-sub">Need DG attention</div>
+                    </div>
+                    <div class="kpi red">
+                        <div class="kpi-label">Behind Schedule</div>
+                        <div class="kpi-val">7</div>
+                        <div class="kpi-sub">Immediate action needed</div>
+                    </div>
+                    <div class="kpi gold">
+                        <div class="kpi-label">Budget Utilised</div>
+                        <div class="kpi-val">23%</div>
+                        <div class="kpi-sub">VT 478M of VT 2.1B total</div>
+                    </div>
+                </div>
+
+                <!-- STRATEGIC OBJECTIVES OVERVIEW -->
+                <div class="g2">
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">5 Strategic Objectives — Progress Overview</span>
+                            <span class="badge b-blue">Q1 2026</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="prog-wrap">
+                                <div class="prog-label"><span><span style="color:#E8A020;font-weight:600">MAB</span> —
+                                        Improved Sustainable Agri Production</span><span
+                                        style="font-weight:600;color:#1A7A3C">62%</span></div>
+                                <div class="prog-bar">
+                                    <div class="prog-fill" style="width:62%;background:#1A7A3C"></div>
+                                </div>
+                            </div>
+                            <div class="prog-wrap">
+                                <div class="prog-label"><span><span style="color:#0D8B8B;font-weight:600">MAC</span> —
+                                        Enhance Food Security & Local Production</span><span
+                                        style="font-weight:600;color:#D4A843">48%</span></div>
+                                <div class="prog-bar">
+                                    <div class="prog-fill" style="width:48%;background:#D4A843"></div>
+                                </div>
+                            </div>
+                            <div class="prog-wrap">
+                                <div class="prog-label"><span><span style="color:#C0392B;font-weight:600">MAD</span> —
+                                        Safety, Protection and Quality</span><span
+                                        style="font-weight:600;color:#D4A843">38%</span></div>
+                                <div class="prog-bar">
+                                    <div class="prog-fill" style="width:38%;background:#D4A843"></div>
+                                </div>
+                            </div>
+                            <div class="prog-wrap">
+                                <div class="prog-label"><span><span style="color:#2471A3;font-weight:600">MAE</span> —
+                                        Natural Resource Management</span><span
+                                        style="font-weight:600;color:#C0392B">22%</span></div>
+                                <div class="prog-bar">
+                                    <div class="prog-fill" style="width:22%;background:#C0392B"></div>
+                                </div>
+                            </div>
+                            <div class="prog-wrap">
+                                <div class="prog-label"><span><span style="color:#6C3483;font-weight:600">MAH</span> —
+                                        Institutional Capacity</span><span
+                                        style="font-weight:600;color:#1A7A3C">70%</span></div>
+                                <div class="prog-bar">
+                                    <div class="prog-fill" style="width:70%;background:#6C3483"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header"><span class="card-title">Department Performance</span></div>
+                        <div class="card-body">
+                            <table class="tbl">
+                                <tr>
+                                    <th>Department</th>
+                                    <th>Sub-Prog</th>
+                                    <th>On Track</th>
+                                    <th>Status</th>
+                                </tr>
+                                <tr>
+                                    <td><strong>Corporate (71)</strong></td>
+                                    <td style="text-align:center">5</td>
+                                    <td style="text-align:center">4</td>
+                                    <td><span class="status-chip s-on-track">On Track</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>DARD (47)</strong></td>
+                                    <td style="text-align:center">11</td>
+                                    <td style="text-align:center">1</td>
+                                    <td><span class="status-chip s-at-risk">At Risk</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Livestock (89)</strong></td>
+                                    <td style="text-align:center">8</td>
+                                    <td style="text-align:center">4</td>
+                                    <td><span class="status-chip s-at-risk">At Risk</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Forests (72)</strong></td>
+                                    <td style="text-align:center">6</td>
+                                    <td style="text-align:center">3</td>
+                                    <td><span class="status-chip s-behind">Behind</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Biosecurity (49)</strong></td>
+                                    <td style="text-align:center">2</td>
+                                    <td style="text-align:center">1</td>
+                                    <td><span class="status-chip s-behind">Behind</span></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KEY ACTIVITIES TABLE -->
+                <div class="card" id="abp-subprogram-tracker">
+                    <div class="card-header">
+                        <span class="card-title">Key Sub-Program Tracker — Q1 2026</span>
+                        <div style="display:flex;gap:8px;align-items:center">
+                            <div class="q-selector">
+                                <div class="q-btn active">Q1</div>
+                                <div class="q-btn">Q2</div>
+                                <div class="q-btn">Q3</div>
+                                <div class="q-btn">Q4</div>
+                            </div>
+                            <span class="card-link" onclick="exportToCSV()" style="cursor:pointer">Export CSV</span>
+                        </div>
+                    </div>
+                    <div class="card-body" style="padding:0">
+                        <table class="tbl">
+                            <tr>
+                                <th>Sub-Program</th>
+                                <th>Department</th>
+                                <th>Program</th>
+                                <th>Budget (VT)</th>
+                                <th>Q1 Target</th>
+                                <th>Q1 Actual</th>
+                                <th>% Complete</th>
+                                <th>Status</th>
+                            </tr>
+                            <tr>
+                                <td><strong>47B Kava Development</strong></td>
+                                <td>DARD</td>
+                                <td><span class="badge b-gold">MAB</span></td>
+                                <td>40,000,000</td>
+                                <td>10 farmers</td>
+                                <td>8 farmers</td>
+                                <td>
+                                    <div style="display:flex;align-items:center;gap:6px">
+                                        <div
+                                            style="width:50px;height:6px;border-radius:3px;background:#e9ecef;overflow:hidden">
+                                            <div style="width:80%;height:100%;background:#D4A843"></div>
+                                        </div>80%
+                                    </div>
+                                </td>
+                                <td><span class="status-chip s-at-risk">At Risk</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>47C Coconut Development</strong></td>
+                                <td>DARD</td>
+                                <td><span class="badge b-gold">MAB</span></td>
+                                <td>45,000,000</td>
+                                <td>12 farmers</td>
+                                <td>14 farmers</td>
+                                <td>
+                                    <div style="display:flex;align-items:center;gap:6px">
+                                        <div
+                                            style="width:50px;height:6px;border-radius:3px;background:#e9ecef;overflow:hidden">
+                                            <div style="width:100%;height:100%;background:#1A7A3C"></div>
+                                        </div>100%
+                                    </div>
+                                </td>
+                                <td><span class="status-chip s-on-track">On Track</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>47D Cacao Development</strong></td>
+                                <td>DARD</td>
+                                <td><span class="badge b-gold">MAB</span></td>
+                                <td>38,000,000</td>
+                                <td>10 farmers</td>
+                                <td>6 farmers</td>
+                                <td>
+                                    <div style="display:flex;align-items:center;gap:6px">
+                                        <div
+                                            style="width:50px;height:6px;border-radius:3px;background:#e9ecef;overflow:hidden">
+                                            <div style="width:60%;height:100%;background:#C0392B"></div>
+                                        </div>60%
+                                    </div>
+                                </td>
+                                <td><span class="status-chip s-behind">Behind</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>47E Coffee Development</strong></td>
+                                <td>DARD</td>
+                                <td><span class="badge b-gold">MAB</span></td>
+                                <td>22,000,000</td>
+                                <td>8 farmers</td>
+                                <td>9 farmers</td>
+                                <td>
+                                    <div style="display:flex;align-items:center;gap:6px">
+                                        <div
+                                            style="width:50px;height:6px;border-radius:3px;background:#e9ecef;overflow:hidden">
+                                            <div style="width:100%;height:100%;background:#1A7A3C"></div>
+                                        </div>100%+
+                                    </div>
+                                </td>
+                                <td><span class="status-chip s-on-track">On Track</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>89B Cattle Development</strong></td>
+                                <td>Livestock</td>
+                                <td><span class="badge b-gold">MAB</span></td>
+                                <td>50,000,000</td>
+                                <td>6 islands</td>
+                                <td>4 islands</td>
+                                <td>
+                                    <div style="display:flex;align-items:center;gap:6px">
+                                        <div
+                                            style="width:50px;height:6px;border-radius:3px;background:#e9ecef;overflow:hidden">
+                                            <div style="width:67%;height:100%;background:#D4A843"></div>
+                                        </div>67%
+                                    </div>
+                                </td>
+                                <td><span class="status-chip s-at-risk">At Risk</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>72C Commercial Timber</strong></td>
+                                <td>Forests</td>
+                                <td><span class="badge b-gold">MAB</span></td>
+                                <td>35,000,000</td>
+                                <td>5 farmers</td>
+                                <td>2 farmers</td>
+                                <td>
+                                    <div style="display:flex;align-items:center;gap:6px">
+                                        <div
+                                            style="width:50px;height:6px;border-radius:3px;background:#e9ecef;overflow:hidden">
+                                            <div style="width:40%;height:100%;background:#C0392B"></div>
+                                        </div>40%
+                                    </div>
+                                </td>
+                                <td><span class="status-chip s-behind">Behind</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>47N Vegetable Dev.</strong></td>
+                                <td>DARD</td>
+                                <td><span class="badge b-blue">MAC</span></td>
+                                <td>28,000,000</td>
+                                <td>15 farmers</td>
+                                <td>15 farmers</td>
+                                <td>
+                                    <div style="display:flex;align-items:center;gap:6px">
+                                        <div
+                                            style="width:50px;height:6px;border-radius:3px;background:#e9ecef;overflow:hidden">
+                                            <div style="width:100%;height:100%;background:#1A7A3C"></div>
+                                        </div>100%
+                                    </div>
+                                </td>
+                                <td><span class="status-chip s-on-track">On Track</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>72B Forest Landscape Rest.</strong></td>
+                                <td>Forests</td>
+                                <td><span class="badge b-navy">MAE</span></td>
+                                <td>30,000,000</td>
+                                <td>1 FLR Plan</td>
+                                <td>0 completed</td>
+                                <td>
+                                    <div style="display:flex;align-items:center;gap:6px">
+                                        <div
+                                            style="width:50px;height:6px;border-radius:3px;background:#e9ecef;overflow:hidden">
+                                            <div style="width:15%;height:100%;background:#C0392B"></div>
+                                        </div>15%
+                                    </div>
+                                </td>
+                                <td><span class="status-chip s-behind">Behind</span></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══ PROGRAMS ═══ -->
+            <div class="view" id="view-programs">
+                <div class="page-title">Strategic Programs — MALFB Corporate Plan 2026–2030</div>
+                <div class="page-sub">Five programs aligned with national strategic objectives and NSDP priorities</div>
+
+                <div class="dept-tabs">
+                    <div class="dept-tab active" onclick="filterByProgram('all')" style="cursor:pointer">All Programs
+                    </div>
+                    <div class="dept-tab" onclick="filterByProgram('MAB')"
+                        style="border-color:#E8A020;color:#7d6608;cursor:pointer">MAB — Agri Production</div>
+                    <div class="dept-tab" onclick="filterByProgram('MAC')"
+                        style="border-color:#0D8B8B;color:#0D8B8B;cursor:pointer">MAC — Food Security</div>
+                    <div class="dept-tab" onclick="filterByProgram('MAD')"
+                        style="border-color:#C0392B;color:#C0392B;cursor:pointer">MAD — Safety & Quality</div>
+                    <div class="dept-tab" onclick="filterByProgram('MAE')"
+                        style="border-color:#2471A3;color:#2471A3;cursor:pointer">MAE — Natural Resources</div>
+                    <div class="dept-tab" onclick="filterByProgram('MAH')"
+                        style="border-color:#6C3483;color:#6C3483;cursor:pointer">MAH — Institutional</div>
+                </div>
+
+                <div class="g3">
+                    <div class="card" style="border-top:4px solid #E8A020">
+                        <div class="card-header"><span class="card-title">Program MAB</span><span
+                                class="badge b-gold">Strategic Objective 1</span></div>
+                        <div class="card-body">
+                            <div style="font-size:12px;font-weight:600;color:#7d6608;margin-bottom:8px">Improved
+                                Sustainable Agri Production for Income Generation</div>
+                            <div class="prog-wrap">
+                                <div class="prog-label"><span>Overall Progress</span><span><strong>62%</strong></span>
+                                </div>
+                                <div class="prog-bar">
+                                    <div class="prog-fill" style="width:62%;background:#E8A020"></div>
+                                </div>
+                            </div>
+                            <div style="font-size:10px;color:var(--gray4);margin:8px 0 6px">Sub-programs:</div>
+                            <div style="display:flex;flex-wrap:wrap;gap:4px">
+                                <span class="badge b-gold">71C IHMC</span>
+                                <span class="badge b-gold">47B Kava</span>
+                                <span class="badge b-gold">47C Coconut</span>
+                                <span class="badge b-gold">47D Cacao</span>
+                                <span class="badge b-gold">47E Coffee</span>
+                            </div>
+                            <div
+                                style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px;text-align:center">
+                                <div>
+                                    <div style="font-size:18px;font-weight:700;color:#1A7A3C">6</div>
+                                    <div style="font-size:9px;color:var(--gray4)">On Track</div>
+                                </div>
+                                <div>
+                                    <div style="font-size:18px;font-weight:700;color:#D4A843">3</div>
+                                    <div style="font-size:9px;color:var(--gray4)">At Risk</div>
+                                </div>
+                                <div>
+                                    <div style="font-size:18px;font-weight:700;color:#C0392B">2</div>
+                                    <div style="font-size:9px;color:var(--gray4)">Behind</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card" style="border-top:4px solid #0D8B8B">
+                        <div class="card-header"><span class="card-title">Program MAC</span><span
+                                class="badge b-blue">Strategic Objective 2</span></div>
+                        <div class="card-body">
+                            <div style="font-size:12px;font-weight:600;color:#0D8B8B;margin-bottom:8px">Enhance Vanuatu
+                                Food Security Through Local Production</div>
+                            <div class="prog-wrap">
+                                <div class="prog-label"><span>Overall Progress</span><span><strong>48%</strong></span>
+                                </div>
+                                <div class="prog-bar">
+                                    <div class="prog-fill" style="width:48%;background:#0D8B8B"></div>
+                                </div>
+                            </div>
+                            <div style="font-size:10px;color:var(--gray4);margin:8px 0 6px">Sub-programs:</div>
+                            <div style="display:flex;flex-wrap:wrap;gap:4px">
+                                <span class="badge b-blue">71D Resilience</span>
+                                <span class="badge b-blue">47N Vegetables</span>
+                                <span class="badge b-blue">89C Small Ruminant</span>
+                            </div>
+                            <div
+                                style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px;text-align:center">
+                                <div>
+                                    <div style="font-size:18px;font-weight:700;color:#1A7A3C">4</div>
+                                    <div style="font-size:9px;color:var(--gray4)">On Track</div>
+                                </div>
+                                <div>
+                                    <div style="font-size:18px;font-weight:700;color:#D4A843">3</div>
+                                    <div style="font-size:9px;color:var(--gray4)">At Risk</div>
+                                </div>
+                                <div>
+                                    <div style="font-size:18px;font-weight:700;color:#C0392B">2</div>
+                                    <div style="font-size:9px;color:var(--gray4)">Behind</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card" style="border-top:4px solid #C0392B">
+                        <div class="card-header"><span class="card-title">Program MAD</span><span
+                                class="badge b-red">Strategic Objective 3</span></div>
+                        <div class="card-body">
+                            <div style="font-size:12px;font-weight:600;color:#C0392B;margin-bottom:8px">Strengthen
+                                Safety, Protection and Quality Standards</div>
+                            <div class="prog-wrap">
+                                <div class="prog-label"><span>Overall Progress</span><span><strong>38%</strong></span>
+                                </div>
+                                <div class="prog-bar">
+                                    <div class="prog-fill" style="width:38%;background:#C0392B"></div>
+                                </div>
+                            </div>
+                            <div style="font-size:10px;color:var(--gray4);margin:8px 0 6px">Sub-programs:</div>
+                            <div style="display:flex;flex-wrap:wrap;gap:4px">
+                                <span class="badge b-red">71F CODEX</span>
+                                <span class="badge b-red">49F Plant Health</span>
+                                <span class="badge b-red">49J Food Safety</span>
+                            </div>
+                            <div
+                                style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px;text-align:center">
+                                <div>
+                                    <div style="font-size:18px;font-weight:700;color:#1A7A3C">4</div>
+                                    <div style="font-size:9px;color:var(--gray4)">On Track</div>
+                                </div>
+                                <div>
+                                    <div style="font-size:18px;font-weight:700;color:#D4A843">2</div>
+                                    <div style="font-size:9px;color:var(--gray4)">At Risk</div>
+                                </div>
+                                <div>
+                                    <div style="font-size:18px;font-weight:700;color:#C0392B">2</div>
+                                    <div style="font-size:9px;color:var(--gray4)">Behind</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card" style="border-top:4px solid #2471A3">
+                        <div class="card-header"><span class="card-title">Program MAE</span><span
+                                class="badge b-navy">Strategic Objective 4</span></div>
+                        <div class="card-body">
+                            <div style="font-size:12px;font-weight:600;color:#2471A3;margin-bottom:8px">Enhance
+                                Management of Natural Resources Sustainably</div>
+                            <div class="prog-wrap">
+                                <div class="prog-label"><span>Overall Progress</span><span><strong
+                                            style="color:#C0392B">22%</strong></span></div>
+                                <div class="prog-bar">
+                                    <div class="prog-fill" style="width:22%;background:#C0392B"></div>
+                                </div>
+                            </div>
+                            <div style="font-size:10px;color:var(--gray4);margin:8px 0 6px">Sub-programs:</div>
+                            <div style="display:flex;flex-wrap:wrap;gap:4px">
+                                <span class="badge b-navy">72B Forest Restoration</span>
+                                <span class="badge b-navy">72H Forest Conservation</span>
+                            </div>
+                            <div
+                                style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px;text-align:center">
+                                <div>
+                                    <div style="font-size:18px;font-weight:700;color:#1A7A3C">0</div>
+                                    <div style="font-size:9px;color:var(--gray4)">On Track</div>
+                                </div>
+                                <div>
+                                    <div style="font-size:18px;font-weight:700;color:#D4A843">1</div>
+                                    <div style="font-size:9px;color:var(--gray4)">At Risk</div>
+                                </div>
+                                <div>
+                                    <div style="font-size:18px;font-weight:700;color:#C0392B">1</div>
+                                    <div style="font-size:9px;color:var(--gray4)">Behind</div>
+                                </div>
+                            </div>
+                            <div class="alert danger" style="margin-top:10px;padding:8px 10px;font-size:11px">⚠️ This
+                                program is significantly behind. Review required by DG.</div>
+                        </div>
+                    </div>
+
+                    <div class="card" style="border-top:4px solid #6C3483">
+                        <div class="card-header"><span class="card-title">Program MAH</span><span
+                                class="badge b-gray">Strategic Objective 5</span></div>
+                        <div class="card-body">
+                            <div style="font-size:12px;font-weight:600;color:#6C3483;margin-bottom:8px">Strengthen
+                                Institutional Capacity with Focus on Inclusivity</div>
+                            <div class="prog-wrap">
+                                <div class="prog-label"><span>Overall Progress</span><span><strong
+                                            style="color:#1A7A3C">70%</strong></span></div>
+                                <div class="prog-bar">
+                                    <div class="prog-fill" style="width:70%;background:#6C3483"></div>
+                                </div>
+                            </div>
+                            <div style="font-size:10px;color:var(--gray4);margin:8px 0 6px">Sub-programs:</div>
+                            <div style="display:flex;flex-wrap:wrap;gap:4px">
+                                <span class="badge b-gray">Capacity Building</span>
+                                <span class="badge b-gray">Policy & PPME</span>
+                                <span class="badge b-gray">Asset Management</span>
+                            </div>
+                            <div
+                                style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px;text-align:center">
+                                <div>
+                                    <div style="font-size:18px;font-weight:700;color:#1A7A3C">5</div>
+                                    <div style="font-size:9px;color:var(--gray4)">On Track</div>
+                                </div>
+                                <div>
+                                    <div style="font-size:18px;font-weight:700;color:#D4A843">0</div>
+                                    <div style="font-size:9px;color:var(--gray4)">At Risk</div>
+                                </div>
+                                <div>
+                                    <div style="font-size:18px;font-weight:700;color:#C0392B">0</div>
+                                    <div style="font-size:9px;color:var(--gray4)">Behind</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card" style="border-top:4px solid var(--navy)">
+                        <div class="card-header"><span class="card-title">Total Budget by Department</span></div>
+                        <div class="card-body">
+                            <table class="tbl" style="font-size:11px">
+                                <tr>
+                                    <th>Department</th>
+                                    <th>Budget (VT)</th>
+                                    <th>Used %</th>
+                                </tr>
+                                <tr>
+                                    <td>Corporate (71)</td>
+                                    <td>311,381,525</td>
+                                    <td><span class="badge b-blue">28%</span></td>
+                                </tr>
+                                <tr>
+                                    <td>DARD (47)</td>
+                                    <td>532,946,000</td>
+                                    <td><span class="badge b-green">24%</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Livestock (89)</td>
+                                    <td>420,000,000</td>
+                                    <td><span class="badge b-amber">19%</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Forests (72)</td>
+                                    <td>480,000,000</td>
+                                    <td><span class="badge b-amber">15%</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Biosecurity (49)</td>
+                                    <td>380,000,000</td>
+                                    <td><span class="badge b-blue">30%</span></td>
+                                </tr>
+                                <tr style="font-weight:700">
+                                    <td>TOTAL</td>
+                                    <td>2,124,327,525</td>
+                                    <td><span class="badge b-navy">23%</span></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══ DEPARTMENTS ═══ -->
+            <div class="view" id="view-departments">
+                <div class="page-title">Department Performance — Sub-Program Detail</div>
+                <div class="page-sub">Click a department to view its sub-programs and KPI performance</div>
+
+                <div class="dept-tabs">
+                    <div class="dept-tab active" onclick="setDept('corporate', this)" style="cursor:pointer">Corporate (71)
+                    </div>
+                    <div class="dept-tab" onclick="setDept('dard', this)" style="cursor:pointer">DARD (47)</div>
+                    <div class="dept-tab" onclick="setDept('livestock', this)" style="cursor:pointer">Livestock (89)</div>
+                    <div class="dept-tab" onclick="setDept('forests', this)" style="cursor:pointer">Forests (72)</div>
+                    <div class="dept-tab" onclick="setDept('biosecurity', this)" style="cursor:pointer">Biosecurity (49)</div>
+                </div>
+
+                <div id="dept-content">
+                    <div class="alert info"><span>🏢</span><span><strong>MALFB Corporate Services Unit</strong> —
+                            Department Budget: VT 311,381,525 | Director: Corporate Services Director | 5
+                            Sub-Programs</span></div>
+                    <div class="card">
+                        <div class="card-header"><span class="card-title">Corporate Services — Sub-Program KPI
+                                Tracker</span><span class="badge b-blue">FY 2026</span></div>
+                        <div class="card-body" style="padding:0">
+                            <table class="tbl">
+                                <tr>
+                                    <th>Sub-Program</th>
+                                    <th>Code</th>
+                                    <th>Program</th>
+                                    <th>Annual Target</th>
+                                    <th>Q1 Target</th>
+                                    <th>Q1 Actual</th>
+                                    <th>Progress</th>
+                                    <th>Status</th>
+                                </tr>
+                                <tr>
+                                    <td><strong>Administration & Payroll</strong></td>
+                                    <td class="badge b-gray" style="display:inline">71A</td>
+                                    <td><span class="badge b-gray">MAH</span></td>
+                                    <td>4 admin reports</td>
+                                    <td>1 report</td>
+                                    <td>1 report</td>
+                                    <td>
+                                        <div style="display:flex;align-items:center;gap:5px">
+                                            <div
+                                                style="width:45px;height:5px;border-radius:3px;background:#e9ecef;overflow:hidden">
+                                                <div style="width:100%;height:100%;background:#1A7A3C"></div>
+                                            </div>100%
+                                        </div>
+                                    </td>
+                                    <td><span class="status-chip s-on-track">On Track</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Industrial Hemp & Cannabis</strong></td>
+                                    <td class="badge b-gray" style="display:inline">71C</td>
+                                    <td><span class="badge b-gold">MAB</span></td>
+                                    <td>1 compliance report</td>
+                                    <td>0.25 report</td>
+                                    <td>Planning phase</td>
+                                    <td>
+                                        <div style="display:flex;align-items:center;gap:5px">
+                                            <div
+                                                style="width:45px;height:5px;border-radius:3px;background:#e9ecef;overflow:hidden">
+                                                <div style="width:30%;height:100%;background:#D4A843"></div>
+                                            </div>30%
+                                        </div>
+                                    </td>
+                                    <td><span class="status-chip s-at-risk">At Risk</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Resilience in Agri</strong></td>
+                                    <td class="badge b-gray" style="display:inline">71D</td>
+                                    <td><span class="badge b-blue">MAC</span></td>
+                                    <td>4 quarterly reports</td>
+                                    <td>1 report</td>
+                                    <td>1 report</td>
+                                    <td>
+                                        <div style="display:flex;align-items:center;gap:5px">
+                                            <div
+                                                style="width:45px;height:5px;border-radius:3px;background:#e9ecef;overflow:hidden">
+                                                <div style="width:100%;height:100%;background:#1A7A3C"></div>
+                                            </div>100%
+                                        </div>
+                                    </td>
+                                    <td><span class="status-chip s-on-track">On Track</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>CODEX</strong></td>
+                                    <td class="badge b-gray" style="display:inline">71F</td>
+                                    <td><span class="badge b-red">MAD</span></td>
+                                    <td>1 CODEX report</td>
+                                    <td>—</td>
+                                    <td>Not yet started</td>
+                                    <td>
+                                        <div style="display:flex;align-items:center;gap:5px">
+                                            <div
+                                                style="width:45px;height:5px;border-radius:3px;background:#e9ecef;overflow:hidden">
+                                                <div style="width:0%;height:100%;background:#C0392B"></div>
+                                            </div>0%
+                                        </div>
+                                    </td>
+                                    <td><span class="status-chip s-not-started">Not Started</span></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══ UPDATE PROGRESS ═══ -->
+            <div class="view" id="view-entry">
+                <div class="page-title">Update Progress — Q1 2026 Data Entry</div>
+                <div class="page-sub">Enter actual performance data against quarterly targets. Required by 30 April
+                    2026.</div>
+
+                <div class="g2">
+                    <div>
+                        <div class="card" style="margin-bottom:14px">
+                            <div class="card-header">
+                                <span class="card-title">Select Sub-Program to Update</span>
+                                <div class="q-selector">
+                                    <div class="q-btn active">Q1</div>
+                                    <div class="q-btn">Q2</div>
+                                    <div class="q-btn">Q3</div>
+                                    <div class="q-btn">Q4</div>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div style="margin-bottom:10px">
+                                    <label
+                                        style="font-size:11px;color:var(--gray4);display:block;margin-bottom:4px">Department</label>
+                                    <select
+                                        style="width:100%;padding:6px 8px;border:1px solid var(--gray3);border-radius:5px;font-size:12px">
+                                        <option>DARD — Department of Agriculture & Rural Development</option>
+                                        <option>Corporate Services Unit</option>
+                                        <option>Livestock</option>
+                                        <option>Forests</option>
+                                        <option>Biosecurity Vanuatu</option>
+                                    </select>
+                                </div>
+                                <div style="margin-bottom:10px">
+                                    <label
+                                        style="font-size:11px;color:var(--gray4);display:block;margin-bottom:4px">Sub-Program</label>
+                                    <select
+                                        style="width:100%;padding:6px 8px;border:1px solid var(--gray3);border-radius:5px;font-size:12px">
+                                        <option>47B — Kava Development (MAB) | Budget: VT 40,000,000</option>
+                                        <option>47C — Coconut Development (MAB) | Budget: VT 45,000,000</option>
+                                        <option>47D — Cacao Development (MAB)</option>
+                                        <option>47N — Vegetable Development (MAC)</option>
+                                    </select>
+                                </div>
+                                <div style="background:#EBF4FF;border:1px solid #B8D8F5;border-radius:6px;padding:10px">
+                                    <div style="font-weight:600;color:var(--navy);margin-bottom:4px">47B Kava
+                                        Development — Objectives</div>
+                                    <div style="color:var(--gray4);font-size:11px">Support key farmers to increase
+                                        sustainable production of noble kava on Santo, Pentecost, Maewo and Malekula.
+                                        Focus: primary processing and market access knowledge.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header"><span class="card-title">47B Kava — Q1 KPI Entry</span><span
+                                    class="badge b-amber">Due: 30 Apr 2026</span></div>
+                            <div class="card-body">
+                                <div class="entry-row entry-hdr">
+                                    <span>Activity / KPI</span><span>Annual Target</span><span>Q1 Target</span><span>Q1
+                                        Actual</span><span>Status</span>
+                                </div>
+                                <div class="entry-row bp-kpi-row" data-q1-target="10">
+                                    <span style="font-size:11px">Farmers trained (sustainable production)</span>
+                                    <span style="text-align:center;font-weight:600">50</span>
+                                    <span style="text-align:center">10</span>
+                                    <input class="form-input bp-kpi-actual" type="number" min="0" value="8" style="width:80px" aria-label="Q1 actual farmers trained">
+                                    <div class="bp-kpi-status-wrap">
+                                        <div class="bp-mini-track" aria-hidden="true"><div class="bp-mini-fill"></div></div>
+                                        <span class="bp-kpi-label">80%</span>
+                                    </div>
+                                </div>
+                                <div class="entry-row bp-kpi-row" data-q1-target="2">
+                                    <span style="font-size:11px">Primary processors supported</span>
+                                    <span style="text-align:center;font-weight:600">12</span>
+                                    <span style="text-align:center">2</span>
+                                    <input class="form-input bp-kpi-actual" type="number" min="0" value="2" style="width:80px" aria-label="Q1 actual processors">
+                                    <div class="bp-kpi-status-wrap">
+                                        <div class="bp-mini-track" aria-hidden="true"><div class="bp-mini-fill"></div></div>
+                                        <span class="bp-kpi-label">100%</span>
+                                    </div>
+                                </div>
+                                <div class="entry-row bp-kpi-row" data-q1-target="0">
+                                    <span style="font-size:11px">Kava Producers Forum held</span>
+                                    <span style="text-align:center;font-weight:600">1</span>
+                                    <span style="text-align:center">0</span>
+                                    <input class="form-input bp-kpi-actual" type="number" min="0" value="0" style="width:80px" aria-label="Q1 forum count">
+                                    <div class="bp-kpi-status-wrap">
+                                        <div class="bp-mini-track" aria-hidden="true"><div class="bp-mini-fill"></div></div>
+                                        <span class="bp-kpi-label">N/A</span>
+                                    </div>
+                                </div>
+                                <div class="entry-row bp-kpi-row" data-q1-target="4">
+                                    <span style="font-size:11px">Market access training sessions</span>
+                                    <span style="text-align:center;font-weight:600">17</span>
+                                    <span style="text-align:center">4</span>
+                                    <input class="form-input bp-kpi-actual" type="number" min="0" value="3" style="width:80px" aria-label="Q1 training sessions">
+                                    <div class="bp-kpi-status-wrap">
+                                        <div class="bp-mini-track" aria-hidden="true"><div class="bp-mini-fill"></div></div>
+                                        <span class="bp-kpi-label">75%</span>
+                                    </div>
+                                </div>
+                                <div class="entry-row bp-kpi-row" data-q1-target="1">
+                                    <span style="font-size:11px">Compliance reports submitted</span>
+                                    <span style="text-align:center;font-weight:600">4</span>
+                                    <span style="text-align:center">1</span>
+                                    <input class="form-input bp-kpi-actual" type="number" min="0" value="1" style="width:80px" aria-label="Q1 compliance reports">
+                                    <div class="bp-kpi-status-wrap">
+                                        <div class="bp-mini-track" aria-hidden="true"><div class="bp-mini-fill"></div></div>
+                                        <span class="bp-kpi-label">100%</span>
+                                    </div>
+                                </div>
+                                <div style="margin-top:12px">
+                                    <label
+                                        style="font-size:11px;color:var(--gray4);display:block;margin-bottom:4px">Narrative
+                                        Comments / Issues</label>
+                                    <textarea
+                                        style="width:100%;border:1px solid var(--gray3);border-radius:5px;padding:8px;font-size:12px;height:70px;resize:none">Q1 farmer training slightly below target due to travel constraints.</textarea>
+                                </div>
+                                <div style="display:flex;gap:8px;margin-top:10px">
+                                    <button
+                                        style="background:var(--navy);color:#fff;border:none;border-radius:6px;padding:8px 18px;font-size:12px;cursor:pointer;font-weight:500">Save
+                                        & Submit Q1 Report</button>
+                                    <button
+                                        style="background:var(--white);color:var(--gray4);border:1px solid var(--gray3);border-radius:6px;padding:8px 18px;font-size:12px;cursor:pointer">Save
+                                        Draft</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="card" style="margin-bottom:14px">
+                            <div class="card-header"><span class="card-title">Budget Expenditure Entry</span></div>
+                            <div class="card-body">
+                                <div style="font-size:11px;color:var(--gray4);margin-bottom:10px">478 Kava Development —
+                                    Q1 Expenditure</div>
+                                <div style="margin-bottom:10px">
+                                    <label class="bp-budget-lbl">Q1 Budget Allocation (VT)</label>
+                                    <input type="text" class="form-input bp-budget-alloc" value="10,000,000" readonly style="width:100%;margin-top:4px">
+                                </div>
+                                <div style="margin-bottom:10px">
+                                    <label class="bp-budget-lbl">Q1 Actual Expenditure (VT)</label>
+                                    <input type="number" class="form-input bp-budget-spent" value="8450000" min="0" step="1000" style="width:100%;margin-top:4px" aria-label="Q1 actual expenditure VT">
+                                </div>
+                                <div class="bp-budget-util">
+                                    <div class="bp-budget-util-hdr"><span>Utilization Rate</span><strong class="bp-budget-pct">84.5%</strong></div>
+                                    <div class="prog-bar bp-budget-bar"><div class="prog-fill bp-budget-fill" style="width:84.5%;background:#E67E22"></div></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header"><span class="card-title">Submission Status</span></div>
+                            <div class="card-body">
+                                <div style="font-size:11px;color:var(--gray4);margin-bottom:8px">Q1 2026 — Sub-programs
+                                    submitted</div>
+                                <div style="display:flex;flex-direction:column;gap:6px">
+                                    <div
+                                        style="display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:5px 0;border-bottom:1px solid var(--gray3)">
+                                        <span>✅ 47C Coconut</span><span class="badge b-green">Submitted</span>
+                                    </div>
+                                    <div
+                                        style="display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:5px 0;border-bottom:1px solid var(--gray3)">
+                                        <span>✅ 47N Vegetables</span><span class="badge b-green">Submitted</span>
+                                    </div>
+                                    <div
+                                        style="display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:5px 0;border-bottom:1px solid var(--gray3)">
+                                        <span>⏳ 47B Kava</span><span class="badge b-amber">Draft</span>
+                                    </div>
+                                    <div
+                                        style="display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:5px 0;border-bottom:1px solid var(--gray3)">
+                                        <span>❌ 47D Cacao</span><span class="badge b-red">Overdue</span>
+                                    </div>
+                                    <div
+                                        style="display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:5px 0;border-bottom:1px solid var(--gray3)">
+                                        <span>❌ 89B Cattle</span><span class="badge b-red">Overdue</span>
+                                    </div>
+                                    <div
+                                        style="display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:5px 0">
+                                        <span>❌ 72C Timber</span><span class="badge b-red">Not submitted</span>
+                                    </div>
+                                </div>
+                                <div
+                                    style="margin-top:12px;padding:8px;background:var(--gray1);border-radius:6px;font-size:11px;color:var(--gray4)">
+                                    <strong>7 of 32</strong> sub-programs still pending Q1 submission.<br>Deadline:
+                                    <strong style="color:var(--red)">30 April 2026</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══ REPORTS ═══ -->
+            <div class="view" id="view-reports">
+                <div class="page-title">Performance Reports — MALFB Business Plan 2026</div>
+                <div class="page-sub">Generate, view and export quarterly and annual performance reports</div>
+
+                <div class="abp-report-banner abp-ministry-only">
+                    <div class="abp-rb-logo" aria-hidden="true">🏛️</div>
+                    <div>
+                        <h2>MALFB Annual Business Plan 2026 — Q1 Performance Report</h2>
+                        <div class="abp-rb-meta">
+                            Ministry of Agriculture, Livestock, Forestry and Biosecurity · Vanuatu<br>
+                            Reporting period: January – March 2026 · Prepared by: Planning, Monitoring &amp; Evaluation
+                            Unit · Generated: April 2026
+                        </div>
+                    </div>
+                </div>
+
+                <div class="g3 abp-ministry-only" style="margin-bottom:14px">
+                    <div
+                        style="text-align:center;padding:16px;background:var(--white);border-radius:8px;border:1px solid var(--gray3)">
+                        <div style="font-size:32px;font-weight:700;color:var(--green)">59%</div>
+                        <div style="font-size:11px;color:var(--gray4)">Sub-programs on track</div>
+                    </div>
+                    <div
+                        style="text-align:center;padding:16px;background:var(--white);border-radius:8px;border:1px solid var(--gray3)">
+                        <div style="font-size:32px;font-weight:700;color:var(--amber)">23%</div>
+                        <div style="font-size:11px;color:var(--gray4)">Budget utilised Q1</div>
+                    </div>
+                    <div
+                        style="text-align:center;padding:16px;background:var(--white);border-radius:8px;border:1px solid var(--gray3)">
+                        <div style="font-size:32px;font-weight:700;color:var(--red)">22%</div>
+                        <div style="font-size:11px;color:var(--gray4)">Program MAE behind target</div>
+                    </div>
+                </div>
+
+                <div id="abp-dept-reports-placeholder" class="card" style="margin-bottom:14px;display:none">
+                    <div class="card-body">
+                        <div class="alert info" style="margin:0">
+                            <span>ℹ️</span>
+                            <span><strong>Department view:</strong> Ministry-wide consolidated tables and KPIs are hidden.
+                                Use <strong>Departments</strong> for your sub-program KPIs and <strong>Update Progress</strong>
+                                for quarterly entry. Full ministry reports are available to System Administrator, Minister,
+                                and Director General.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card abp-ministry-only" style="margin-bottom:14px">
+                    <div class="card-header">
+                        <span class="card-title">Q1 Consolidated Performance Summary — All Sub-Programs</span>
+                        <div style="display:flex;gap:8px;flex-wrap:wrap">
+                            <button type="button" class="btn-abp-export" data-abp-export="q1-summary"
+                                data-export-fmt="pdf"
+                                style="background:var(--navy);color:#fff;border:none;border-radius:6px;padding:6px 14px;font-size:11px;cursor:pointer;font-weight:600">Export
+                                PDF</button>
+                            <button type="button" class="btn-abp-export" data-abp-export="q1-summary"
+                                data-export-fmt="csv"
+                                style="background:var(--white);color:var(--navy);border:1px solid var(--navy);border-radius:6px;padding:6px 14px;font-size:11px;cursor:pointer;font-weight:600">Export
+                                Excel</button>
+                        </div>
+                    </div>
+                    <div class="card-body" style="padding:0;overflow-x:auto">
+                        <table class="tbl abp-consolidated-tbl">
+                            <thead>
+                                <tr>
+                                    <th>Sub-Program</th>
+                                    <th>Dept</th>
+                                    <th>Prog</th>
+                                    <th style="text-align:right">Annual Budget (VT)</th>
+                                    <th style="text-align:right">Q1 Budget (VT)</th>
+                                    <th>Overall Progress</th>
+                                    <th>Q1 Status</th>
+                                    <th>Issues</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>47B Kava</strong></td>
+                                    <td>DARD</td>
+                                    <td><span class="badge b-gold">MAB</span></td>
+                                    <td style="text-align:right">40,000,000</td>
+                                    <td style="text-align:right">8,450,000</td>
+                                    <td>
+                                        <div style="display:flex;align-items:center;gap:6px"><span
+                                                style="width:56px;height:6px;border-radius:3px;background:#e9ecef;overflow:hidden;display:inline-block"><span
+                                                    style="display:block;width:52%;height:100%;background:#D4A843"></span></span>52%</div>
+                                    </td>
+                                    <td><span class="status-chip s-at-risk">In Risk</span></td>
+                                    <td style="font-size:10px;color:var(--gray4)">Travel constraints</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>47C Coconut</strong></td>
+                                    <td>DARD</td>
+                                    <td><span class="badge b-gold">MAB</span></td>
+                                    <td style="text-align:right">45,000,000</td>
+                                    <td style="text-align:right">9,200,000</td>
+                                    <td>
+                                        <div style="display:flex;align-items:center;gap:6px"><span
+                                                style="width:56px;height:6px;border-radius:3px;background:#e9ecef;overflow:hidden;display:inline-block"><span
+                                                    style="display:block;width:100%;height:100%;background:#1A7A3C"></span></span>100%</div>
+                                    </td>
+                                    <td><span class="status-chip s-on-track">On Track</span></td>
+                                    <td style="font-size:10px;color:var(--gray4)">—</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>47D Cacao</strong></td>
+                                    <td>DARD</td>
+                                    <td><span class="badge b-gold">MAB</span></td>
+                                    <td style="text-align:right">38,000,000</td>
+                                    <td style="text-align:right">7,800,000</td>
+                                    <td>
+                                        <div style="display:flex;align-items:center;gap:6px"><span
+                                                style="width:56px;height:6px;border-radius:3px;background:#e9ecef;overflow:hidden;display:inline-block"><span
+                                                    style="display:block;width:42%;height:100%;background:#C0392B"></span></span>42%</div>
+                                    </td>
+                                    <td><span class="status-chip s-behind">Behind</span></td>
+                                    <td style="font-size:10px;color:var(--gray4)">No Q1 report submitted</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>72B FLR</strong></td>
+                                    <td>Forests</td>
+                                    <td><span class="badge b-navy">MAE</span></td>
+                                    <td style="text-align:right">30,000,000</td>
+                                    <td style="text-align:right">6,000,000</td>
+                                    <td>
+                                        <div style="display:flex;align-items:center;gap:6px"><span
+                                                style="width:56px;height:6px;border-radius:3px;background:#e9ecef;overflow:hidden;display:inline-block"><span
+                                                    style="display:block;width:18%;height:100%;background:#C0392B"></span></span>18%</div>
+                                    </td>
+                                    <td><span class="status-chip s-behind">Behind</span></td>
+                                    <td style="font-size:10px;color:var(--gray4)">Budget release delayed</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Available Report Templates</span>
+                    </div>
+                    <div class="card-body">
+                        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+                            <div style="border:1px solid var(--gray3);border-radius:7px;padding:12px;cursor:pointer"
+                                onmouseover="this.style.borderColor='#1C3A4E'"
+                                onmouseout="this.style.borderColor='#dee2e6'">
+                                <div style="font-size:24px;margin-bottom:6px">📊</div>
+                                <div style="font-size:12px;font-weight:600;color:var(--navy)">Quarterly Progress Report
+                                </div>
+                                <div style="font-size:10px;color:var(--gray4);margin-top:3px">All sub-programs — KPI vs
+                                    target</div>
+                                <div style="margin-top:8px"><span class="badge b-green">Q1 Available</span></div>
+                            </div>
+                            <div style="border:1px solid var(--gray3);border-radius:7px;padding:12px;cursor:pointer"
+                                onmouseover="this.style.borderColor='#1C3A4E'"
+                                onmouseout="this.style.borderColor='#dee2e6'">
+                                <div style="font-size:24px;margin-bottom:6px">💰</div>
+                                <div style="font-size:12px;font-weight:600;color:var(--navy)">Budget Utilisation Report
+                                </div>
+                                <div style="font-size:10px;color:var(--gray4);margin-top:3px">Expenditure vs allocation
+                                    by dept</div>
+                                <div style="margin-top:8px"><span class="badge b-blue">Q1 Available</span></div>
+                            </div>
+                            <div style="border:1px solid var(--gray3);border-radius:7px;padding:12px;cursor:pointer"
+                                onmouseover="this.style.borderColor='#1C3A4E'"
+                                onmouseout="this.style.borderColor='#dee2e6'">
+                                <div style="font-size:24px;margin-bottom:6px">🎯</div>
+                                <div style="font-size:12px;font-weight:600;color:var(--navy)">Strategic Objectives
+                                    Summary</div>
+                                <div style="font-size:10px;color:var(--gray4);margin-top:3px">MAB/MAC/MAD/MAE/MAH
+                                    progress</div>
+                                <div style="margin-top:8px"><span class="badge b-gold">Q1 Available</span></div>
+                            </div>
+                            <div style="border:1px solid var(--gray3);border-radius:7px;padding:12px;cursor:pointer"
+                                onmouseover="this.style.borderColor='#1C3A4E'"
+                                onmouseout="this.style.borderColor='#dee2e6'">
+                                <div style="font-size:24px;margin-bottom:6px">⚠️</div>
+                                <div style="font-size:12px;font-weight:600;color:var(--navy)">Issues & Risks Register
+                                </div>
+                                <div style="font-size:10px;color:var(--gray4);margin-top:3px">Behind-schedule programs &
+                                    causes</div>
+                                <div style="margin-top:8px"><span class="badge b-red">Action Required</span></div>
+                            </div>
+                            <div style="border:1px solid var(--gray3);border-radius:7px;padding:12px;cursor:pointer"
+                                onmouseover="this.style.borderColor='#1C3A4E'"
+                                onmouseout="this.style.borderColor='#dee2e6'">
+                                <div style="font-size:24px;margin-bottom:6px">📑</div>
+                                <div style="font-size:12px;font-weight:600;color:var(--navy)">Ministerial Briefing
+                                    Report</div>
+                                <div style="font-size:10px;color:var(--gray4);margin-top:3px">Executive summary for
+                                    Minister</div>
+                                <div style="margin-top:8px"><span class="badge b-gray">Generate</span></div>
+                            </div>
+                            <div style="border:1px solid var(--gray3);border-radius:7px;padding:12px;cursor:pointer"
+                                onmouseover="this.style.borderColor='#1C3A4E'"
+                                onmouseout="this.style.borderColor='#dee2e6'">
+                                <div style="font-size:24px;margin-bottom:6px">📅</div>
+                                <div style="font-size:12px;font-weight:600;color:var(--navy)">Annual Report (End of
+                                    Year)</div>
+                                <div style="font-size:10px;color:var(--gray4);margin-top:3px">Full year KPI achievement
+                                    summary</div>
+                                <div style="margin-top:8px"><span class="badge b-gray">Dec 2026</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══ SETTINGS ═══ -->
+            <div class="view" id="view-settings">
+                <div class="page-title">System Settings</div>
+                <div class="page-sub">Configure reporting periods, users, notifications and system parameters</div>
+                <div class="g2">
+                    <div class="card">
+                        <div class="card-header"><span class="card-title">Reporting Calendar — FY 2026</span></div>
+                        <div class="card-body">
+                            <table class="tbl">
+                                <tr>
+                                    <th>Quarter</th>
+                                    <th>Period</th>
+                                    <th>Deadline</th>
+                                    <th>Status</th>
+                                </tr>
+                                <tr>
+                                    <td>Q1 2026</td>
+                                    <td>Jan – Mar</td>
+                                    <td>30 Apr 2026</td>
+                                    <td><span class="badge b-amber">In Progress</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Q2 2026</td>
+                                    <td>Apr – Jun</td>
+                                    <td>31 Jul 2026</td>
+                                    <td><span class="badge b-gray">Upcoming</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Q3 2026</td>
+                                    <td>Jul – Sep</td>
+                                    <td>31 Oct 2026</td>
+                                    <td><span class="badge b-gray">Upcoming</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Q4 2026</td>
+                                    <td>Oct – Dec</td>
+                                    <td>28 Feb 2027</td>
+                                    <td><span class="badge b-gray">Annual Report</span></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header"><span class="card-title">System Users</span></div>
+                        <div class="card-body">
+                            <table class="tbl">
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Role</th>
+                                    <th>Department</th>
+                                </tr>
+                                <tr>
+                                    <td>Director General</td>
+                                    <td><span class="badge b-navy">DG</span></td>
+                                    <td>MALFB HQ</td>
+                                </tr>
+                                <tr>
+                                    <td>M&E Officer</td>
+                                    <td><span class="badge b-blue">ME</span></td>
+                                    <td>PPME Unit</td>
+                                </tr>
+                                <tr>
+                                    <td>Dir. Agriculture</td>
+                                    <td><span class="badge b-green">Director</span></td>
+                                    <td>DARD</td>
+                                </tr>
+                                <tr>
+                                    <td>Dir. Livestock</td>
+                                    <td><span class="badge b-green">Director</span></td>
+                                    <td>Livestock</td>
+                                </tr>
+                                <tr>
+                                    <td>Dir. Forests</td>
+                                    <td><span class="badge b-green">Director</span></td>
+                                    <td>Forests</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer">Developed by: InnovateHub Solutions Limited — MALFB Business Plan Performance Management
+                System — v1.0 — 2026</div>
+
+        </div><!-- /main -->
+    </div><!-- /layout -->
+
+    <script src="js/business-plan-data.js"></script>
+    <script src="js/annual-business-plan.js"></script>
+    <script src="js/business-plan-entry.js"></script>
+    <script src="js/annual-business-plan-reports.js"></script>
+</body>
+
+</html>

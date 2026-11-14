@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>MALFB Procurement IMS</title>
+    <link rel="stylesheet" href="css/procurement.css">
+</head>
+
+<body>
+    <!-- Auth guard must load FIRST to protect the page -->
+    <script src="js/auth-guard.js"></script>
+    <script src="js/routes.js"></script>
+    <script src="js/sub-router.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/data-sync.js"></script>
+    <script src="js/data-sync-ui.js"></script>
+    <!-- TOP BAR -->
+    <div class="tb">
+        <div class="tb-l">
+            <span class="dept-logo" id="deptLogo" style="font-size: 28px; margin-right: 8px;">⚙️</span>
+            <span class="tb-logo">🏛️ MALFB</span>
+            <div class="tb-bc" id="bc"><span class="bc-i act">Home</span></div>
+        </div>
+        <script>
+            // Display department logo
+            (function () {
+                if (typeof getDepartmentInfo === 'function') {
+                    const deptInfo = getDepartmentInfo('Operations');
+                    const logoEl = document.getElementById('deptLogo');
+                    if (logoEl && deptInfo) {
+                        logoEl.textContent = deptInfo.logo;
+                        logoEl.style.color = deptInfo.color;
+                    }
+                }
+            })();
+        </script>
+        <div class="tb-r">
+            <span class="tb-user">👤 Lena Vurobaravu</span>
+            <button class="btn btn-sm" onclick="window.location.href='dashboard.html'"
+                style="background:#2E7D50;color:#fff">📋 All Modules</button>
+            <button class="btn btn-sm" onclick="goHome()" style="background:var(--navy);color:#fff">🏠 Home</button>
+            <button class="btn btn-sm" onclick="logout()" style="background:var(--red);color:#fff">🚪 Logout</button>
+        </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sb">
+        <div class="sb-sec">Procurement</div>
+        <div class="sb-i act" id="si-home" onclick="showView('home')"><span>🏠</span>&nbsp;Dashboard</div>
+        <div class="sb-i" id="si-register" onclick="showView('register')"><span>📋</span>&nbsp;Full Register</div>
+
+        <div class="sb-sec">Low Value Procurement</div>
+        <div class="sb-i lv-item" onclick="showLVType('rfq-goods')"><span>📦</span>&nbsp;RFQ — Goods<span
+                class="sb-cnt sb-lv">8</span></div>
+        <div class="sb-i lv-item" onclick="showLVType('rfq-works')"><span>🏗️</span>&nbsp;RFQ — Works<span
+                class="sb-cnt sb-lv">5</span></div>
+        <div class="sb-i lv-item" onclick="showLVType('rfq-physical')"><span>🔧</span>&nbsp;RFQ — Physical Services<span
+                class="sb-cnt sb-lv">6</span></div>
+        <div class="sb-i lv-item" onclick="showLVType('rfq-consulting')"><span>👤</span>&nbsp;RFQ — Consulting<span
+                class="sb-cnt sb-lv">4</span></div>
+
+        <div class="sb-sec">High Value Procurement</div>
+        <div class="sb-i hv-item" onclick="showHVType('reoi')"><span>🔍</span>&nbsp;REOI<span
+                class="sb-cnt sb-hv">3</span></div>
+        <div class="sb-i hv-item" onclick="showHVType('rfp')"><span>📄</span>&nbsp;RFP<span
+                class="sb-cnt sb-hv">4</span></div>
+        <div class="sb-i hv-item" onclick="showHVType('rpq')"><span>✅</span>&nbsp;RPQ<span class="sb-cnt sb-hv">2</span>
+        </div>
+        <div class="sb-i hv-item" onclick="showHVType('rft-goods')"><span>📦</span>&nbsp;RFT — Goods<span
+                class="sb-cnt sb-hv">3</span></div>
+        <div class="sb-i hv-item" onclick="showHVType('rft-works')"><span>🏗️</span>&nbsp;RFT — Works<span
+                class="sb-cnt sb-hv">4</span></div>
+
+        <div class="sb-sec">Management</div>
+        <div class="sb-i" onclick="showView('suppliers')"><span>🏪</span>&nbsp;Supplier Register</div>
+        <div class="sb-i" onclick="showView('contracts')"><span>📃</span>&nbsp;Contracts</div>
+        <div class="sb-i" onclick="showView('reports')"><span>📊</span>&nbsp;Reports</div>
+        <div class="sb-i" onclick="showView('settings')"><span>⚙️</span>&nbsp;Settings</div>
+        <div class="sb-foot">InnovatelHub Solutions Limited<br>MALFB-PIMS · v1.0 · 2026</div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <!-- ══════ HOME ══════ -->
+        <div class="view act" id="view-home">
+            <div class="ph">
+                <div class="pt">MALFB Procurement Information Management System</div>
+                <div class="ps">Ministry of Agriculture, Livestock, Forestry &amp; Biosecurity · Government of Vanuatu ·
+                    FY 2026</div>
+            </div>
+
+            <!-- THRESHOLD BANNER -->
+            <div class="thresh-banner">
+                <div class="tb-lv">
+                    <div class="th-title" style="color:var(--green)">💚 LOW VALUE PROCUREMENT</div>
+                    <div class="th-range" style="color:var(--green)">VT 1 — VT 30,000,000</div>
+                    <div class="th-docs">Documents used: <strong>Request for Quotations (RFQ)</strong><br>
+                        RFQ Goods · RFQ Works · RFQ Physical Services · RFQ Consulting Services<br>
+                        Minimum 3 quotations required. Award to lowest compliant price.</div>
+                </div>
+                <div class="tb-hv">
+                    <div class="th-title" style="color:var(--red)">❤️ HIGH VALUE PROCUREMENT</div>
+                    <div class="th-range" style="color:var(--red)">Above VT 30,000,000</div>
+                    <div class="th-docs">Documents used: <strong>REOI · RFP · RPQ · RFT</strong><br>
+                        Full competitive tender process. Public advertisement required.<br>
+                        Technical &amp; financial evaluation. Cabinet/tender board approval.</div>
+                </div>
+            </div>
+
+            <!-- HERO CARDS -->
+            <div class="hero-grid">
+                <div class="hero lv" onclick="showView('lv')">
+                    <div class="hero-icon">💚</div>
+                    <div class="hero-title">Low Value Procurement</div>
+                    <div class="hero-range">VT 1 to VT 30,000,000</div>
+                    <div class="hero-desc">Request for Quotations process. Direct approach to minimum 3 suppliers.
+                        Simpler documentation. Faster award cycle. Used for routine goods, minor works, small physical
+                        services and small consulting assignments.</div>
+                    <div class="hero-types">
+                        <span class="hero-tag">RFQ Goods</span>
+                        <span class="hero-tag">RFQ Works</span>
+                        <span class="hero-tag">RFQ Physical Services</span>
+                        <span class="hero-tag">RFQ Consulting</span>
+                    </div>
+                    <div class="hero-count">
+                        <div class="hero-num">23</div>
+                        <div class="hero-num-label">Active procurements</div>
+                    </div>
+                </div>
+                <div class="hero hv" onclick="showView('hv')">
+                    <div class="hero-icon">❤️</div>
+                    <div class="hero-title">High Value Procurement</div>
+                    <div class="hero-range">Above VT 30,000,000</div>
+                    <div class="hero-desc">Full competitive tender process. Public advertisement. Technical and
+                        financial evaluation. Prequalification for works. Expression of Interest shortlisting for
+                        consulting. Cabinet or Tender Board approval required for award.</div>
+                    <div class="hero-types">
+                        <span class="hero-tag">REOI</span>
+                        <span class="hero-tag">RFP</span>
+                        <span class="hero-tag">RPQ</span>
+                        <span class="hero-tag">RFT Goods</span>
+                        <span class="hero-tag">RFT Works</span>
+                        <span class="hero-tag">RFT Physical</span>
+                    </div>
+                    <div class="hero-count">
+                        <div class="hero-num">19</div>
+                        <div class="hero-num-label">Active procurements</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KPI ROW -->
+            <div class="kpi-grid">
+                <div class="kpi ny">
+                    <div class="kl">Total Procurements</div>
+                    <div class="kv">42</div>
+                    <div class="ks">FY 2026 all types</div>
+                </div>
+                <div class="kpi gr">
+                    <div class="kl">Contracts Awarded</div>
+                    <div class="kv">18</div>
+                    <div class="ks">VT 842M total value</div>
+                </div>
+                <div class="kpi am">
+                    <div class="kl">Under Evaluation</div>
+                    <div class="kv">9</div>
+                    <div class="ks">Awaiting decision</div>
+                </div>
+                <div class="kpi rd">
+                    <div class="kl">Overdue / Delayed</div>
+                    <div class="kv">3</div>
+                    <div class="ks">Action required</div>
+                </div>
+                <div class="kpi gl">
+                    <div class="kl">Total Budget (VT)</div>
+                    <div class="kv">1.6B</div>
+                    <div class="ks">FY 2026 allocation</div>
+                </div>
+            </div>
+
+            <!-- RECENT ACTIVITY TABLE -->
+            <div class="g2">
+                <div class="card">
+                    <div class="ch"><span class="ct">Recent Procurements</span><button class="btn btn-ny btn-sm"
+                            onclick="showView('register')">View all</button></div>
+                    <div class="cb" style="padding:0">
+                        <table class="tbl">
+                            <tr>
+                                <th>Ref</th>
+                                <th>Type</th>
+                                <th>Description</th>
+                                <th>Value (VT)</th>
+                                <th>Status</th>
+                            </tr>
+                            <tr>
+                                <td class="mono" style="font-size:10px">RFQ-G-2026-018</td>
+                                <td><span class="badge b-rfq">RFQ</span></td>
+                                <td style="font-size:11px">Office supplies &amp; stationery — Q2 2026</td>
+                                <td>2,450,000</td>
+                                <td><span class="sc s-award">Awarded</span></td>
+                            </tr>
+                            <tr>
+                                <td class="mono" style="font-size:10px">RFT-W-2026-004</td>
+                                <td><span class="badge b-rft">RFT</span></td>
+                                <td style="font-size:11px">Extension of DARD Luganville office building</td>
+                                <td>48,600,000</td>
+                                <td><span class="sc s-eval">Evaluating</span></td>
+                            </tr>
+                            <tr>
+                                <td class="mono" style="font-size:10px">RFQ-C-2026-012</td>
+                                <td><span class="badge b-rfq">RFQ</span></td>
+                                <td style="font-size:11px">M&amp;E consultancy — Kava Sub-program</td>
+                                <td>8,200,000</td>
+                                <td><span class="sc s-adv">Advertised</span></td>
+                            </tr>
+                            <tr>
+                                <td class="mono" style="font-size:10px">RFP-C-2026-003</td>
+                                <td><span class="badge b-rfp">RFP</span></td>
+                                <td style="font-size:11px">ICT systems design consulting services</td>
+                                <td>65,000,000</td>
+                                <td><span class="sc s-eval">Evaluating</span></td>
+                            </tr>
+                            <tr>
+                                <td class="mono" style="font-size:10px">RFQ-P-2026-009</td>
+                                <td><span class="badge b-rfq">RFQ</span></td>
+                                <td style="font-size:11px">Vehicle maintenance services — Port Vila</td>
+                                <td>12,800,000</td>
+                                <td><span class="sc s-cont">Contracted</span></td>
+                            </tr>
+                            <tr>
+                                <td class="mono" style="font-size:10px">REOI-C-2026-001</td>
+                                <td><span class="badge b-reoi">REOI</span></td>
+                                <td style="font-size:11px">Livestock development strategy consultants</td>
+                                <td>42,000,000</td>
+                                <td><span class="sc s-done">Shortlisted</span></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="ch"><span class="ct">Procurement by Type</span></div>
+                    <div class="cb">
+                        <div class="pb-wrap">
+                            <div class="pb-label"><span>RFQ Goods (8)</span><span
+                                    style="color:var(--green);font-weight:700">19%</span></div>
+                            <div class="pb">
+                                <div class="pb-fill" style="width:19%;background:var(--green)"></div>
+                            </div>
+                        </div>
+                        <div class="pb-wrap">
+                            <div class="pb-label"><span>RFQ Works (5)</span><span
+                                    style="color:var(--green);font-weight:700">12%</span></div>
+                            <div class="pb">
+                                <div class="pb-fill" style="width:12%;background:var(--green)"></div>
+                            </div>
+                        </div>
+                        <div class="pb-wrap">
+                            <div class="pb-label"><span>RFQ Physical Services (6)</span><span
+                                    style="color:var(--green);font-weight:700">14%</span></div>
+                            <div class="pb">
+                                <div class="pb-fill" style="width:14%;background:var(--green)"></div>
+                            </div>
+                        </div>
+                        <div class="pb-wrap">
+                            <div class="pb-label"><span>RFQ Consulting (4)</span><span
+                                    style="color:var(--green);font-weight:700">9%</span></div>
+                            <div class="pb">
+                                <div class="pb-fill" style="width:9%;background:var(--green)"></div>
+                            </div>
+                        </div>
+                        <div style="height:6px"></div>
+                        <div class="pb-wrap">
+                            <div class="pb-label"><span>REOI — Expression of Interest (3)</span><span
+                                    style="color:var(--red);font-weight:700">7%</span></div>
+                            <div class="pb">
+                                <div class="pb-fill" style="width:7%;background:var(--red)"></div>
+                            </div>
+                        </div>
+                        <div class="pb-wrap">
+                            <div class="pb-label"><span>RFP Consulting Proposals (4)</span><span
+                                    style="color:var(--red);font-weight:700">9%</span></div>
+                            <div class="pb">
+                                <div class="pb-fill" style="width:9%;background:var(--red)"></div>
+                            </div>
+                        </div>
+                        <div class="pb-wrap">
+                            <div class="pb-label"><span>RPQ Prequalification (2)</span><span
+                                    style="color:var(--red);font-weight:700">5%</span></div>
+                            <div class="pb">
+                                <div class="pb-fill" style="width:5%;background:var(--red)"></div>
+                            </div>
+                        </div>
+                        <div class="pb-wrap">
+                            <div class="pb-label"><span>RFT Goods (3)</span><span
+                                    style="color:var(--red);font-weight:700">7%</span></div>
+                            <div class="pb">
+                                <div class="pb-fill" style="width:7%;background:var(--red)"></div>
+                            </div>
+                        </div>
+                        <div class="pb-wrap">
+                            <div class="pb-label"><span>RFT Works (4)</span><span
+                                    style="color:var(--red);font-weight:700">9%</span></div>
+                            <div class="pb">
+                                <div class="pb-fill" style="width:9%;background:var(--red)"></div>
+                            </div>
+                        </div>
+                        <div class="pb-wrap">
+                            <div class="pb-label"><span>RFT Physical Services (3)</span><span
+                                    style="color:var(--red);font-weight:700">7%</span></div>
+                            <div class="pb">
+                                <div class="pb-fill" style="width:7%;background:var(--red)"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ══════ LOW VALUE ══════ -->
+        <div class="view" id="view-lv">
+            <div class="ph">
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px">
+                    <span
+                        style="background:#d4edda;color:#155724;font-size:11px;font-weight:700;padding:3px 10px;border-radius:5px">💚
+                        LOW VALUE PROCUREMENT</span>
+                    <span style="font-size:12px;color:var(--g4)">VT 1 to VT 30,000,000</span>
+                </div>
+                <div class="pt">Request for Quotations (RFQ) — All Types</div>
+                <div class="ps">Select a procurement type to view active quotations or create a new RFQ</div>
+            </div>
+            <div class="alert al-info"><span>ℹ️</span><span><strong>Low Value Process:</strong> Minimum 3 quotations
+                    required. Send RFQ directly to known suppliers. Evaluate on price (lowest compliant). Award without
+                    tender board approval. Contract value must not exceed VT 30,000,000.</span></div>
+            <div class="type-grid type-grid-4">
+                <div class="type-card lv-card" onclick="showLVType('rfq-goods')">
+                    <div class="tc-icon">📦</div>
+                    <div><span class="tc-code lv-badge">RFQ GOODS</span></div>
+                    <div class="tc-name">Goods</div>
+                    <div class="tc-desc">Equipment, supplies, materials, vehicles, IT hardware, furniture</div>
+                    <div class="tc-count" style="color:var(--green)">8 <span
+                            style="font-size:11px;font-weight:400;color:var(--g4)">active</span></div>
+                </div>
+                <div class="type-card lv-card" onclick="showLVType('rfq-works')">
+                    <div class="tc-icon">🏗️</div>
+                    <div><span class="tc-code lv-badge">RFQ WORKS</span></div>
+                    <div class="tc-name">Works</div>
+                    <div class="tc-desc">Minor construction, renovation, fencing, building repairs</div>
+                    <div class="tc-count" style="color:var(--green)">5 <span
+                            style="font-size:11px;font-weight:400;color:var(--g4)">active</span></div>
+                </div>
+                <div class="type-card lv-card" onclick="showLVType('rfq-physical')">
+                    <div class="tc-icon">🔧</div>
+                    <div><span class="tc-code lv-badge">RFQ PHYSICAL</span></div>
+                    <div class="tc-name">Physical Services</div>
+                    <div class="tc-desc">Security, cleaning, maintenance, transport, catering services</div>
+                    <div class="tc-count" style="color:var(--green)">6 <span
+                            style="font-size:11px;font-weight:400;color:var(--g4)">active</span></div>
+                </div>
+                <div class="type-card lv-card" onclick="showLVType('rfq-consulting')">
+                    <div class="tc-icon">👤</div>
+                    <div><span class="tc-code lv-badge">RFQ CONSULTING</span></div>
+                    <div class="tc-name">Consulting Services</div>
+                    <div class="tc-desc">Individual consultants, small technical assignments, short-term expertise</div>
+                    <div class="tc-count" style="color:var(--green)">4 <span
+                            style="font-size:11px;font-weight:400;color:var(--g4)">active</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ══════ HIGH VALUE ══════ -->
+        <div class="view" id="view-hv">
+            <div class="ph">
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px">
+                    <span
+                        style="background:#f8d7da;color:#721c24;font-size:11px;font-weight:700;padding:3px 10px;border-radius:5px">❤️
+                        HIGH VALUE PROCUREMENT</span>
+                    <span style="font-size:12px;color:var(--g4)">Above VT 30,000,000</span>
+                </div>
+                <div class="pt">Competitive Tendering — REOI · RFP · RPQ · RFT</div>
+                <div class="ps">Full public competitive process. Select document type to manage high value procurements.
+                </div>
+            </div>
+
+            <div class="alert al-warn"><span>⚠️</span><span><strong>High Value Procurement Requirements:</strong> Must
+                    be publicly advertised. Tender Board or Cabinet approval required for award. Technical and financial
+                    evaluation mandatory. Maintain full documented record of all procurement decisions.</span></div>
+
+            <!-- HV TYPE CARDS -->
+            <div class="type-grid" style="grid-template-columns:repeat(3,1fr)">
+                <div class="type-card hv-card" onclick="showHVType('reoi')">
+                    <div class="tc-icon">🔍</div>
+                    <div><span class="tc-code hv-badge">REOI</span></div>
+                    <div class="tc-name">Request for Expressions of Interest</div>
+                    <div class="tc-desc">Consulting services shortlisting. Creates list of 3–6 qualified firms for
+                        subsequent RFP.</div>
+                    <div class="tc-count" style="color:var(--red)">3 <span
+                            style="font-size:11px;font-weight:400;color:var(--g4)">active</span></div>
+                </div>
+                <div class="type-card hv-card" onclick="showHVType('rfp')">
+                    <div class="tc-icon">📄</div>
+                    <div><span class="tc-code hv-badge">RFP</span></div>
+                    <div class="tc-name">Request for Proposals</div>
+                    <div class="tc-desc">Consulting services. Lump sum or time-based. Sent only to shortlisted firms
+                        from REOI.</div>
+                    <div class="tc-count" style="color:var(--red)">4 <span
+                            style="font-size:11px;font-weight:400;color:var(--g4)">active</span></div>
+                </div>
+                <div class="type-card hv-card" onclick="showHVType('rpq')">
+                    <div class="tc-icon">✅</div>
+                    <div><span class="tc-code hv-badge">RPQ</span></div>
+                    <div class="tc-name">Request for Prequalification</div>
+                    <div class="tc-desc">Works only. Creates approved contractor list before issuing RFT. Checks
+                        technical &amp; financial capacity.</div>
+                    <div class="tc-count" style="color:var(--red)">2 <span
+                            style="font-size:11px;font-weight:400;color:var(--g4)">active</span></div>
+                </div>
+                <div class="type-card hv-card" onclick="showHVType('rft-goods')">
+                    <div class="tc-icon">📦</div>
+                    <div><span class="tc-code hv-badge">RFT GOODS</span></div>
+                    <div class="tc-name">Request for Tender — Goods</div>
+                    <div class="tc-desc">Large equipment purchases, fleet vehicles, bulk supplies. Public competitive
+                        bidding.</div>
+                    <div class="tc-count" style="color:var(--red)">3 <span
+                            style="font-size:11px;font-weight:400;color:var(--g4)">active</span></div>
+                </div>
+                <div class="type-card hv-card" onclick="showHVType('rft-works')">
+                    <div class="tc-icon">🏗️</div>
+                    <div><span class="tc-code hv-badge">RFT WORKS</span></div>
+                    <div class="tc-name">Request for Tender — Works</div>
+                    <div class="tc-desc">Major construction, road works, large infrastructure. Full BOQ and drawings
+                        required.</div>
+                    <div class="tc-count" style="color:var(--red)">4 <span
+                            style="font-size:11px;font-weight:400;color:var(--g4)">active</span></div>
+                </div>
+                <div class="type-card hv-card" onclick="showHVType('rft-physical')">
+                    <div class="tc-icon">🔧</div>
+                    <div><span class="tc-code hv-badge">RFT PHYSICAL</span></div>
+                    <div class="tc-name">Request for Tender — Physical Services</div>
+                    <div class="tc-desc">Large-scale security, maintenance, logistics, catering services. Long-term
+                        contracts.</div>
+                    <div class="tc-count" style="color:var(--red)">3 <span
+                            style="font-size:11px;font-weight:400;color:var(--g4)">active</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ══════ PROCUREMENT TYPE DETAIL ══════ -->
+        <div class="view" id="view-proctype">
+            <div class="ph">
+                <div id="pt-header-badge" style="margin-bottom:6px"></div>
+                <div class="pt" id="pt-title">Procurement Type</div>
+                <div class="ps" id="pt-sub">Description</div>
+            </div>
+            <div id="pt-content"></div>
+        </div>
+
+        <!-- ══════ PROCUREMENT REGISTER ══════ -->
+        <div class="view" id="view-register">
+            <div class="ph">
+                <div class="pt">Full Procurement Register</div>
+                <div class="ps">All 42 procurements — FY 2026 — Low Value and High Value</div>
+            </div>
+            <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+                <input class="fi" id="searchInput" placeholder="🔍 Search reference, description, supplier..."
+                    style="flex:1;min-width:200px" onkeyup="filterRegister()">
+                <select class="fs" id="catFilter" onchange="filterRegister()">
+                    <option value="">All Categories</option>
+                    <option value="lv">Low Value (LV)</option>
+                    <option value="hv">High Value (HV)</option>
+                </select>
+                <select class="fs" id="typeFilter" onchange="filterRegister()">
+                    <option value="">All Types</option>
+                    <option value="rfq">RFQ</option>
+                    <option value="rft">RFT</option>
+                    <option value="rfp">RFP</option>
+                    <option value="reoi">REOI</option>
+                    <option value="rpq">RPQ</option>
+                </select>
+                <select class="fs" id="statusFilter" onchange="filterRegister()">
+                    <option value="">All Status</option>
+                    <option value="Draft">Draft</option>
+                    <option value="Advertised">Advertised</option>
+                    <option value="Evaluating">Evaluating</option>
+                    <option value="Awarded">Awarded</option>
+                    <option value="Contracted">Contracted</option>
+                </select>
+                <button class="btn btn-ny" onclick="filterRegister()">Filter</button>
+            </div>
+            <div class="card">
+                <div class="cb" style="padding:0">
+                    <table class="tbl">
+                        <tr>
+                            <th>Reference</th>
+                            <th>Type</th>
+                            <th>Description</th>
+                            <th>Dept</th>
+                            <th>Value (VT)</th>
+                            <th>Status</th>
+                        </tr>
+                        <tbody id="registerTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ══════ SUPPLIERS ══════ -->
+        <div class="view" id="view-suppliers">
+            <div class="ph">
+                <div class="pt">Supplier Register</div>
+                <div class="ps">All registered suppliers and their category approvals</div>
+            </div>
+            <div style="display:flex;gap:8px;margin-bottom:12px">
+                <input class="fi" id="supplierSearch" placeholder="Search suppliers..." style="flex:1;min-width:200px"
+                    onkeyup="filterSuppliers()">
+                <select class="fs" id="supplierCatFilter" onchange="filterSuppliers()">
+                    <option value="">All Categories</option>
+                    <option value="Goods">Goods</option>
+                    <option value="Works">Works</option>
+                    <option value="Physical">Physical</option>
+                    <option value="Consulting">Consulting</option>
+                </select>
+                <button class="btn btn-ny">+ Add Supplier</button>
+            </div>
+            <div class="card">
+                <div class="cb" style="padding:0">
+                    <table class="tbl">
+                        <tr>
+                            <th>Supplier Name</th>
+                            <th>Location</th>
+                            <th>Tax No.</th>
+                            <th>Categories</th>
+                            <th>Total Contracts</th>
+                            <th>Status</th>
+                        </tr>
+                        <tbody id="suppliersTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ══════ CONTRACTS ══════ -->
+        <div class="view" id="view-contracts">
+            <div class="ph">
+                <div class="pt">Contract Management</div>
+                <div class="ps">All active and completed contracts — FY 2026</div>
+            </div>
+            <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr)">
+                <div class="kpi gr">
+                    <div class="kl">Active Contracts</div>
+                    <div class="kv">14</div>
+                    <div class="ks">VT 486M total</div>
+                </div>
+                <div class="kpi tl">
+                    <div class="kl">Completed</div>
+                    <div class="kv">8</div>
+                    <div class="ks">FY 2026</div>
+                </div>
+                <div class="kpi am">
+                    <div class="kl">Pending Award</div>
+                    <div class="kv">6</div>
+                    <div class="ks">Evaluation done</div>
+                </div>
+                <div class="kpi rd">
+                    <div class="kl">Disputed / Issues</div>
+                    <div class="kv">1</div>
+                    <div class="ks">Resolution in progress</div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="cb" style="padding:0">
+                    <table class="tbl">
+                        <tr>
+                            <th>Contract Ref</th>
+                            <th>Procurement Ref</th>
+                            <th>Supplier</th>
+                            <th>Type</th>
+                            <th>Value (VT)</th>
+                            <th>Start</th>
+                            <th>End</th>
+                            <th>Status</th>
+                        </tr>
+                        <tbody id="contractsTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ══════ REPORTS ══════ -->
+        <div class="view" id="view-reports">
+            <div class="ph">
+                <div class="pt">Procurement Reports</div>
+                <div class="ps">Generate and export procurement reports for management and audit purposes</div>
+            </div>
+            <div class="g3">
+                <div class="doc-card">
+                    <div class="dc-icon">📊</div>
+                    <div class="dc-title">Procurement Portfolio Report</div>
+                    <div class="dc-desc">All 42 procurements — status, value, timeline</div>
+                    <div style="display:flex;gap:5px"><button class="btn btn-ny btn-sm">PDF</button><button
+                            class="btn btn-gh btn-sm">Excel</button></div>
+                </div>
+                <div class="doc-card">
+                    <div class="dc-icon">💚</div>
+                    <div class="dc-title">Low Value Procurement Report</div>
+                    <div class="dc-desc">All RFQ — status and evaluation results</div>
+                    <div style="display:flex;gap:5px"><button class="btn btn-gr btn-sm">PDF</button><button
+                            class="btn btn-gh btn-sm">Excel</button></div>
+                </div>
+                <div class="doc-card">
+                    <div class="dc-icon">❤️</div>
+                    <div class="dc-title">High Value Tender Report</div>
+                    <div class="dc-desc">All RFT/RFP/REOI/RPQ — full register</div>
+                    <div style="display:flex;gap:5px"><button class="btn btn-rd btn-sm">PDF</button><button
+                            class="btn btn-gh btn-sm">Excel</button></div>
+                </div>
+                <div class="doc-card">
+                    <div class="dc-icon">📃</div>
+                    <div class="dc-title">Contracts Register</div>
+                    <div class="dc-desc">All active and completed contracts</div>
+                    <div style="display:flex;gap:5px"><button class="btn btn-ny btn-sm">PDF</button><button
+                            class="btn btn-gh btn-sm">Excel</button></div>
+                </div>
+                <div class="doc-card">
+                    <div class="dc-icon">🏪</div>
+                    <div class="dc-title">Supplier Performance Report</div>
+                    <div class="dc-desc">Delivery compliance and quality ratings</div>
+                    <div style="display:flex;gap:5px"><button class="btn btn-tl btn-sm">PDF</button><button
+                            class="btn btn-gh btn-sm">Excel</button></div>
+                </div>
+                <div class="doc-card">
+                    <div class="dc-icon">⚠️</div>
+                    <div class="dc-title">Audit Trail Report</div>
+                    <div class="dc-desc">All procurement decisions and approvals</div>
+                    <div style="display:flex;gap:5px"><button class="btn btn-ny btn-sm">PDF</button></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ══════ SETTINGS ══════ -->
+        <div class="view" id="view-settings">
+            <div class="ph">
+                <div class="pt">System Settings</div>
+                <div class="ps">Configure procurement thresholds, users, and system parameters</div>
+            </div>
+            <div class="g2">
+                <div class="card">
+                    <div class="ch"><span class="ct">Procurement Thresholds</span></div>
+                    <div class="cb">
+                        <div class="fg" style="margin-bottom:12px">
+                            <div><label class="fl">Low Value Maximum (VT)</label><input class="fi" value="30,000,000">
+                            </div>
+                            <div><label class="fl">Min. quotations required (Low Value)</label><input class="fi"
+                                    type="number" value="3"></div>
+                        </div>
+                        <div class="fg" style="margin-bottom:12px">
+                            <div><label class="fl">High Value Minimum (VT)</label><input class="fi" value="30,000,001">
+                            </div>
+                            <div><label class="fl">Tender period (days)</label><input class="fi" type="number"
+                                    value="30"></div>
+                        </div>
+                        <div class="fg" style="margin-bottom:12px">
+                            <div><label class="fl">Cabinet approval required above (VT)</label><input class="fi"
+                                    value="100,000,000"></div>
+                            <div><label class="fl">Tender board approval above (VT)</label><input class="fi"
+                                    value="30,000,000"></div>
+                        </div>
+                        <button class="btn btn-ny" style="width:100%">Save Thresholds</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="ch"><span class="ct">System Users</span></div>
+                    <div class="cb">
+                        <table class="tbl">
+                            <tr>
+                                <th>Name</th>
+                                <th>Role</th>
+                                <th>Access</th>
+                            </tr>
+                            <tr>
+                                <td>Director General</td>
+                                <td><span class="badge b-hv">DG</span></td>
+                                <td>Approval authority</td>
+                            </tr>
+                            <tr>
+                                <td>Procurement Officer</td>
+                                <td><span class="badge b-goods">PO</span></td>
+                                <td>Full CRUD</td>
+                            </tr>
+                            <tr>
+                                <td>Finance Officer</td>
+                                <td><span class="badge b-phys">Finance</span></td>
+                                <td>Payments view</td>
+                            </tr>
+                            <tr>
+                                <td>Dept. Directors (x4)</td>
+                                <td><span class="badge b-cons">Director</span></td>
+                                <td>Own dept only</td>
+                            </tr>
+                            <tr>
+                                <td>M&E Officer</td>
+                                <td><span class="badge b-rpq">M&E</span></td>
+                                <td>Reports only</td>
+                            </tr>
+                            <tr>
+                                <td>System Admin</td>
+                                <td><span class="badge b-reoi">SysAdmin</span></td>
+                                <td>Full access</td>
+                            </tr>
+                        </table>
+                        <button class="btn btn-ny" style="width:100%;margin-top:10px">+ Add User</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">Developed by InnovatelHub Solutions Limited · MALFB Procurement Information Management
+            System · PROC-IMS v1.0 · 2026</div>
+    </div>
+    </div>
+
+    <script src="js/procurement.js"></script>
+</body>
+
+</html>

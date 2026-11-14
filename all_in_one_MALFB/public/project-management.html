@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Management - MALFB</title>
+    <link rel="stylesheet" href="css/project-management.css">
+</head>
+
+<body>
+    <!-- Auth guard must load FIRST to protect the page -->
+    <script src="js/auth-guard.js"></script>
+    <script src="js/routes.js"></script>
+    <script src="js/sub-router.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/data-sync.js"></script>
+    <script src="js/data-sync-ui.js"></script>
+    <!-- TOP BAR -->
+    <div class="topbar">
+        <div class="topbar-brand">
+            <div class="dept-logo" id="deptLogo" style="font-size: 32px; margin-right: 12px;">🏛️</div>
+            <div class="topbar-logo">MALFB</div>
+            <div class="topbar-name">
+                <strong>Project Management Information System</strong>
+                <span>Ministry of Agriculture, Livestock, Forestry & Biosecurity</span>
+            </div>
+        </div>
+        <script>
+            // Display department logo
+            (function () {
+                if (typeof getDepartmentInfo === 'function') {
+                    const deptInfo = getDepartmentInfo('Administration');
+                    const logoEl = document.getElementById('deptLogo');
+                    if (logoEl && deptInfo) {
+                        logoEl.textContent = deptInfo.logo;
+                        logoEl.style.color = deptInfo.color;
+                    }
+                }
+            })();
+        </script>
+
+        <div class="topbar-center">
+            <div class="breadcrumb" id="breadcrumb">
+                <span class="bc-item active" onclick="goHome()">🏠 Home</span>
+            </div>
+        </div>
+
+        <div class="topbar-right">
+            <span class="sys-badge">PMIS v1.0</span>
+            <div class="user-chip">
+                <div class="user-av">DG</div>
+                <div>
+                    <div style="font-weight:600">Director General</div>
+                    <div style="font-size:9.5px;color:rgba(255,255,255,0.5)">MALFB</div>
+                </div>
+            </div>
+            <button onclick="window.location.href='dashboard.html'"
+                style="background:#2E7D50;color:#fff;border:none;padding:8px 16px;border-radius:4px;cursor:pointer;font-size:13px;font-weight:500;margin-left:12px;transition:all 0.3s;"
+                onmouseover="this.style.background='#1A6B3C';this.style.transform='translateY(-1px)'"
+                onmouseout="this.style.background='#2E7D50';this.style.transform='translateY(0)'">🏠 All
+                Modules</button>
+            <button onclick="logout()"
+                style="background:#C0392B;color:#fff;border:none;padding:8px 16px;border-radius:4px;cursor:pointer;font-size:13px;font-weight:500;margin-left:12px;transition:background 0.3s;"
+                onmouseover="this.style.background='#A93226'" onmouseout="this.style.background='#C0392B'">🚪
+                Logout</button>
+        </div>
+    </div>
+
+    <div class="layout">
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <div class="sb-section">Navigation</div>
+            <div class="sb-item active" id="sb-home" onclick="goHome()">
+                <span class="sb-icon">🏠</span>Home Dashboard
+            </div>
+            <div class="sb-item" id="sb-gip" onclick="navigatePm('gip-projects')">
+                <span class="sb-icon">🌾</span>GIP Projects<span class="sb-count">25</span>
+            </div>
+            <div class="sb-item" id="sb-ext" onclick="navigatePm('external-ministry')">
+                <span class="sb-icon">🤝</span>External Projects<span class="sb-count">12</span>
+            </div>
+            <div class="sb-item" id="sb-soe" onclick="navigatePm('soe-projects')">
+                <span class="sb-icon">🏢</span>SOE Projects<span class="sb-count">16</span>
+            </div>
+            <div class="sb-item" id="sb-ika" onclick="navigatePm('in-kind-partnerships')">
+                <span class="sb-icon">🤲</span>In-Kind Projects<span class="sb-count">18</span>
+            </div>
+            <div class="sb-section">Reports</div>
+            <div class="sb-item" id="sb-reports" onclick="navigatePm('portfolio-reports')">
+                <span class="sb-icon">📊</span>Portfolio Reports &amp; Exports
+            </div>
+            <div class="sb-section">Administration</div>
+            <div class="sb-item" id="sb-admin-add" onclick="navigatePm('admin')">
+                <span class="sb-icon">➕</span>Add New Project
+            </div>
+            <div class="sb-item" id="sb-admin-users" onclick="navigatePm('admin-users')">
+                <span class="sb-icon">👤</span>Users &amp; Access
+            </div>
+            <div class="sb-footer">
+                MALFB-PMIS · v1.0 · 2026
+            </div>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="main">
+            <!-- HOME DASHBOARD VIEW -->
+            <div class="view active" id="view-home">
+                <div class="page-hdr">
+                    <div class="page-title">MALFB Project Management Unit Database</div>
+                    <div class="page-sub">Ministry of Agriculture, Livestock, Forestry and Biosecurity · All Project
+                        Categories · 2026</div>
+                </div>
+
+                <div class="alert info">
+                    <span>ℹ️</span>
+                    <span>71 total active projects across all categories. Click a category card to view detailed project
+                        listings.</span>
+                </div>
+
+                <!-- CATEGORY CARDS -->
+                <div class="cat-grid">
+                    <div class="cat-card gip" onclick="navigatePm('gip-projects')">
+                        <div class="cat-card-count">25<span>projects</span></div>
+                        <div class="cat-card-icon">🌾</div>
+                        <div class="cat-card-title">MALFB GIP Projects</div>
+                        <div class="cat-card-sub">Government Investment Portfolio</div>
+                        <div style="margin-top:14px">
+                            <div class="bar-row">
+                                <span class="badge b-done">8 Completed</span>&nbsp;
+                                <span class="badge b-ongoing">14 Ongoing</span>&nbsp;
+                                <span class="badge b-delayed">3 Delayed</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cat-card ext" onclick="navigatePm('external-ministry')">
+                        <div class="cat-card-count">12<span>projects</span></div>
+                        <div class="cat-card-icon">🤝</div>
+                        <div class="cat-card-title">External Ministry Projects</div>
+                        <div class="cat-card-sub">Partner Ministry Collaboration</div>
+                        <div style="margin-top:14px">
+                            <div class="bar-row">
+                                <span class="badge b-done">3 Completed</span>&nbsp;
+                                <span class="badge b-ongoing">9 Ongoing</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cat-card soe" onclick="navigatePm('soe-projects')">
+                        <div class="cat-card-count">16<span>projects</span></div>
+                        <div class="cat-card-icon">🏢</div>
+                        <div class="cat-card-title">SOE Projects</div>
+                        <div class="cat-card-sub">State-Owned Enterprise Initiatives</div>
+                        <div style="margin-top:14px">
+                            <div class="bar-row">
+                                <span class="badge b-done">5 Completed</span>&nbsp;
+                                <span class="badge b-ongoing">11 Ongoing</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cat-card ika" onclick="navigatePm('in-kind-partnerships')">
+                        <div class="cat-card-count">18<span>projects</span></div>
+                        <div class="cat-card-icon">🤲</div>
+                        <div class="cat-card-title">In-Kind Partnerships</div>
+                        <div class="cat-card-sub">Bilateral & Multilateral Support</div>
+                        <div style="margin-top:14px">
+                            <div class="bar-row">
+                                <span class="badge b-done">6 Completed</span>&nbsp;
+                                <span class="badge b-ongoing">12 Ongoing</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STATISTICS ROW -->
+                <div class="g2">
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Projects by Category</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="bar-chart">
+                                <div class="bar-row">
+                                    <span class="bar-label">MALFB GIP</span>
+                                    <div class="bar-track">
+                                        <div class="bar-fill" style="width:100%">25</div>
+                                    </div>
+                                </div>
+                                <div class="bar-row">
+                                    <span class="bar-label">External Ministry</span>
+                                    <div class="bar-track">
+                                        <div class="bar-fill" style="width:48%">12</div>
+                                    </div>
+                                </div>
+                                <div class="bar-row">
+                                    <span class="bar-label">State-Owned Enterprise</span>
+                                    <div class="bar-track">
+                                        <div class="bar-fill" style="width:64%">16</div>
+                                    </div>
+                                </div>
+                                <div class="bar-row">
+                                    <span class="bar-label">In-Kind Partnership</span>
+                                    <div class="bar-track">
+                                        <div class="bar-fill" style="width:72%">18</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Portfolio KPIs</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="g2" style="margin-bottom:0">
+                                <div class="kpi olive">
+                                    <div class="kpi-label">Total Projects</div>
+                                    <div class="kpi-val">71</div>
+                                    <div class="kpi-sub">All categories</div>
+                                </div>
+                                <div class="kpi green">
+                                    <div class="kpi-label">Completed</div>
+                                    <div class="kpi-val">22</div>
+                                    <div class="kpi-sub">31% of portfolio</div>
+                                </div>
+                                <div class="kpi blue">
+                                    <div class="kpi-label">Ongoing</div>
+                                    <div class="kpi-val">46</div>
+                                    <div class="kpi-sub">65% of portfolio</div>
+                                </div>
+                                <div class="kpi red">
+                                    <div class="kpi-label">Delayed</div>
+                                    <div class="kpi-val">3</div>
+                                    <div class="kpi-sub">Needs attention</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BUDGET OVERVIEW -->
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Budget Overview — All Projects (VT)</span>
+                        <div style="display:flex;gap:6px">
+                            <button class="btn btn-olive" style="font-size:11px;padding:5px 12px">📊 View Full
+                                Report</button>
+                            <button class="btn btn-gold" style="font-size:11px;padding:5px 12px">📥 Export
+                                Excel</button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div style="overflow-x:auto">
+                            <table class="tbl">
+                                <thead>
+                                    <tr>
+                                        <th>Category</th>
+                                        <th>Projects</th>
+                                        <th>Total Budget (VT)</th>
+                                        <th>Spent (VT)</th>
+                                        <th>Remaining (VT)</th>
+                                        <th>Utilisation</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>MALFB GIP Projects</strong></td>
+                                        <td>25</td>
+                                        <td>684,320,000</td>
+                                        <td>412,180,000</td>
+                                        <td>272,140,000</td>
+                                        <td>
+                                            <div class="prog-bar">
+                                                <div class="prog-fill" style="width:60%;background:#8BA33A"></div>
+                                            </div> 60%
+                                        </td>
+                                        <td><span class="sc sc-ongoing">Active</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>External Ministry GIP</strong></td>
+                                        <td>12</td>
+                                        <td>240,800,000</td>
+                                        <td>98,400,000</td>
+                                        <td>142,400,000</td>
+                                        <td>
+                                            <div class="prog-bar">
+                                                <div class="prog-fill" style="width:41%;background:#2471A3"></div>
+                                            </div> 41%
+                                        </td>
+                                        <td><span class="sc sc-ongoing">Active</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>State-Owned Enterprise</strong></td>
+                                        <td>16</td>
+                                        <td>328,500,000</td>
+                                        <td>195,200,000</td>
+                                        <td>133,300,000</td>
+                                        <td>
+                                            <div class="prog-bar">
+                                                <div class="prog-fill" style="width:59%;background:#1A7A3C"></div>
+                                            </div> 59%
+                                        </td>
+                                        <td><span class="sc sc-ongoing">Active</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>In-Kind Partnership</strong></td>
+                                        <td>18</td>
+                                        <td>192,600,000</td>
+                                        <td>87,800,000</td>
+                                        <td>104,800,000</td>
+                                        <td>
+                                            <div class="prog-bar">
+                                                <div class="prog-fill" style="width:46%;background:#D4A843"></div>
+                                            </div> 46%
+                                        </td>
+                                        <td><span class="sc sc-ongoing">Active</span></td>
+                                    </tr>
+                                    <tr style="font-weight:700;background:#f8fdf0">
+                                        <td><strong>GRAND TOTAL</strong></td>
+                                        <td><strong>71</strong></td>
+                                        <td><strong>1,446,220,000</strong></td>
+                                        <td><strong>793,580,000</strong></td>
+                                        <td><strong>652,640,000</strong></td>
+                                        <td>
+                                            <div class="prog-bar">
+                                                <div class="prog-fill" style="width:55%;background:#0F2535"></div>
+                                            </div> <strong>55%</strong>
+                                        </td>
+                                        <td><span class="sc sc-ongoing">Portfolio</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CATEGORY VIEW -->
+            <div class="view" id="view-category">
+                <div class="page-hdr">
+                    <div class="page-title" id="cat-title">MALFB GIP Projects</div>
+                    <div class="page-sub" id="cat-sub">Government Investment Portfolio Projects</div>
+                </div>
+
+                <!-- DEPARTMENT CARDS -->
+                <div class="dept-grid">
+                    <div class="dept-card" onclick="showDept('agriculture')">
+                        <div class="dept-card-icon">🌾</div>
+                        <div class="dept-card-name">Agriculture</div>
+                        <div class="dept-card-count">22 projects</div>
+                        <div class="dept-bar">
+                            <div class="dept-bar-fill" style="width:88%"></div>
+                        </div>
+                    </div>
+                    <div class="dept-card" onclick="showDept('livestock')">
+                        <div class="dept-card-icon">🐄</div>
+                        <div class="dept-card-name">Livestock</div>
+                        <div class="dept-card-count">8 projects</div>
+                        <div class="dept-bar">
+                            <div class="dept-bar-fill" style="width:32%"></div>
+                        </div>
+                    </div>
+                    <div class="dept-card" onclick="showDept('forestry')">
+                        <div class="dept-card-icon">🌳</div>
+                        <div class="dept-card-name">Forestry</div>
+                        <div class="dept-card-count">16 projects</div>
+                        <div class="dept-bar">
+                            <div class="dept-bar-fill" style="width:64%"></div>
+                        </div>
+                    </div>
+                    <div class="dept-card" onclick="showDept('biosecurity')">
+                        <div class="dept-card-icon">🦠</div>
+                        <div class="dept-card-name">Bio-Security</div>
+                        <div class="dept-card-count">20 projects</div>
+                        <div class="dept-bar">
+                            <div class="dept-bar-fill" style="width:80%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DEPARTMENT PROJECTS -->
+                <div class="g2">
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Projects by Department</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="bar-chart">
+                                <div class="bar-row">
+                                    <span class="bar-label">Agriculture (DARD)</span>
+                                    <div class="bar-track">
+                                        <div class="bar-fill" style="width:100%">22</div>
+                                    </div>
+                                </div>
+                                <div class="bar-row">
+                                    <span class="bar-label">Livestock</span>
+                                    <div class="bar-track">
+                                        <div class="bar-fill" style="width:36%">8</div>
+                                    </div>
+                                </div>
+                                <div class="bar-row">
+                                    <span class="bar-label">Forestry (DOF)</span>
+                                    <div class="bar-track">
+                                        <div class="bar-fill" style="width:73%">16</div>
+                                    </div>
+                                </div>
+                                <div class="bar-row">
+                                    <span class="bar-label">Bio-Security (BIOV)</span>
+                                    <div class="bar-track">
+                                        <div class="bar-fill" style="width:91%">20</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Geographic Distribution</span>
+                        </div>
+                        <div class="card-body">
+                            <table class="tbl" style="font-size:11px">
+                                <tr>
+                                    <th>Province</th>
+                                    <th>Projects</th>
+                                    <th>Status</th>
+                                </tr>
+                                <tr>
+                                    <td><strong>Shefa</strong></td>
+                                    <td>18</td>
+                                    <td><span class="sc sc-ongoing">Active</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Sanma</strong></td>
+                                    <td>15</td>
+                                    <td><span class="sc sc-ongoing">Active</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Tafea</strong></td>
+                                    <td>16</td>
+                                    <td><span class="sc sc-ongoing">Active</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Penama</strong></td>
+                                    <td>12</td>
+                                    <td><span class="sc sc-ongoing">Active</span></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DEPARTMENT VIEW -->
+            <div class="view" id="view-dept">
+                <div class="page-hdr">
+                    <div class="page-title" id="dept-title">Agriculture Department Projects</div>
+                    <div class="page-sub">Select a project to view details</div>
+                </div>
+
+                <!-- PROJECT LIST -->
+                <div class="proj-search">
+                    <input type="text" class="search-input" placeholder="🔍 Search projects..." id="proj-search">
+                    <select class="filter-select">
+                        <option>All Status</option>
+                        <option>Completed</option>
+                        <option>Ongoing</option>
+                        <option>Delayed</option>
+                    </select>
+                    <button class="btn btn-olive">Search</button>
+                    <button class="btn btn-ghost">➕ Add New Project</button>
+                </div>
+
+                <div class="proj-list" id="proj-list"></div>
+            </div>
+
+            <!-- PROJECT DETAIL VIEW -->
+            <div class="view" id="view-project">
+                <div class="page-hdr">
+                    <div style="display:flex;align-items:center;justify-content:space-between;width:100%">
+                        <div>
+                            <div class="page-title" id="proj-title">Project Detail</div>
+                            <div class="page-sub" id="proj-sub"></div>
+                        </div>
+                        <div style="display:flex;gap:8px">
+                            <button class="btn btn-ghost" onclick="showTab('activities')">📋 Activities</button>
+                            <button class="btn btn-ghost" onclick="showTab('finance')">💰 Finance</button>
+                            <button class="btn btn-gold" onclick="showTab('dash')">📊 Dashboard</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TABS -->
+                <div class="tab-bar">
+                    <div class="tab active" id="tab-activities" onclick="showTab('activities')">📋 Activity Log</div>
+                    <div class="tab" id="tab-finance" onclick="showTab('finance')">💰 Finance</div>
+                    <div class="tab" id="tab-dash" onclick="showTab('dash')">📊 Dashboard</div>
+                </div>
+
+                <!-- ACTIVITIES TAB -->
+                <div id="pane-activities">
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Project Activities</span>
+                            <button class="btn btn-olive" style="font-size:11px;padding:4px 10px">➕ Add
+                                Activity</button>
+                        </div>
+                        <div class="card-body">
+                            <div style="overflow-x:auto">
+                                <table class="tbl" style="font-size:11px">
+                                    <thead>
+                                        <tr>
+                                            <th>Status</th>
+                                            <th>Activity</th>
+                                            <th>Timeline</th>
+                                            <th>Budget (VT)</th>
+                                            <th>Actual Spend (VT)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="activities-tbody">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FINANCE TAB -->
+                <div id="pane-finance" style="display:none">
+                    <div class="g4">
+                        <div class="kpi olive">
+                            <div class="kpi-label">Total Budget</div>
+                            <div class="kpi-val" id="fin-total">—</div>
+                            <div class="kpi-sub">VT</div>
+                        </div>
+                        <div class="kpi red">
+                            <div class="kpi-label">Expenditure</div>
+                            <div class="kpi-val" id="fin-spent">—</div>
+                            <div class="kpi-sub">VT</div>
+                        </div>
+                        <div class="kpi green">
+                            <div class="kpi-label">Remaining</div>
+                            <div class="kpi-val" id="fin-remain">—</div>
+                            <div class="kpi-sub">VT</div>
+                        </div>
+                        <div class="kpi amber">
+                            <div class="kpi-label">Utilisation</div>
+                            <div class="kpi-val" id="fin-pct">—</div>
+                            <div class="kpi-sub">% spent</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Budget Utilisation by Year</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="prog-wrap">
+                                <div class="prog-label"><span>2023 Actual</span><span
+                                        style="font-weight:700;color:#1A7A3C">98%</span></div>
+                                <div class="prog-bar">
+                                    <div class="prog-fill" style="width:98%;background:#1A7A3C"></div>
+                                </div>
+                            </div>
+                            <div class="prog-wrap">
+                                <div class="prog-label"><span>2024 Actual</span><span
+                                        style="font-weight:700;color:#8BA33A">87%</span></div>
+                                <div class="prog-bar">
+                                    <div class="prog-fill" style="width:87%;background:#8BA33A"></div>
+                                </div>
+                            </div>
+                            <div class="prog-wrap">
+                                <div class="prog-label"><span>2025 (Current)</span><span
+                                        style="font-weight:700;color:#D4A843">60%</span></div>
+                                <div class="prog-bar">
+                                    <div class="prog-fill" style="width:60%;background:#D4A843"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DASHBOARD TAB -->
+                <div id="pane-dash" style="display:none">
+                    <div class="g2">
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="card-title">Budget Report</span>
+                            </div>
+                            <div class="card-body" style="text-align:center">
+                                <div style="display:flex;align-items:center;gap:20px;justify-content:center">
+                                    <div
+                                        style="background:#0F2535;color:#fff;padding:16px 20px;border-radius:8px;min-width:140px">
+                                        <div
+                                            style="font-size:10px;color:rgba(255,255,255,0.6);text-transform:uppercase">
+                                            Total Budget</div>
+                                        <div id="db-budget"
+                                            style="font-size:18px;font-weight:700;color:#F5C355;margin-top:3px">—</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="card-title">Progress Report</span>
+                            </div>
+                            <div class="card-body">
+                                <div style="display:flex;justify-content:space-around;gap:20px">
+                                    <div style="text-align:center">
+                                        <div style="font-size:28px;font-weight:700;color:#8BA33A">50%</div>
+                                        <div style="font-size:11px;color:#666;margin-top:4px">Complete</div>
+                                    </div>
+                                    <div style="text-align:center">
+                                        <div style="font-size:28px;font-weight:700;color:#2471A3">25%</div>
+                                        <div style="font-size:11px;color:#666;margin-top:4px">Ongoing</div>
+                                    </div>
+                                    <div style="text-align:center">
+                                        <div style="font-size:28px;font-weight:700;color:#0D8B8B">18%</div>
+                                        <div style="font-size:11px;color:#666;margin-top:4px">Not Yet Delivered</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXTERNAL MINISTRY GIP REGISTER -->
+            <div class="view" id="view-external-ministry">
+                <div class="page-hdr">
+                    <div class="page-title">📁 External Ministry GIP Projects</div>
+                    <div class="page-sub">Projects led by partner ministries with MALFB technical participation — 12
+                        projects</div>
+                </div>
+                <div class="alert info">
+                    <span>ℹ️</span>
+                    <span>These projects are coordinated through the Project Management Unit but are led by other
+                        government ministries. MALFB provides technical expertise and departmental focal points.</span>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">External Ministry Projects Register</span>
+                    </div>
+                    <div class="card-body" style="padding:0">
+                        <div style="overflow-x:auto">
+                            <table class="tbl pm-register-tbl">
+                                <thead>
+                                    <tr>
+                                        <th>GIP Code</th>
+                                        <th>Project Title</th>
+                                        <th>Lead Ministry</th>
+                                        <th>MALFB Role</th>
+                                        <th style="text-align:right">Budget (VT)</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>EXT-2024-001</td>
+                                        <td>Vanuatu Rural Water Supply Enhancement</td>
+                                        <td>Ministry of Infrastructure</td>
+                                        <td>Agricultural land use input</td>
+                                        <td style="text-align:right">48,200,000</td>
+                                        <td><span class="sc sc-ongoing">Ongoing</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>EXT-2024-002</td>
+                                        <td>Coastal Road Rehabilitation — Tanna</td>
+                                        <td>Ministry of Infrastructure</td>
+                                        <td>Biosecurity corridor advice</td>
+                                        <td style="text-align:right">62,400,000</td>
+                                        <td><span class="sc sc-ongoing">Ongoing</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>EXT-2023-004</td>
+                                        <td>Provincial Market Infrastructure Upgrade</td>
+                                        <td>Ministry of Trade</td>
+                                        <td>Agri-market linkage</td>
+                                        <td style="text-align:right">22,100,000</td>
+                                        <td><span class="sc sc-done">Completed</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>EXT-2023-007</td>
+                                        <td>Renewable Energy Pilot — Malekula</td>
+                                        <td>Ministry of Climate Change</td>
+                                        <td>Forestry buffer zones</td>
+                                        <td style="text-align:right">35,800,000</td>
+                                        <td><span class="sc sc-delayed">Delayed</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SOE PROJECT REGISTER -->
+            <div class="view" id="view-soe-register">
+                <div class="page-hdr">
+                    <div class="page-title">🏢 MALFB State-Owned Enterprise Projects</div>
+                    <div class="page-sub">Projects implemented through State-Owned Enterprises under MALFB portfolio —
+                        16 projects</div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">SOE Project Register</span>
+                    </div>
+                    <div class="card-body" style="padding:0">
+                        <div style="overflow-x:auto">
+                            <table class="tbl pm-register-tbl">
+                                <thead>
+                                    <tr>
+                                        <th>Code</th>
+                                        <th>SOE Entity</th>
+                                        <th>Project Title</th>
+                                        <th style="text-align:right">Budget (VT)</th>
+                                        <th>Year</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>SOE-2024-01</td>
+                                        <td>VFSC (Vanuatu Fisheries)</td>
+                                        <td>Coastal Fisheries Development Support</td>
+                                        <td style="text-align:right">42,000,000</td>
+                                        <td>2024–2026</td>
+                                        <td><span class="sc sc-ongoing">Ongoing</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>SOE-2024-02</td>
+                                        <td>VTML (Timber)</td>
+                                        <td>Sustainable Timber Certification Program</td>
+                                        <td style="text-align:right">28,500,000</td>
+                                        <td>2024–2026</td>
+                                        <td><span class="sc sc-ongoing">Ongoing</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>SOE-2023-01</td>
+                                        <td>VCMB (Marketing)</td>
+                                        <td>Agricultural Export Market Development</td>
+                                        <td style="text-align:right">15,200,000</td>
+                                        <td>2023–2025</td>
+                                        <td><span class="sc sc-done">Completed</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- IN-KIND PARTNERSHIP REGISTER -->
+            <div class="view" id="view-inkind">
+                <div class="page-hdr">
+                    <div class="page-title">🤝 In-Kind Partnership Agreement</div>
+                    <div class="page-sub">Bilateral and multilateral in-kind support projects — 18 projects</div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">In-Kind Partnership Register</span>
+                    </div>
+                    <div class="card-body" style="padding:0">
+                        <div style="overflow-x:auto">
+                            <table class="tbl pm-register-tbl">
+                                <thead>
+                                    <tr>
+                                        <th>Code</th>
+                                        <th>Project Title</th>
+                                        <th>Partner Organisation</th>
+                                        <th style="text-align:right">In-Kind Value (VT)</th>
+                                        <th>Type</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>DIA-2025-001</td>
+                                        <td>Soil Testing Laboratory Equipment</td>
+                                        <td>Government of Japan (JICA)</td>
+                                        <td style="text-align:right">18,400,000</td>
+                                        <td>Equipment</td>
+                                        <td><span class="sc sc-done">Delivered</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>DIA-2025-002</td>
+                                        <td>Biosecurity Vehicle Fleet</td>
+                                        <td>New Zealand (MFAT)</td>
+                                        <td style="text-align:right">24,600,000</td>
+                                        <td>Vehicles</td>
+                                        <td><span class="sc sc-ongoing">Ongoing</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>DIA-2024-003</td>
+                                        <td>Agricultural Extension Training</td>
+                                        <td>SPC / CTA</td>
+                                        <td style="text-align:right">12,200,000</td>
+                                        <td>Training</td>
+                                        <td><span class="sc sc-done">Completed</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>DIA-2024-004</td>
+                                        <td>Kava Quality Testing Equipment</td>
+                                        <td>Government of Australia</td>
+                                        <td style="text-align:right">8,900,000</td>
+                                        <td>Equipment</td>
+                                        <td><span class="sc sc-ongoing">Ongoing</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REPORTS VIEW -->
+            <div class="view" id="view-reports">
+                <div class="page-hdr">
+                    <div class="page-title">Portfolio Reports &amp; Exports</div>
+                    <div class="page-sub">Generate and export project management reports across all categories.</div>
+                </div>
+
+                <div class="g3 pm-reports-grid">
+                    <div class="card pm-report-card" style="border-top:4px solid #CDDC39">
+                        <div class="card-body" style="text-align:center;padding:20px">
+                            <div style="font-size:28px;margin-bottom:8px">📊</div>
+                            <div style="font-size:13px;font-weight:700;color:#0F2535;margin-bottom:4px">Portfolio Overview
+                            </div>
+                            <div style="font-size:11px;color:#6c757d">All 71 projects — status, budget, timeline</div>
+                            <div style="margin-top:10px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap">
+                                <button type="button" class="btn btn-olive pm-report-btn" style="font-size:11px;padding:4px 12px"
+                                    data-pmis-export="portfolio-overview" data-export-fmt="pdf">PDF</button>
+                                <button type="button" class="btn btn-ghost pm-report-btn" style="font-size:11px;padding:4px 12px"
+                                    data-pmis-export="portfolio-overview" data-export-fmt="csv">Excel</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card pm-report-card" style="border-top:4px solid #2471A3">
+                        <div class="card-body" style="text-align:center;padding:20px">
+                            <div style="font-size:28px;margin-bottom:8px">💰</div>
+                            <div style="font-size:13px;font-weight:700;color:#0F2535;margin-bottom:4px">Budget
+                                Utilisation</div>
+                            <div style="font-size:11px;color:#6c757d">SmartStream expenditure vs allocation</div>
+                            <div style="margin-top:10px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap">
+                                <button type="button" class="btn btn-navy pm-report-btn" style="font-size:11px;padding:4px 12px"
+                                    data-pmis-export="budget-utilisation" data-export-fmt="pdf">PDF</button>
+                                <button type="button" class="btn btn-ghost pm-report-btn" style="font-size:11px;padding:4px 12px"
+                                    data-pmis-export="budget-utilisation" data-export-fmt="csv">Excel</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card pm-report-card" style="border-top:4px solid #1A7A3C">
+                        <div class="card-body" style="text-align:center;padding:20px">
+                            <div style="font-size:28px;margin-bottom:8px">📋</div>
+                            <div style="font-size:13px;font-weight:700;color:#0F2535;margin-bottom:4px">Project Summary
+                                Report</div>
+                            <div style="font-size:11px;color:#6c757d">GIP Code, description, partner, status,
+                                challenges</div>
+                            <div style="margin-top:10px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap">
+                                <button type="button" class="btn btn-olive pm-report-btn" style="font-size:11px;padding:4px 12px"
+                                    data-pmis-export="project-summary" data-export-fmt="pdf">PDF</button>
+                                <button type="button" class="btn btn-ghost pm-report-btn" style="font-size:11px;padding:4px 12px"
+                                    data-pmis-export="project-summary" data-export-fmt="csv">Excel</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="g3 pm-reports-grid">
+                    <div class="card pm-report-card" style="border-top:4px solid #E67E22">
+                        <div class="card-body" style="text-align:center;padding:20px">
+                            <div style="font-size:28px;margin-bottom:8px">🌍</div>
+                            <div style="font-size:13px;font-weight:700;color:#0F2535;margin-bottom:4px">Location / GIS
+                                Report</div>
+                            <div style="font-size:11px;color:#6c757d">Projects by province, island, area council</div>
+                            <div style="margin-top:10px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap">
+                                <button type="button" class="btn pm-report-btn" style="font-size:11px;padding:4px 12px;background:#E67E22;color:#fff;border:none;border-radius:4px;cursor:pointer"
+                                    data-pmis-export="location-gis" data-export-fmt="pdf">PDF</button>
+                                <button type="button" class="btn btn-ghost pm-report-btn" style="font-size:11px;padding:4px 12px"
+                                    data-pmis-export="location-gis" data-export-fmt="csv">Excel</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card pm-report-card" style="border-top:4px solid #C0392B">
+                        <div class="card-body" style="text-align:center;padding:20px">
+                            <div style="font-size:28px;margin-bottom:8px">⚠️</div>
+                            <div style="font-size:13px;font-weight:700;color:#0F2535;margin-bottom:4px">Delayed Projects
+                                Register</div>
+                            <div style="font-size:11px;color:#6c757d">3 delayed projects — root causes &amp; actions
+                            </div>
+                            <div style="margin-top:10px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap">
+                                <button type="button" class="btn pm-report-btn" style="font-size:11px;padding:4px 12px;background:#C0392B;color:#fff;border:none;border-radius:4px;cursor:pointer"
+                                    data-pmis-export="delayed-projects" data-export-fmt="pdf">PDF</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card pm-report-card" style="border-top:4px solid #6C3483">
+                        <div class="card-body" style="text-align:center;padding:20px">
+                            <div style="font-size:28px;margin-bottom:8px">👥</div>
+                            <div style="font-size:13px;font-weight:700;color:#0F2535;margin-bottom:4px">Donor Reporting
+                                Package</div>
+                            <div style="font-size:11px;color:#6c757d">Pre-donor progress reports for external partners
+                            </div>
+                            <div style="margin-top:10px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap">
+                                <button type="button" class="btn btn-navy pm-report-btn" style="font-size:11px;padding:4px 12px"
+                                    data-pmis-export="donor-package" data-export-fmt="pdf">Generate</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ADMIN VIEW -->
+            <div class="view" id="view-admin">
+                <div class="page-hdr">
+                    <div class="page-title">System Administration</div>
+                    <div class="page-sub">Add projects and manage users</div>
+                </div>
+
+                <div class="g2">
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Add New Project</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-grid">
+                                <div>
+                                    <label class="form-label">GIP Code *</label>
+                                    <input class="form-input" placeholder="e.g. 25A472">
+                                </div>
+                                <div>
+                                    <label class="form-label">Category *</label>
+                                    <select class="form-select">
+                                        <option>MALFB GIP Projects</option>
+                                        <option>External Ministry GIP</option>
+                                        <option>SOE</option>
+                                        <option>In-Kind Partnership</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div style="margin-bottom:10px">
+                                <label class="form-label">Project Title *</label>
+                                <input class="form-input" placeholder="Full project title">
+                            </div>
+                            <div class="form-grid">
+                                <div>
+                                    <label class="form-label">Total Budget (VT)</label>
+                                    <input class="form-input" type="number" placeholder="0">
+                                </div>
+                                <div>
+                                    <label class="form-label">Timeline</label>
+                                    <input class="form-input" placeholder="2025 – 2028">
+                                </div>
+                            </div>
+                            <button class="btn btn-olive" style="width:100%;margin-top:10px">Save New Project</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">User Management</span>
+                        </div>
+                        <div class="card-body">
+                            <table class="tbl" style="margin-bottom:12px;font-size:10px">
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Role</th>
+                                    <th>Department</th>
+                                </tr>
+                                <tr>
+                                    <td>Director General</td>
+                                    <td><span class="badge b-gip">DG</span></td>
+                                    <td>MALFB HQ</td>
+                                </tr>
+                                <tr>
+                                    <td>PMU Coordinator</td>
+                                    <td><span class="badge b-ongoing">PMU</span></td>
+                                    <td>PMU</td>
+                                </tr>
+                                <tr>
+                                    <td>Director, DARD</td>
+                                    <td><span class="badge b-gip">Director</span></td>
+                                    <td>Agriculture</td>
+                                </tr>
+                            </table>
+                            <button class="btn btn-navy" style="font-size:11px;padding:5px 12px">➕ Add User</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="pm-app-footer">Developed by: InnovateHub Solutions Limited — MALFB Project Management Information System
+        — PMIS v1.0 — 2026</div>
+
+    <script src="js/project-management.js"></script>
+    <script src="js/project-management-reports.js"></script>
+</body>
+
+</html>

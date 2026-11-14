@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - MALFB</title>
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Login - MALFB">
+    <meta property="og:description" content="MALFB Integrated Information Management System">
+    <meta property="og:image" content="/images/vanuatu-coat-of-arms.png">
+    <meta property="og:type" content="website">
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0F2027 0%, #203A43 50%, #2C5364 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-wrapper {
+            width: 100%;
+            max-width: 460px;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-card {
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+        }
+
+        .login-banner {
+            background: linear-gradient(135deg, #1a3a52 0%, #0f2438 100%);
+            border-bottom: 4px solid #ffc107;
+            padding: 32px 36px 24px;
+            text-align: center;
+            color: #fff;
+        }
+
+        .login-banner .logos {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            margin-bottom: 12px;
+        }
+
+        .login-banner .logos img {
+            height: 56px;
+            object-fit: contain;
+            filter: brightness(0) invert(1);
+            opacity: 0.9;
+        }
+
+        .login-banner h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: #ffc107;
+            margin: 0;
+        }
+
+        .login-banner p {
+            font-size: 0.82rem;
+            opacity: 0.85;
+            margin: 4px 0 0;
+            letter-spacing: 0.5px;
+        }
+
+        .login-body {
+            padding: 32px 36px 28px;
+        }
+
+        .login-coa {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .login-coa img {
+            height: 150px;
+            width: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.10));
+        }
+
+        .login-body h5 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1a3a52;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .form-label {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #444;
+            margin-bottom: 5px;
+        }
+
+        .form-control {
+            border-radius: 10px;
+            border: 1.5px solid #d0dce8;
+            padding: 11px 14px;
+            font-size: 0.9rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-control:focus {
+            border-color: #1a3a52;
+            box-shadow: 0 0 0 3px rgba(26, 58, 82, 0.12);
+        }
+
+        .input-group .form-control {
+            border-right: none;
+        }
+
+        .input-group .btn-outline-secondary {
+            border-radius: 0 10px 10px 0;
+            border: 1.5px solid #d0dce8;
+            border-left: none;
+            color: #888;
+            background: #f8f9fa;
+        }
+
+        .input-group .btn-outline-secondary:hover {
+            background: #e9ecef;
+            color: #555;
+        }
+
+        .btn-login {
+            background: linear-gradient(135deg, #1a3a52, #2d5a7b);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            padding: 12px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            width: 100%;
+            transition: opacity 0.2s, transform 0.1s;
+        }
+
+        .btn-login:hover {
+            opacity: 0.92;
+            transform: translateY(-1px);
+        }
+
+        .btn-login:disabled {
+            opacity: 0.65;
+            transform: none;
+        }
+
+        .alert-danger {
+            border-radius: 10px;
+            font-size: 0.85rem;
+            padding: 10px 14px;
+            border: none;
+            background: #ffe4e4;
+            color: #a00;
+        }
+
+        .login-footer-links {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 0.78rem;
+            color: #888;
+        }
+
+        .login-footer-links a {
+            color: #2d5a7b;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .login-footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        .gov-badge {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.72rem;
+            color: rgba(255, 255, 255, 0.5);
+            letter-spacing: 0.5px;
+        }
+
+        /* ══════════════════════════════════════════════════════════════════════
+           MOBILE RESPONSIVE STYLES
+           ══════════════════════════════════════════════════════════════════════ */
+
+        @media (max-width: 768px) {
+            body {
+                padding: 12px;
+            }
+
+            .login-wrapper {
+                max-width: 100%;
+            }
+
+            .login-banner {
+                padding: 24px 20px 18px;
+            }
+
+            .login-banner .logos {
+                gap: 12px;
+                margin-bottom: 10px;
+            }
+
+            .login-banner .logos img {
+                height: 42px;
+            }
+
+            .login-banner h1 {
+                font-size: 1.5rem;
+                letter-spacing: 2px;
+            }
+
+            .login-banner p {
+                font-size: 0.75rem;
+            }
+
+            .login-form {
+                padding: 28px 20px;
+            }
+
+            .form-label {
+                font-size: 0.82rem;
+            }
+
+            .form-control {
+                padding: 11px 14px;
+                font-size: 0.9rem;
+            }
+
+            .btn-login {
+                padding: 13px;
+                font-size: 0.9rem;
+            }
+
+            .login-footer {
+                padding: 16px 20px;
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+
+            .login-footer-links {
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 8px;
+            }
+
+            .login-banner {
+                padding: 20px 16px 16px;
+            }
+
+            .login-banner .logos {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .login-banner .logos img {
+                height: 36px;
+            }
+
+            .login-banner h1 {
+                font-size: 1.3rem;
+                letter-spacing: 1.5px;
+            }
+
+            .login-banner p {
+                font-size: 0.7rem;
+            }
+
+            .login-form {
+                padding: 24px 16px;
+            }
+
+            .form-label {
+                font-size: 0.78rem;
+            }
+
+            .form-control {
+                padding: 10px 12px;
+                font-size: 0.85rem;
+            }
+
+            .btn-login {
+                padding: 12px;
+                font-size: 0.85rem;
+            }
+
+            .login-footer {
+                padding: 14px 16px;
+                font-size: 0.7rem;
+            }
+
+            .gov-badge {
+                font-size: 0.68rem;
+                margin-top: 16px;
+            }
+        }
+
+        /* Touch device optimizations */
+        @media (hover: none) and (pointer: coarse) {
+            .form-control {
+                font-size: 16px;
+                /* Prevents zoom on iOS */
+            }
+
+            .btn-login:active {
+                transform: scale(0.98);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-wrapper">
+        <div class="login-card">
+
+            <!-- Banner -->
+            <div class="login-banner">
+                <h1>MALFB</h1>
+                <p>Integrated Information Management System</p>
+            </div>
+
+            <!-- Form Body -->
+            <div class="login-body">
+                <div class="login-coa">
+                    <img src="images/vanuatu-coat-of-arms.png" alt="Vanuatu Coat of Arms">
+                </div>
+                <h5><i class="bi bi-person-circle me-2"></i>Sign in to your account</h5>
+
+                <!-- Error Alert -->
+                <div id="errorAlert" class="alert alert-danger d-none mb-3" role="alert">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                    <span id="errorText">Invalid credentials.</span>
+                </div>
+
+                <form id="loginForm" novalidate>
+                    <!-- Email -->
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email Address</label>
+                        <input type="email" id="email" name="email" class="form-control" placeholder="you@malfb.gov.vu"
+                            autocomplete="username" required>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <div class="input-group">
+                            <input type="password" id="password" name="password" class="form-control"
+                                placeholder="Enter your password" autocomplete="current-password" required>
+                            <button type="button" class="btn btn-outline-secondary" id="togglePwd"
+                                aria-label="Toggle password visibility">
+                                <i class="bi bi-eye" id="togglePwdIcon"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Remember me -->
+                    <div class="mb-4 d-flex align-items-center gap-2">
+                        <input type="checkbox" id="remember" class="form-check-input m-0">
+                        <label for="remember" class="form-check-label" style="font-size:0.83rem;color:#555;">
+                            Remember my email
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn-login" id="loginBtn">
+                        <i class="bi bi-box-arrow-in-right me-2"></i>Login
+                    </button>
+                </form>
+
+                <div class="login-footer-links">
+                    Government of Vanuatu &mdash; Authorised users only
+                </div>
+            </div>
+        </div>
+
+        <div class="gov-badge">
+            &copy; 2026 MALFB &mdash; Republic of Vanuatu
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/routes.js"></script>
+    <script src="js/credentials.js"></script>
+    <script src="js/login.js"></script>
+</body>
+
+</html>

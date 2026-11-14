@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navigation Test - MALFB</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+
+        h1 {
+            color: #1C3A4E;
+        }
+
+        .section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .test-item {
+            padding: 15px;
+            background: #f8f9fa;
+            border-left: 4px solid #2E5A6F;
+            border-radius: 4px;
+        }
+
+        .test-item h3 {
+            margin: 0 0 10px 0;
+            color: #1C3A4E;
+            font-size: 16px;
+        }
+
+        .test-item p {
+            margin: 5px 0;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .test-item code {
+            background: #e9ecef;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 12px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .status.public {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status.protected {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        button {
+            background: #2E5A6F;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        button:hover {
+            background: #1C3A4E;
+        }
+
+        .session-info {
+            background: #e7f3ff;
+            border: 1px solid #b3d7ff;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+
+        .link-test {
+            display: inline-block;
+            margin: 5px;
+            padding: 8px 15px;
+            background: #e9ecef;
+            border-radius: 4px;
+            text-decoration: none;
+            color: #1C3A4E;
+            font-size: 14px;
+        }
+
+        .link-test:hover {
+            background: #dee2e6;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🧪 MALFB Navigation & Routing Test Suite</h1>
+
+    <!-- Session Status -->
+    <div class="section">
+        <h2>Session Status</h2>
+        <div class="session-info" id="sessionInfo">
+            <p><strong>Loading session information...</strong></p>
+        </div>
+        <button onclick="clearSession()">Clear Session</button>
+        <button onclick="simulateLogin()">Simulate Login</button>
+        <button onclick="location.reload()">Refresh Page</button>
+    </div>
+
+    <!-- Public Routes -->
+    <div class="section">
+        <h2>Public Routes (No Auth Required)</h2>
+        <div class="test-grid" id="publicRoutes"></div>
+    </div>
+
+    <!-- Protected Module Routes -->
+    <div class="section">
+        <h2>Protected Module Routes (Auth Required)</h2>
+        <div class="test-grid" id="protectedRoutes"></div>
+    </div>
+
+    <!-- Navigation Flow Test -->
+    <div class="section">
+        <h2>Navigation Flow Test</h2>
+        <p>Test the complete user journey:</p>
+        <div style="margin: 20px 0;">
+            <a href="/" class="link-test">1. Home Page →</a>
+            <a href="/departments.html" class="link-test">2. Select Department →</a>
+            <a href="/login.html" class="link-test">3. Login →</a>
+            <a href="/project-management.html" class="link-test">4. Module (Protected)</a>
+        </div>
+        <button onclick="testFullFlow()">Run Full Flow Test</button>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="section">
+        <h2>Development Quick Links</h2>
+        <div>
+            <a href="/" class="link-test">🏠 Home</a>
+            <a href="/departments.html" class="link-test">🏛️ Departments</a>
+            <a href="/login.html" class="link-test">🔐 Login</a>
+        </div>
+    </div>
+
+    <script src="js/routes.js"></script>
+    <script>
+        // Display session info
+        function updateSessionInfo() {
+            const userEmail = sessionStorage.getItem('userEmail');
+            const userDepartment = sessionStorage.getItem('userDepartment');
+            const selectedModule = sessionStorage.getItem('selectedModule');
+            const loginTime = sessionStorage.getItem('loginTime');
+
+            const isAuth = !!(userEmail && userDepartment);
+
+            const html = `
+                <p><strong>Authenticated:</strong> ${isAuth ? '✅ Yes' : '❌ No'}</p>
+                ${userEmail ? `<p><strong>Email:</strong> ${userEmail}</p>` : ''}
+                ${userDepartment ? `<p><strong>Department:</strong> ${userDepartment}</p>` : ''}
+                ${selectedModule ? `<p><strong>Selected Module:</strong> ${selectedModule}</p>` : ''}
+                ${loginTime ? `<p><strong>Login Time:</strong> ${new Date(loginTime).toLocaleString()}</p>` : ''}
+                ${!isAuth ? '<p style="color: #856404;">⚠️ You are not logged in. Protected routes will redirect to home.</p>' : ''}
+            `;
+
+            document.getElementById('sessionInfo').innerHTML = html;
+        }
+
+        // Display public routes
+        function displayPublicRoutes() {
+            const publicRoutes = [
+                MALFB_ROUTES.HOME,
+                MALFB_ROUTES.DEPARTMENTS,
+                MALFB_ROUTES.LOGIN
+            ];
+
+            const html = publicRoutes.map(route => `
+                <div class="test-item">
+                    <h3>${route.icon} ${route.display}</h3>
+                    <p><code>${route.path}</code></p>
+                    <p>Name: ${route.name}</p>
+                    <span class="status public">PUBLIC</span>
+                    <div style="margin-top: 10px;">
+                        <a href="${route.path}" style="color: #2E5A6F;">Visit →</a>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('publicRoutes').innerHTML = html;
+        }
+
+        // Display protected routes
+        function displayProtectedRoutes() {
+            const modules = getAllModules();
+
+            const html = modules.map(module => `
+                <div class="test-item">
+                    <h3>${module.icon} ${module.display}</h3>
+                    <p><code>${module.path}</code></p>
+                    <p>Department: ${module.department}</p>
+                    <span class="status protected">PROTECTED</span>
+                    <div style="margin-top: 10px;">
+                        <a href="${module.path}" style="color: #2E5A6F;">Visit →</a>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('protectedRoutes').innerHTML = html;
+        }
+
+        // Clear session
+        function clearSession() {
+            sessionStorage.clear();
+            alert('Session cleared! Refresh to see changes.');
+            updateSessionInfo();
+        }
+
+        // Simulate login
+        function simulateLogin() {
+            sessionStorage.setItem('userEmail', 'test@malfb.com');
+            sessionStorage.setItem('userDepartment', 'Department of Agriculture');
+            sessionStorage.setItem('selectedModule', 'Project Management');
+            sessionStorage.setItem('loginTime', new Date().toISOString());
+            alert('Login simulated! You can now access protected routes.');
+            updateSessionInfo();
+        }
+
+        // Test full flow
+        function testFullFlow() {
+            alert('Starting navigation flow test...\\n\\n1. Clearing session\\n2. Will redirect to home page');
+            sessionStorage.clear();
+            setTimeout(() => {
+                window.location.href = '/';
+            }, 1000);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function () {
+            updateSessionInfo();
+            displayPublicRoutes();
+            displayProtectedRoutes();
+        });
+    </script>
+
+</body>
+
+</html>

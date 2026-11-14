@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MALFB - Integrated Information Management System</title>
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="MALFB - Integrated Information Management System">
+    <meta property="og:description" content="Ministry of Agriculture, Livestock, Forestry &amp; Biosecurity">
+    <meta property="og:image" content="/images/vanuatu-coat-of-arms.png">
+    <meta property="og:type" content="website">
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(160deg, #0b1f2e 0%, #1a3a52 55%, #0f2a3d 100%);
+            min-height: 100vh;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* ── Animated background dots ── */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                radial-gradient(circle at 20% 20%, rgba(255, 193, 7, 0.06) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(44, 83, 100, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(26, 58, 82, 0.3) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .landing-wrap {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ── Top bar ── */
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .top-bar-brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: transparent;
+        }
+
+        .top-bar-brand img {
+            height: 55px;
+            width: auto;
+            object-fit: contain;
+            opacity: 1;
+            background: transparent;
+            border-radius: 0;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+            /* Remove circular background by clipping to inner content */
+            clip-path: circle(40% at 50% 50%);
+            transform: scale(1.6);
+        }
+
+        .top-bar-brand-text h2 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            color: #ffc107;
+            line-height: 1.15;
+        }
+
+        .top-bar-brand-text p {
+            font-size: 0.65rem;
+            color: #ffffff;
+            letter-spacing: 0.2px;
+        }
+
+        .gov-flag {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.72rem;
+            color: rgba(255, 255, 255, 0.5);
+            letter-spacing: 0.3px;
+        }
+
+        .gov-flag img {
+            height: 55px;
+            object-fit: contain;
+            opacity: 0.5;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+            transform: scale(1.6);
+        }
+
+        /* ── Hero section ── */
+        .hero {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 60px 24px 40px;
+            gap: 0;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 193, 7, 0.12);
+            border: 1px solid rgba(255, 193, 7, 0.35);
+            color: #ffc107;
+            border-radius: 50px;
+            padding: 6px 18px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 28px;
+            animation: fadeInUp 0.5s ease both;
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .hero-badge:hover {
+            background: rgba(255, 193, 7, 0.18);
+            border-color: rgba(255, 193, 7, 0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 193, 7, 0.3);
+        }
+
+        .hero-title {
+            font-size: clamp(2.4rem, 6vw, 4rem);
+            font-weight: 800;
+            line-height: 1.12;
+            letter-spacing: -0.5px;
+            margin-bottom: 10px;
+            animation: fadeInUp 0.6s ease 0.1s both, zoomPulse 4s ease-in-out infinite 1s;
+            transform-origin: center;
+        }
+
+        @keyframes zoomPulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .hero-title span {
+            color: #ffc107;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(0.95rem, 2vw, 1.15rem);
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 560px;
+            line-height: 1.7;
+            margin-bottom: 44px;
+            animation: fadeInUp 0.6s ease 0.2s both;
+        }
+
+        /* ── Access Button ── */
+        .btn-access {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: #ffc107;
+            color: #0f2438;
+            border: none;
+            border-radius: 50px;
+            padding: 16px 44px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 32px rgba(255, 193, 7, 0.35);
+            animation: fadeInUp 0.6s ease 0.3s both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-access::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn-access:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-access:hover {
+            background: #e6ac00;
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 16px 50px rgba(255, 193, 7, 0.5);
+            color: #0f2438;
+        }
+
+        .btn-access:active {
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        .btn-access .btn-arrow {
+            width: 30px;
+            height: 30px;
+            background: rgba(15, 36, 56, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-access:hover .btn-arrow {
+            transform: translateX(6px) rotate(45deg);
+            background: rgba(15, 36, 56, 0.25);
+        }
+
+        .hero-note {
+            margin-top: 18px;
+            font-size: 0.72rem;
+            color: rgba(255, 255, 255, 0.35);
+            animation: fadeInUp 0.6s ease 0.4s both;
+        }
+
+        /* ── Modules grid ── */
+        .modules-strip {
+            padding: 40px 40px 20px;
+            animation: fadeInUp 0.7s ease 0.45s both;
+        }
+
+        .modules-strip-label {
+            text-align: center;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.35);
+            margin-bottom: 20px;
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .module-chip {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.75);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: default;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .module-chip::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 193, 7, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .module-chip:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 193, 7, 0.4);
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .module-chip:hover::before {
+            left: 100%;
+        }
+
+        .module-chip-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .module-chip:hover .module-chip-icon {
+            transform: rotate(10deg) scale(1.2);
+        }
+
+        /* ── Footer ── */
+        .landing-footer {
+            padding: 20px 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* ── Animations ── */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 600px) {
+            .top-bar {
+                padding: 14px 20px;
+            }
+
+            .hero {
+                padding: 40px 18px 30px;
+            }
+
+            .modules-strip {
+                padding: 24px 18px 12px;
+            }
+
+            .landing-footer {
+                padding: 16px 20px;
+            }
+
+            .gov-flag span {
+                display: none;
+            }
+
+            .modules-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="landing-wrap">
+
+        <!-- ── Top Bar ─────────────────────────────────────────────────────────── -->
+        <header class="top-bar">
+            <div class="top-bar-brand">
+                <img src="images/malfb_logo_transparent_clean.png" alt="MALFB Logo" onerror="this.style.display='none'">
+                <div class="top-bar-brand-text">
+                    <h2>MALFB</h2>
+                    <p>Ministry of Agriculture, Livestock, Forestry & Biosecurity</p>
+                </div>
+            </div>
+            <div class="gov-flag">
+                <img src="images/vanuatu-coat-of-arms.png" alt="Vanuatu Coat of Arms"
+                    onerror="this.style.display='none'">
+            </div>
+        </header>
+
+        <!-- ── Hero ────────────────────────────────────────────────────────────── -->
+        <main class="hero">
+            <div class="hero-badge">
+                <i class="bi bi-shield-lock-fill"></i>
+                Secure Government Portal
+            </div>
+
+            <h1 class="hero-title">
+                Integrated Information<br>
+                <span>Management System</span>
+            </h1>
+
+            <p class="hero-subtitle">
+                A unified digital platform for Agriculture, Livestock,
+                Forestry &amp; Biosecurity — empowering every department
+                with the tools they need, secured by role-based access.
+            </p>
+
+            <a href="login.html" class="btn-access" id="accessBtn">
+                <i class="bi bi-box-arrow-in-right" style="font-size:1.1rem;"></i>
+                Access the System
+                <span class="btn-arrow"><i class="bi bi-arrow-right"></i></span>
+            </a>
+
+            <p class="hero-note">
+                <i class="bi bi-lock-fill me-1"></i>
+                Your access is determined by your assigned role and department
+            </p>
+        </main>
+
+        <!-- ── Modules Strip ───────────────────────────────────────────────────── -->
+        <section class="modules-strip">
+            <div class="modules-strip-label">Available Modules</div>
+            <div class="modules-grid">
+                <div class="module-chip">
+                    <div class="module-chip-icon" style="background:rgba(33,150,243,0.15);color:#64b5f6;">
+                        <i class="bi bi-bar-chart-fill"></i>
+                    </div>
+                    Project Management
+                </div>
+                <div class="module-chip">
+                    <div class="module-chip-icon" style="background:rgba(76,175,80,0.15);color:#81c784;">
+                        <i class="bi bi-cart-fill"></i>
+                    </div>
+                    Procurement
+                </div>
+                <div class="module-chip">
+                    <div class="module-chip-icon" style="background:rgba(255,152,0,0.15);color:#ffb74d;">
+                        <i class="bi bi-clipboard2-data-fill"></i>
+                    </div>
+                    NFI Management
+                </div>
+                <div class="module-chip">
+                    <div class="module-chip-icon" style="background:rgba(156,39,176,0.15);color:#ce93d8;">
+                        <i class="bi bi-graph-up-arrow"></i>
+                    </div>
+                    Annual Business Plan
+                </div>
+                <div class="module-chip">
+                    <div class="module-chip-icon" style="background:rgba(233,30,99,0.15);color:#f48fb1;">
+                        <i class="bi bi-check2-square"></i>
+                    </div>
+                    Executive Todo
+                </div>
+                <div class="module-chip" title="Farm-to-Public Institution Food Supply Tracking System">
+                    <div class="module-chip-icon" style="background:rgba(0,188,212,0.15);color:#80deea;">
+                        <i class="bi bi-briefcase-fill"></i>
+                    </div>
+                    FPIFSTS
+                </div>
+                <div class="module-chip" title="Trade Information Management System">
+                    <div class="module-chip-icon" style="background:rgba(22,160,133,0.15);color:#1abc9c;">
+                        <i class="bi bi-globe2"></i>
+                    </div>
+                    Trade IMS
+                </div>
+            </div>
+        </section>
+
+        <!-- ── Footer ──────────────────────────────────────────────────────────── -->
+        <footer class="landing-footer">
+            <span>&copy; 2026 Ministry of Agriculture, Livestock, Forestry &amp; Biosecurity &mdash; Republic of
+                Vanuatu</span>
+            <span>MALFB IIMS &middot; v2.0</span>
+        </footer>
+
+    </div>
+
+    <!-- Bootstrap JS (for any future components) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+
+    <script>
+        // If user is already logged in, skip landing and go straight to dashboard
+        if (sessionStorage.getItem('userEmail') && sessionStorage.getItem('loginTime')) {
+            window.location.replace('dashboard.html');
+        }
+    </script>
+
+</body>
+
+</html>
