@@ -4,6 +4,18 @@
  */
 
 document.addEventListener('DOMContentLoaded', function () {
+    const deniedModule = new URLSearchParams(window.location.search).get('denied');
+    if (deniedModule) {
+        const notice = document.createElement('div');
+        notice.setAttribute('role', 'alert');
+        notice.style.cssText = 'margin:16px auto 0;max-width:1100px;padding:12px 16px;background:#fff4e5;border:1px solid #f0c36d;border-radius:10px;color:#7a4b00;font-size:0.9rem;';
+        notice.textContent = 'Your account does not have access to ' + deniedModule + '.';
+        const wrap = document.querySelector('.page-body') || document.body;
+        wrap.insertBefore(notice, wrap.firstElementChild);
+        const cleanUrl = window.location.pathname;
+        window.history.replaceState({}, '', cleanUrl);
+    }
+
     const userName = sessionStorage.getItem('userName') || 'User';
     const userRole = sessionStorage.getItem('userRole') || '';
     const userDept = sessionStorage.getItem('userDepartment') || '';
@@ -52,11 +64,6 @@ document.addEventListener('DOMContentLoaded', function () {
         const dt = new Date(loginTimeRaw);
         document.getElementById('loginTimeDisplay').textContent =
             'Logged in ' + dt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-    }
-
-    // ── Show admin bar for System Admin ─────────────────────────────────────
-    if (userRole === 'System Administrator') {
-        document.getElementById('adminBar').classList.remove('d-none');
     }
 
     // ── Show view-only bar for Minister ──────────────────────────────────────

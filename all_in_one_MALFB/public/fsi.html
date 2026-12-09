@@ -2,182 +2,1109 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FSI - Financial Strategic Intelligence</title>
-    <link rel="stylesheet" href="css/style.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-
-        .container {
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            max-width: 800px;
-            width: 100%;
-            padding: 60px 40px;
-            text-align: center;
-        }
-
-        .icon {
-            font-size: 80px;
-            margin-bottom: 20px;
-        }
-
-        h1 {
-            color: #2d3748;
-            font-size: 2.5rem;
-            margin-bottom: 15px;
-            font-weight: 700;
-        }
-
-        .subtitle {
-            color: #667eea;
-            font-size: 1.3rem;
-            margin-bottom: 30px;
-            font-weight: 600;
-        }
-
-        p {
-            color: #718096;
-            font-size: 1.1rem;
-            line-height: 1.8;
-            margin-bottom: 40px;
-        }
-
-        .buttons {
-            display: flex;
-            gap: 15px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            padding: 15px 35px;
-            border: none;
-            border-radius: 50px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            display: inline-block;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
-        }
-
-        .btn-secondary {
-            background: #e2e8f0;
-            color: #2d3748;
-        }
-
-        .btn-secondary:hover {
-            background: #cbd5e0;
-            transform: translateY(-2px);
-        }
-
-        .features {
-            margin-top: 50px;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-            text-align: left;
-        }
-
-        .feature {
-            padding: 20px;
-            background: #f7fafc;
-            border-radius: 10px;
-            border-left: 4px solid #667eea;
-        }
-
-        .feature-icon {
-            font-size: 24px;
-            margin-bottom: 10px;
-        }
-
-        .feature h3 {
-            color: #2d3748;
-            font-size: 1rem;
-            margin-bottom: 8px;
-        }
-
-        .feature p {
-            color: #718096;
-            font-size: 0.9rem;
-            margin-bottom: 0;
-            line-height: 1.5;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FPIFSTS — Farm-to-Public Institution Food Supply</title>
+  <link rel="stylesheet" href="css/fpifsts.css">
 </head>
 
-<body>
-    <div class="container">
-        <div class="icon">💼</div>
-        <h1>Financial Strategic Intelligence</h1>
-        <div class="subtitle">MALFB FSI Module</div>
-        <p>
-            The Financial Strategic Intelligence module provides comprehensive financial analytics,
-            budget tracking, and strategic financial planning tools for MALFB operations.
-        </p>
+<body class="fpi-body">
+  <script src="js/auth-guard.js"></script>
+  <script src="js/routes.js"></script>
+  <script src="js/sub-router.js"></script>
+  <script src="js/navigation.js"></script>
 
-        <div class="buttons">
-            <a href="index.html" class="btn btn-primary">🏠 Return to Home</a>
-            <a href="annual-business-plan.html" class="btn btn-secondary">📊 View Business Plan</a>
-            <a href="project-management.html" class="btn btn-secondary">📈 Projects</a>
+  <div class="fpi-app">
+    <aside class="fpi-sidebar">
+      <div class="fpi-sb-head">
+        <div class="fpi-sb-brand">MALFB · Vanuatu</div>
+        <div class="fpi-sb-title">Farm-to-Public Institution Food Supply Tracking System</div>
+        <div class="fpi-sb-sub">FPIFSTS v1.0 · Finance &amp; institutions</div>
+      </div>
+
+      <nav class="fpi-sb-nav" aria-label="FPIFSTS navigation">
+        <div class="fpi-nav-sec">Overview</div>
+        <button type="button" class="fpi-nav-item active" data-route="national-dashboard">
+          <span>📊</span> National Dashboard
+        </button>
+        <a class="fpi-nav-item" href="field.html">📱 Field app</a>
+
+        <div class="fpi-nav-sec">Institutions</div>
+        <button type="button" class="fpi-nav-item" data-route="institutions">
+          <span>🏛️</span> Institutions <span class="fpi-nav-badge">85</span>
+        </button>
+        <button type="button" class="fpi-nav-item" data-route="farmers-suppliers">
+          <span>🌾</span> Farmers &amp; Suppliers <span class="fpi-nav-badge" id="fpi-nav-farmers">142</span>
+        </button>
+
+        <div class="fpi-nav-sec">Food tracking</div>
+        <button type="button" class="fpi-nav-item" data-route="record-purchase">
+          <span>🛒</span> Record Food Purchase
+        </button>
+        <button type="button" class="fpi-nav-item" data-route="purchase-history">
+          <span>📜</span> Purchase History
+        </button>
+        <button type="button" class="fpi-nav-item" data-route="market-prices">
+          <span>💹</span> Market Price Monitor
+        </button>
+
+        <div class="fpi-nav-sec">Nutrition &amp; analytics</div>
+        <button type="button" class="fpi-nav-item" data-route="nutrition-monitoring">
+          <span>🥗</span> Nutrition Monitoring
+        </button>
+        <button type="button" class="fpi-nav-item" data-route="supply-forecasting">
+          <span>📈</span> Supply Forecasting
+        </button>
+        <button type="button" class="fpi-nav-item" data-route="local-sourcing">
+          <span>🧭</span> Local Sourcing Tracker
+        </button>
+
+        <div class="fpi-nav-sec">Reports</div>
+        <button type="button" class="fpi-nav-item" data-route="reports-export">
+          <span>📤</span> Reports &amp; Export
+        </button>
+        <button type="button" class="fpi-nav-item" data-route="farmer-registration">
+          <span>📝</span> Farmer Registration
+        </button>
+
+        <div class="fpi-nav-sec">Settings</div>
+        <button type="button" class="fpi-nav-item" data-route="settings">
+          <span>⚙️</span> Settings
+        </button>
+      </nav>
+
+      <div class="fpi-sb-foot">
+        Developed by InnovatelHub Solutions Limited · MALFB FPIFSTS v1.0
+      </div>
+    </aside>
+
+    <div class="fpi-main">
+      <header class="fpi-topbar">
+        <div class="fpi-topbar-left">
+          <span class="fpi-topbar-logo">MALFB — Farm-to-Public Institution Food Supply System</span>
+          <span id="fpi-page-title" class="fpi-context-title">National Dashboard</span>
+          <button type="button" class="fpi-link-home" data-view-allow="true" onclick="goHome()">Home</button>
+        </div>
+        <div class="fpi-topbar-right">
+          <span class="fpi-ver">FPIFSTS v1.0</span>
+          <div class="fpi-user-pill">
+            <span class="avatar" aria-hidden="true">👤</span>
+            <span><span id="fpi-user-name">Officer</span><br><small id="fpi-user-role">Institution Officer</small></span>
+          </div>
+          <button type="button" class="fpi-btn fpi-btn-mod btn-logout" data-view-allow="true"
+            onclick="window.location.href='dashboard.html'">All modules</button>
+          <button type="button" class="fpi-btn fpi-btn-out btn-logout" onclick="logout()">Logout</button>
+        </div>
+      </header>
+
+      <div class="fpi-content">
+        <!-- National Dashboard -->
+        <div class="fpi-page active" id="view-national-dashboard">
+          <div class="fpi-dash">
+          <form id="fpi-dash-filters" class="fpi-filters fpi-dash-top" aria-label="Dashboard filters">
+            <label>Reporting month
+              <select id="fpi-dash-month"></select>
+            </label>
+            <label>Province
+              <select id="fpi-dash-province"></select>
+            </label>
+            <label>Island
+              <select id="fpi-dash-island"></select>
+            </label>
+            <label>Institution type
+              <select id="fpi-dash-type"></select>
+            </label>
+            <div class="fpi-dash-meta">
+              <span class="fpi-demo-pill">Demo data</span>
+              <span>Last updated <time id="fpi-dash-updated" datetime="2026-03-31">31 Mar 2026</time></span>
+              <span>Last synced <time id="fpi-dash-synced">No field sync yet</time></span>
+            </div>
+            <button type="button" class="fpi-btn-primary fpi-btn-navy" id="fpi-dash-export">Export this view</button>
+          </form>
+          <p id="fpi-dash-scope" class="fpi-dash-scope fpi-panel-note">March 2026 · All provinces · All islands · All institution types. This view is incomplete: 8 institutions have not submitted a report.</p>
+          <p id="fpi-field-sync" class="fpi-dash-scope fpi-panel-note">No field entries synced yet. A phone delivery appears here after sync, with quantity received and quantity outstanding kept apart.</p>
+
+          <div class="fpi-summary">
+            <button type="button" class="fpi-metric fpi-metric-btn" id="fpi-card-reporting" data-view-allow="true">
+              <div class="v" id="fpi-dash-reporting">77 of 85</div>
+              <div class="l">Reporting institutions / expected</div>
+              <div class="sub" id="fpi-dash-reporting-sub">71 with food received · 6 reported zero · 8 have not submitted</div>
+            </button>
+            <button type="button" class="fpi-metric fpi-metric-btn" id="fpi-card-received" data-view-allow="true">
+              <div class="v" id="fpi-dash-received">27,000 kg</div>
+              <div class="l">Food received</div>
+              <div class="sub" id="fpi-dash-received-sub">12,450 + 8,300 + 6,200 + 50 kg</div>
+            </button>
+            <button type="button" class="fpi-metric fpi-metric-btn" id="fpi-card-spend" data-view-allow="true">
+              <div class="v" id="fpi-dash-spend">VT 18.4M</div>
+              <div class="l">Total spend</div>
+              <div class="sub" id="fpi-dash-spend-sub">VT 15.1M to Vanuatu suppliers · VT 3.2M awaiting payment</div>
+            </button>
+            <button type="button" class="fpi-metric fpi-metric-btn" id="fpi-card-sourcing" data-view-allow="true">
+              <div class="v" id="fpi-dash-rate">82%</div>
+              <div class="l">Local sourcing vs target</div>
+              <div class="sub" id="fpi-dash-rate-sub">3 percentage points below the 85% target</div>
+            </button>
+            <button type="button" class="fpi-metric fpi-metric-btn" id="fpi-card-alerts" data-view-allow="true">
+              <div class="v" id="fpi-dash-alerts">7</div>
+              <div class="l">Open alerts</div>
+              <div class="sub" id="fpi-dash-alerts-sub">Food-group flags. Click to open each record.</div>
+            </button>
+          </div>
+
+          <section class="fpi-panel fpi-dash-issues" id="fpi-action-issues">
+            <h3>Issues requiring action</h3>
+            <p class="fpi-panel-note">The seven food-group alerts are listed first. Each row shows the institution, issue, responsible officer, due date and status. Overdue reports and late deliveries follow. Click a row to open the record.</p>
+            <div id="fpi-issue-list" class="fpi-issue-list">
+              <button type="button" class="fpi-issue"><span class="fpi-issue-inst">Port Vila Correctional Centre</span><span>0.28 kg of protein foods received per person, below the 0.5 kg target.</span><span>Sgt. Peter Kai</span><span>17 Mar 2026</span><span class="fpi-status fpi-status-risk">Open</span></button>
+              <button type="button" class="fpi-issue"><span class="fpi-issue-inst">Vila Central Hospital</span><span>0.41 kg of protein foods received per person, below the 0.5 kg target.</span><span>Dr. Helen Bule</span><span>15 Mar 2026</span><span class="fpi-status fpi-status-risk">Open</span></button>
+              <button type="button" class="fpi-issue"><span class="fpi-issue-inst">Luganville Secondary School</span><span>0.44 kg of protein foods received per person, below the 0.5 kg target.</span><span>Thomas Bani</span><span>18 Mar 2026</span><span class="fpi-status fpi-status-risk">Open</span></button>
+              <button type="button" class="fpi-issue"><span class="fpi-issue-inst">Lenakel Hospital</span><span>Vegetable receipts cover fewer food types than the diversity target.</span><span>Susan Kalsakau</span><span>19 Mar 2026</span><span class="fpi-status fpi-status-risk">Open</span></button>
+              <button type="button" class="fpi-issue"><span class="fpi-issue-inst">Port Vila Correctional Centre</span><span>Vegetable weight received per person is below the comparison institutions this month.</span><span>Sgt. Peter Kai</span><span>25 Mar 2026</span><span class="fpi-status fpi-status-risk">Open</span></button>
+              <button type="button" class="fpi-issue"><span class="fpi-issue-inst">Luganville Secondary School</span><span>Fruit weight received is below this institution’s monthly target.</span><span>Thomas Bani</span><span>21 Mar 2026</span><span class="fpi-status fpi-status-risk">Open</span></button>
+              <button type="button" class="fpi-issue"><span class="fpi-issue-inst">Lenakel Hospital</span><span>Fruit weight received per person is below the monthly target.</span><span>Susan Kalsakau</span><span>28 Mar 2026</span><span class="fpi-status fpi-status-risk">Open</span></button>
+            </div>
+          </section>
+
+          <div class="fpi-row-2 fpi-dash-charts">
+            <section class="fpi-panel">
+              <h3>Local sourcing trend</h3>
+              <div id="fpi-trend"></div>
+              <p class="fpi-panel-note" id="fpi-trend-note">A red point means reports are still coming in.</p>
+            </section>
+            <section class="fpi-panel">
+              <h3>Provincial comparison</h3>
+              <p class="fpi-panel-note">Reported includes a zero-receipt report. A red bar means missing reports or local sourcing below the target.</p>
+              <div id="fpi-province-chart"></div>
+            </section>
+          </div>
+
+          <section class="fpi-panel fpi-dash-foods">
+            <h3>Top purchased foods</h3>
+            <p class="fpi-panel-note" id="fpi-food-note">Weight received. These items sit inside the food-received total.</p>
+            <div id="fpi-item-chart"></div>
+          </section>
+          </div>
+
+          <div class="fpi-actions">
+            <button type="button" class="fpi-action a1" data-route="record-purchase" data-view-allow="true">Record Food Purchase</button>
+            <button type="button" class="fpi-action a2" data-route="farmer-registration" data-view-allow="true">Register New Farmer</button>
+            <button type="button" class="fpi-action a3" data-route="nutrition-monitoring" data-view-allow="true">View purchase indicators</button>
+            <button type="button" class="fpi-action a4" data-route="supply-forecasting" data-view-allow="true">Run Demand Forecast</button>
+          </div>
+
+          <div class="fpi-footer">
+            InnovatelHub Solutions Limited · MALFB Farm-to-Public Institution Food Supply Tracking System (FPIFSTS) ·
+            v1.0 · 2026
+          </div>
         </div>
 
-        <div class="features">
-            <div class="feature">
-                <div class="feature-icon">📊</div>
-                <h3>Budget Analytics</h3>
-                <p>Real-time budget utilization and variance analysis</p>
+        <!-- Other routes: title element duplicated via JS fpi-page-title only on national; others use h2 inside -->
+        <div class="fpi-page" id="view-institutions" hidden>
+          <div class="fpi-mod-head">
+            <h2><span aria-hidden="true">🏛️</span> Public Institution Register</h2>
+            <p>85 connected public institutions — schools, hospitals, correctional, boarding, and disaster relief programs.</p>
+          </div>
+          <div class="fpi-kpi-row fpi-kpi-5" id="fpi-inst-kpis">
+            <div class="fpi-kpi fpi-kpi-teal"><div class="fpi-kpi-val">60</div><div class="fpi-kpi-lbl">Schools</div><div class="fpi-kpi-sub">All provinces</div></div>
+            <div class="fpi-kpi fpi-kpi-red"><div class="fpi-kpi-val">15</div><div class="fpi-kpi-lbl">Hospitals &amp; health</div><div class="fpi-kpi-sub">National &amp; provincial</div></div>
+            <div class="fpi-kpi fpi-kpi-purple"><div class="fpi-kpi-val">10</div><div class="fpi-kpi-lbl">Correctional</div><div class="fpi-kpi-sub">All correction centres</div></div>
+            <div class="fpi-kpi fpi-kpi-gold"><div class="fpi-kpi-val">8</div><div class="fpi-kpi-lbl">Boarding facilities</div><div class="fpi-kpi-sub">Gov. boarding</div></div>
+            <div class="fpi-kpi fpi-kpi-navy"><div class="fpi-kpi-val">2</div><div class="fpi-kpi-lbl">Disaster relief</div><div class="fpi-kpi-sub">Active programs</div></div>
+          </div>
+          <div class="fpi-toolbar fpi-toolbar-wrap">
+            <div class="fpi-toolbar-grow">
+              <label class="fpi-sr-only" for="fpi-inst-search">Search institutions</label>
+              <input type="search" id="fpi-inst-search" class="fpi-input-search" placeholder="🔍 Search institutions…" autocomplete="off">
             </div>
-            <div class="feature">
-                <div class="feature-icon">💰</div>
-                <h3>Financial Planning</h3>
-                <p>Strategic financial planning and forecasting tools</p>
+            <select id="fpi-inst-filter-type" class="fpi-select" aria-label="Filter by type">
+              <option value="">All types</option>
+              <option value="school">School</option>
+              <option value="hospital">Hospital</option>
+              <option value="correctional">Correctional</option>
+              <option value="boarding">Boarding</option>
+            </select>
+            <select id="fpi-inst-filter-province" class="fpi-select" aria-label="Filter by province">
+              <option value="">All provinces</option>
+              <option value="shefa">Shefa</option>
+              <option value="sanma">Sanma</option>
+              <option value="tafea">Tafea</option>
+              <option value="malampa">Malampa</option>
+            </select>
+            <button type="button" id="fpi-inst-add" class="fpi-btn-primary fpi-btn-green" data-view-allow="true">+ Add institution</button>
+          </div>
+          <form id="fpi-inst-form" class="fpi-inline-form" hidden>
+            <h3>Add institution</h3>
+            <div class="fpi-form-grid">
+              <label>Institution name
+                <input id="fpi-inst-name" name="name" required maxlength="80" placeholder="e.g. Onesua School">
+              </label>
+              <label>Type
+                <select id="fpi-inst-type" name="type" required>
+                  <option value="school">School</option>
+                  <option value="hospital">Hospital</option>
+                  <option value="correctional">Correctional</option>
+                  <option value="boarding">Boarding</option>
+                </select>
+              </label>
+              <label>Province
+                <select id="fpi-inst-province" name="province" required>
+                  <option value="shefa">Shefa</option>
+                  <option value="sanma">Sanma</option>
+                  <option value="tafea">Tafea</option>
+                  <option value="malampa">Malampa</option>
+                </select>
+              </label>
+              <label>Population
+                <input id="fpi-inst-pop" name="population" type="number" min="1" required placeholder="e.g. 400">
+              </label>
             </div>
-            <div class="feature">
-                <div class="feature-icon">📈</div>
-                <h3>Performance KPIs</h3>
-                <p>Financial performance indicators and metrics</p>
+            <div class="fpi-form-actions">
+              <button type="submit" class="fpi-btn-primary fpi-btn-green">Save institution</button>
+              <button type="button" id="fpi-inst-cancel" class="fpi-btn-primary">Cancel</button>
             </div>
-            <div class="feature">
-                <div class="feature-icon">📑</div>
-                <h3>Compliance Reports</h3>
-                <p>Automated financial compliance and audit reports</p>
-            </div>
+            <p id="fpi-inst-form-msg" class="fpi-form-msg" hidden></p>
+          </form>
+          <div class="fpi-table-card">
+            <table class="fpi-data-table" id="fpi-inst-table">
+              <thead>
+                <tr>
+                  <th>Institution name</th><th>Type</th><th>Province</th><th>Population</th>
+                  <th>Protein / person</th><th>Food diversity</th><th>Budget / month (VT)</th><th>Status</th><th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-type="school" data-province="shefa" data-name="port vila central school">
+                  <td>Port Vila Central School</td>
+                  <td><span class="fpi-badge fpi-badge-school">School</span></td>
+                  <td>Shefa</td>
+                  <td>1,200</td>
+                  <td class="fpi-cell-ok">0.52 kg ✓</td>
+                  <td><span class="fpi-pct fpi-pct-good">72%</span></td>
+                  <td>2,450,000</td>
+                  <td><span class="fpi-status fpi-status-ok">On track</span></td>
+                  <td><button type="button" class="fpi-btn-tiny" data-action="view-row" data-view-allow="true">View</button></td>
+                </tr>
+                <tr data-type="correctional" data-province="shefa" data-name="port vila correctional centre">
+                  <td>Port Vila Correctional Centre</td>
+                  <td><span class="fpi-badge fpi-badge-corr">Correctional</span></td>
+                  <td>Shefa</td>
+                  <td>450</td>
+                  <td class="fpi-cell-bad">0.28 kg ⚠</td>
+                  <td><span class="fpi-pct fpi-pct-warn">48%</span></td>
+                  <td>1,800,000</td>
+                  <td><span class="fpi-status fpi-status-alert">Alert</span></td>
+                  <td><button type="button" class="fpi-btn-tiny fpi-btn-danger" data-route="nutrition-monitoring" data-view-allow="true">Alert</button></td>
+                </tr>
+                <tr data-type="hospital" data-province="shefa" data-name="vila central hospital">
+                  <td>Vila Central Hospital</td>
+                  <td><span class="fpi-badge fpi-badge-hosp">Hospital</span></td>
+                  <td>Shefa</td>
+                  <td>620</td>
+                  <td class="fpi-cell-warn">0.41 kg</td>
+                  <td><span class="fpi-pct fpi-pct-mid">58%</span></td>
+                  <td>3,100,000</td>
+                  <td><span class="fpi-status fpi-status-risk">At risk</span></td>
+                  <td><button type="button" class="fpi-btn-tiny" data-action="view-row" data-view-allow="true">View</button></td>
+                </tr>
+                <tr data-type="school" data-province="sanma" data-name="luganville secondary school">
+                  <td>Luganville Sec. School</td>
+                  <td><span class="fpi-badge fpi-badge-school">School</span></td>
+                  <td>Sanma</td>
+                  <td>850</td>
+                  <td class="fpi-cell-warn">0.44 kg</td>
+                  <td><span class="fpi-pct fpi-pct-mid">55%</span></td>
+                  <td>1,920,000</td>
+                  <td><span class="fpi-status fpi-status-risk">At risk</span></td>
+                  <td><button type="button" class="fpi-btn-tiny" data-action="view-row" data-view-allow="true">View</button></td>
+                </tr>
+                <tr data-type="hospital" data-province="tafea" data-name="lenakel hospital">
+                  <td>Lenakel Hospital</td>
+                  <td><span class="fpi-badge fpi-badge-hosp">Hospital</span></td>
+                  <td>Tafea</td>
+                  <td>280</td>
+                  <td class="fpi-cell-ok">0.51 kg ✓</td>
+                  <td><span class="fpi-pct fpi-pct-good">61%</span></td>
+                  <td>1,450,000</td>
+                  <td><span class="fpi-status fpi-status-ok">On track</span></td>
+                  <td><button type="button" class="fpi-btn-tiny" data-action="view-row" data-view-allow="true">View</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="fpi-footer">Developed by InnovatelHub Solutions Limited · MALFB Farm-to-Public Institution Food Supply Tracking System (FPIFSTS) · v1.0 · 2026</div>
         </div>
+        <div class="fpi-page" id="view-farmers-suppliers" hidden>
+          <div class="fpi-mod-head">
+            <h2><span aria-hidden="true">🌱</span> Farmer &amp; Supplier Register</h2>
+            <p id="fpi-farm-intro">142 registered local farmers and suppliers linked to public institutions.</p>
+          </div>
+          <div class="fpi-kpi-row fpi-kpi-5">
+            <div class="fpi-kpi fpi-kpi-greenb"><div class="fpi-kpi-val" id="fpi-farm-kpi-farmer">98</div><div class="fpi-kpi-lbl">Local farmers</div><div class="fpi-kpi-sub">Individual farmers</div></div>
+            <div class="fpi-kpi fpi-kpi-teal"><div class="fpi-kpi-val" id="fpi-farm-kpi-coop">24</div><div class="fpi-kpi-lbl">Cooperatives</div><div class="fpi-kpi-sub">Farmer groups</div></div>
+            <div class="fpi-kpi fpi-kpi-gold"><div class="fpi-kpi-val" id="fpi-farm-kpi-vendor">15</div><div class="fpi-kpi-lbl">Market vendors</div><div class="fpi-kpi-sub">Market suppliers</div></div>
+            <div class="fpi-kpi fpi-kpi-blue"><div class="fpi-kpi-val" id="fpi-farm-kpi-dist">5</div><div class="fpi-kpi-lbl">Distributors</div><div class="fpi-kpi-sub">Wholesale distributors</div></div>
+            <div class="fpi-kpi fpi-kpi-orange"><div class="fpi-kpi-val" id="fpi-farm-kpi-avg">320 kg</div><div class="fpi-kpi-lbl">Avg capacity</div><div class="fpi-kpi-sub">Per farmer / month</div></div>
+          </div>
+          <div class="fpi-toolbar fpi-toolbar-wrap">
+            <select id="fpi-farm-filter-type" class="fpi-select" aria-label="Filter by supplier type">
+              <option value="">All types</option>
+              <option value="farmer">Local farmer</option>
+              <option value="coop">Cooperative</option>
+              <option value="vendor">Market vendor</option>
+            </select>
+            <select id="fpi-farm-filter-product" class="fpi-select" aria-label="Filter by product">
+              <option value="">All products</option>
+              <option value="chicken">Chicken</option>
+              <option value="fish">Fish</option>
+              <option value="beef">Beef</option>
+              <option value="veg">Vegetables</option>
+            </select>
+            <select id="fpi-farm-filter-province" class="fpi-select" aria-label="Filter by province">
+              <option value="">All provinces</option>
+              <option value="shefa">Shefa</option>
+              <option value="sanma">Sanma</option>
+              <option value="tafea">Tafea</option>
+              <option value="malampa">Malampa</option>
+              <option value="torba">Torba</option>
+            </select>
+            <button type="button" class="fpi-btn-primary fpi-btn-green" style="margin-left:auto" data-route="farmer-registration" data-view-allow="true">+ Register farmer</button>
+          </div>
+          <p id="fpi-farm-msg" class="fpi-form-msg" hidden></p>
+          <div class="fpi-table-card">
+            <table class="fpi-data-table" id="fpi-farm-table">
+              <thead>
+                <tr>
+                  <th>Farmer / supplier</th><th>Type</th><th>Province</th><th>Products</th>
+                  <th>Capacity / month</th><th>Active contracts</th><th>Rating</th><th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-id="F-2024-001" data-type="farmer" data-province="shefa" data-products="chicken eggs">
+                  <td><div class="fpi-farmer-cell"><span class="fpi-avatar fpi-av-g">JN</span><div><strong>James Nalau</strong><div class="fpi-id">ID: F-2024-001</div></div></div></td>
+                  <td><span class="fpi-badge fpi-badge-farmer">Local farmer</span></td>
+                  <td>Shefa</td>
+                  <td><span class="fpi-tag">Chicken</span> <span class="fpi-tag">Eggs</span></td>
+                  <td>300 kg/mo</td>
+                  <td>4</td>
+                  <td><span class="fpi-stars" aria-label="5 stars">★★★★★</span></td>
+                  <td><button type="button" class="fpi-btn-tiny" data-action="view-row" data-view-allow="true">View</button></td>
+                </tr>
+                <tr data-id="F-2024-018" data-type="farmer" data-province="tafea" data-products="fish">
+                  <td><div class="fpi-farmer-cell"><span class="fpi-avatar fpi-av-b">MV</span><div><strong>Maria Vira</strong><div class="fpi-id">ID: F-2024-018</div></div></div></td>
+                  <td><span class="fpi-badge fpi-badge-farmer">Local farmer</span></td>
+                  <td>Tafea</td>
+                  <td><span class="fpi-tag">Fish</span></td>
+                  <td>240 kg/mo</td>
+                  <td>3</td>
+                  <td><span class="fpi-stars">★★★★★</span></td>
+                  <td><button type="button" class="fpi-btn-tiny" data-action="view-row" data-view-allow="true">View</button></td>
+                </tr>
+                <tr data-id="C-2023-004" data-type="coop" data-province="shefa" data-products="beef">
+                  <td><div class="fpi-farmer-cell"><span class="fpi-avatar fpi-av-o">EB</span><div><strong>Efate Beef Farmers Assoc.</strong><div class="fpi-id">ID: C-2023-004</div></div></div></td>
+                  <td><span class="fpi-badge fpi-badge-coop">Cooperative</span></td>
+                  <td>Shefa</td>
+                  <td><span class="fpi-tag">Beef</span></td>
+                  <td>600 kg/mo</td>
+                  <td>6</td>
+                  <td><span class="fpi-stars">★★★★☆</span></td>
+                  <td><button type="button" class="fpi-btn-tiny" data-action="view-row" data-view-allow="true">View</button></td>
+                </tr>
+                <tr data-id="C-2022-011" data-type="coop" data-province="sanma" data-products="cabbage tomato">
+                  <td><div class="fpi-farmer-cell"><span class="fpi-avatar fpi-av-p">SK</span><div><strong>Santo Kava Cooperative</strong><div class="fpi-id">ID: C-2022-011</div></div></div></td>
+                  <td><span class="fpi-badge fpi-badge-coop">Cooperative</span></td>
+                  <td>Sanma</td>
+                  <td><span class="fpi-tag">Cabbage</span> <span class="fpi-tag">Tomato</span></td>
+                  <td>1,800 kg/mo</td>
+                  <td>5</td>
+                  <td><span class="fpi-stars">★★★★★</span></td>
+                  <td><button type="button" class="fpi-btn-tiny" data-action="view-row" data-view-allow="true">View</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="fpi-footer">Developed by InnovatelHub Solutions Limited · MALFB Farm-to-Public Institution Food Supply Tracking System (FPIFSTS) · v1.0 · 2026</div>
+        </div>
+        <div class="fpi-page" id="view-record-purchase" hidden>
+          <div class="fpi-rp-header">
+            <h2><span aria-hidden="true">🛒</span> Record Food Purchase</h2>
+            <p>Enter food purchase details for your institution. Food origin is recorded separately from the supplier. Entries update the purchase ledger.</p>
+          </div>
+
+          <div class="fpi-rp-grid">
+            <form class="fpi-rp-form-card" id="fpi-rp-form" novalidate>
+              <span class="fpi-rp-role-badge">Institution Officer</span>
+
+              <div class="fpi-rp-field">
+                <label for="rp-institution">Institution</label>
+                <select id="rp-institution" name="institution">
+                  <option value="pvc-school" selected>Port Vila Central School</option>
+                  <option value="pv-hosp">Port Vila Central Hospital</option>
+                  <option value="lug-school">Luganville School</option>
+                  <option value="lenakel-hosp">Lenakel Hospital</option>
+                  <option value="pv-prison">Port Vila Prison</option>
+                </select>
+              </div>
+
+              <div class="fpi-rp-field">
+                <label for="rp-date">Purchase date</label>
+                <input type="date" id="rp-date" name="purchaseDate" value="2026-04-10">
+              </div>
+
+              <div class="fpi-rp-field">
+                <label for="rp-category">Food category</label>
+                <select id="rp-category" name="category">
+                  <option value="">Select category</option>
+                  <option value="protein">Protein</option>
+                  <option value="vegetables">Vegetables</option>
+                  <option value="fruits">Fruits</option>
+                  <option value="staples">Staples &amp; dry goods</option>
+                </select>
+              </div>
+
+              <div class="fpi-rp-field">
+                <label for="rp-item">Food item</label>
+                <select id="rp-item" name="item" disabled>
+                  <option value="">Select category first</option>
+                </select>
+              </div>
+
+              <div class="fpi-rp-field">
+                <label>Quantity &amp; unit</label>
+                <div class="fpi-rp-inline">
+                  <input type="number" id="rp-qty" name="qty" min="0" step="0.1" value="0" placeholder="0">
+                  <select id="rp-unit" name="unit">
+                    <option value="kg" selected>kg</option>
+                    <option value="L">L</option>
+                    <option value="units">units</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="fpi-rp-field">
+                <label for="rp-price-unit">Price per unit (VT)</label>
+                <input type="number" id="rp-price-unit" name="priceUnit" min="0" step="1" value="0" placeholder="0">
+              </div>
+
+              <div class="fpi-rp-total">
+                <div class="lbl">Total amount</div>
+                <div class="amt" id="rp-total-display">VT 0</div>
+              </div>
+
+              <div class="fpi-rp-field">
+                <label for="rp-supplier">Supplier name</label>
+                <input type="text" id="rp-supplier" name="supplier" placeholder="Enter supplier name">
+              </div>
+
+              <div class="fpi-rp-field">
+                <label for="rp-source">Supplier type</label>
+                <select id="rp-source" name="sourceType">
+                  <option value="local" selected>Local farmer</option>
+                  <option value="coop">Cooperative / association</option>
+                  <option value="market">Municipal market</option>
+                </select>
+              </div>
+
+              <div class="fpi-rp-field">
+                <label for="rp-origin">Food origin</label>
+                <select id="rp-origin" name="foodOrigin">
+                  <option value="vanuatu" selected>Grown in Vanuatu</option>
+                  <option value="imported">Imported</option>
+                </select>
+              </div>
+
+              <div class="fpi-rp-field">
+                <label for="rp-province">Supplier province</label>
+                <select id="rp-province" name="province">
+                  <option value="shefa" selected>Shefa</option>
+                  <option value="sanma">Sanma</option>
+                  <option value="tafea">Tafea</option>
+                  <option value="malampa">Malampa</option>
+                  <option value="torba">Torba</option>
+                </select>
+              </div>
+
+              <div class="fpi-rp-field">
+                <label for="rp-farmer-id">Registered farmer (optional)</label>
+                <select id="rp-farmer-id" name="farmerId">
+                  <option value="">Not linked to a registration</option>
+                </select>
+              </div>
+
+              <div class="fpi-rp-field">
+                <label for="rp-delivery">Delivery location</label>
+                <input type="text" id="rp-delivery" name="delivery" placeholder="e.g. School kitchen, Hospital stores">
+              </div>
+
+              <div class="fpi-rp-field">
+                <label for="rp-remarks">Remarks (optional)</label>
+                <textarea id="rp-remarks" name="remarks"
+                  placeholder="Any quality notes, delivery issues, or additional comments…"></textarea>
+              </div>
+
+              <div class="fpi-rp-actions">
+                <button type="submit" class="fpi-rp-submit" data-view-allow="true">✓ Submit entry</button>
+                <button type="button" class="fpi-rp-clear" id="rp-btn-clear" data-view-allow="true">Clear form</button>
+              </div>
+            </form>
+
+            <div class="fpi-rp-side">
+              <div class="fpi-rp-panel">
+                <div class="fpi-rp-panel-head">
+                  <h3><span aria-hidden="true">📋</span> Today&apos;s entries</h3>
+                  <span class="where">Port Vila Central School</span>
+                </div>
+                <div class="fpi-rp-table-wrap">
+                  <table class="fpi-rp-table">
+                    <thead>
+                      <tr>
+                        <th>Item</th>
+                        <th>Qty</th>
+                        <th>Price/kg</th>
+                        <th>Total (VT)</th>
+                        <th>Supplier</th>
+                      </tr>
+                    </thead>
+                    <tbody id="rp-today-body">
+                      <tr data-line-total="36000">
+                        <td>Chicken</td>
+                        <td>45 kg</td>
+                        <td>VT 800</td>
+                        <td>VT 36,000</td>
+                        <td>Local poultry</td>
+                      </tr>
+                      <tr data-line-total="16000">
+                        <td>Fish</td>
+                        <td>32 kg</td>
+                        <td>VT 500</td>
+                        <td>VT 16,000</td>
+                        <td>Erakor Fisheries</td>
+                      </tr>
+                      <tr data-line-total="5000">
+                        <td>Cabbage</td>
+                        <td>20 kg</td>
+                        <td>VT 250</td>
+                        <td>VT 5,000</td>
+                        <td>Tanoliu Organic</td>
+                      </tr>
+                      <tr data-line-total="3480">
+                        <td>Banana</td>
+                        <td>15 kg</td>
+                        <td>VT 232</td>
+                        <td>VT 3,480</td>
+                        <td>Luganville Market</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="fpi-rp-today-total">Today&apos;s total: <span id="rp-sum-today">VT 60,480</span></div>
+              </div>
+
+              <div class="fpi-rp-panel">
+                <div class="fpi-rp-panel-head">
+                  <h3><span aria-hidden="true">🌾</span> Available matching farmers</h3>
+                  <span class="fpi-tag-near">Near your institution</span>
+                </div>
+                <div class="fpi-farmer-banner" id="fpi-match-banner">
+                  Based on your institution location (Shefa — Port Vila), these farmers have available supply capacity
+                  this month.
+                </div>
+                <div id="fpi-match-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fpi-footer" style="margin-top: 24px;">
+            Developed by InnovatelHub Solutions Limited · MALFB Farm-to-Public Institution Food Supply Tracking System
+            (FPIFSTS) · v1.0 · 2026
+          </div>
+        </div>
+        <div class="fpi-page" id="view-purchase-history" hidden>
+          <div class="fpi-mod-head">
+            <h2><span aria-hidden="true">📜</span> Purchase History</h2>
+            <p>Complete record of all food purchases by institution and date.</p>
+          </div>
+          <div class="fpi-toolbar fpi-toolbar-wrap">
+            <select id="fpi-ph-inst" class="fpi-select" aria-label="Institution">
+              <option value="">All institutions</option>
+              <option value="pv-school" selected>Port Vila Central School</option>
+              <option value="pv-hosp">Vila Central Hospital</option>
+              <option value="pv-corr">PV Correctional</option>
+              <option value="lug">Luganville School</option>
+              <option value="lenakel">Lenakel Hospital</option>
+            </select>
+            <select id="fpi-ph-cat" class="fpi-select" aria-label="Category">
+              <option value="">All categories</option>
+              <option value="protein">Protein</option>
+              <option value="vegetable">Vegetable</option>
+              <option value="fruit">Fruit</option>
+              <option value="staple">Staple</option>
+            </select>
+            <select id="fpi-ph-month" class="fpi-select" aria-label="Month">
+              <option value="2026-03" selected>March 2026</option>
+              <option value="2026-02">February 2026</option>
+              <option value="2026-04">April 2026</option>
+            </select>
+            <button type="button" class="fpi-btn-primary fpi-btn-navy" id="fpi-ph-apply" data-view-allow="true">Filter</button>
+            <button type="button" class="fpi-btn-primary fpi-btn-orange" id="fpi-ph-export" data-view-allow="true">⬇ Export Excel</button>
+          </div>
+          <div class="fpi-summary-bar" id="fpi-ph-summary" role="status">
+            <span id="fpi-ph-summary-text">Port Vila Central School — March 2026: Chicken 450 kg · VT 720/kg | Fish 320 kg · VT 690/kg | Cabbage 200 kg · VT 180/kg | Banana 150 kg · VT 160/kg</span>
+            <strong class="fpi-summary-total" id="fpi-ph-summary-total">Total: VT 1,004,000</strong>
+          </div>
+          <div class="fpi-table-card">
+            <table class="fpi-data-table fpi-table-zebra" id="fpi-ph-table">
+              <thead>
+                <tr>
+                  <th>Date</th><th>Institution</th><th>Category</th><th>Item</th><th>Qty (kg)</th>
+                  <th>Price/kg (VT)</th><th>Total (VT)</th><th>Supplier</th><th>Food origin</th>
+                </tr>
+              </thead>
+              <tbody id="fpi-ph-tbody"></tbody>
+            </table>
+          </div>
+          <div class="fpi-footer">Developed by InnovatelHub Solutions Limited · MALFB Farm-to-Public Institution Food Supply Tracking System (FPIFSTS) · v1.0 · 2026</div>
+        </div>
+        <div class="fpi-page" id="view-market-prices" hidden>
+          <div class="fpi-mod-head">
+            <h2><span aria-hidden="true">💹</span> Market Price Monitor</h2>
+            <p>Track food price trends, compare supplier prices, identify fluctuations and monitor cost inflation.</p>
+          </div>
+          <div class="fpi-info-banner">
+            <span class="fpi-info-ico" aria-hidden="true">ⓘ</span>
+            Prices updated monthly from purchase records submitted by all 85 institutions. Average prices calculated across all valid purchase entries.
+          </div>
+          <div class="fpi-two-col">
+            <div class="fpi-card-panel">
+              <h3 class="fpi-panel-title">Protein price trends — 2026 (VT/kg)</h3>
+              <div class="fpi-chart-svg-wrap" aria-hidden="true">
+                <svg class="fpi-line-chart" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid meet">
+                  <text x="8" y="16" fill="#64748b" font-size="11">900</text>
+                  <text x="8" y="56" fill="#64748b" font-size="11">800</text>
+                  <text x="8" y="96" fill="#64748b" font-size="11">700</text>
+                  <text x="8" y="136" fill="#64748b" font-size="11">600</text>
+                  <text x="8" y="176" fill="#64748b" font-size="11">500</text>
+                  <line x1="40" y1="20" x2="40" y2="190" stroke="#e2e8f0" stroke-width="1"/>
+                  <line x1="40" y1="190" x2="380" y2="190" stroke="#e2e8f0" stroke-width="1"/>
+                  <g font-size="10" fill="#64748b">
+                    <text x="70" y="208">Jan</text><text x="130" y="208">Feb</text><text x="190" y="208">Mar</text>
+                    <text x="250" y="208">Apr</text><text x="310" y="208">May</text><text x="360" y="208">Jun</text>
+                  </g>
+                  <polyline fill="none" stroke="#8B4513" stroke-width="2.5" points="70,118 130,100 190,88 250,92 310,88 360,85"/>
+                  <polyline fill="none" stroke="#2563eb" stroke-width="2.5" points="70,135 130,125 190,118 250,122 310,118 360,115"/>
+                  <polyline fill="none" stroke="#5c4033" stroke-width="2.5" points="70,35 130,38 190,40 250,42 310,40 360,38"/>
+                  <circle cx="190" cy="88" r="4" fill="#8B4513"/><circle cx="250" cy="92" r="4" fill="#8B4513"/>
+                  <circle cx="190" cy="118" r="4" fill="#2563eb"/><circle cx="250" cy="122" r="4" fill="#2563eb"/>
+                </svg>
+              </div>
+              <div class="fpi-legend-row">
+                <span><i class="fpi-dot" style="background:#8B4513"></i> Chicken</span>
+                <span><i class="fpi-dot" style="background:#2563eb"></i> Fish</span>
+                <span><i class="fpi-dot" style="background:#5c4033"></i> Beef</span>
+              </div>
+            </div>
+            <div class="fpi-card-panel">
+              <div class="fpi-panel-head-row">
+                <h3 class="fpi-panel-title">Current average prices (VT/kg)</h3>
+                <span class="fpi-panel-meta">April 2026</span>
+              </div>
+              <table class="fpi-data-table fpi-table-compact" id="fpi-mp-table">
+                <thead>
+                  <tr><th>Food item</th><th>Category</th><th>Avg price</th><th>Change</th><th>Min</th><th>Max</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Chicken</td><td><span class="fpi-badge fpi-badge-protein">Protein</span></td><td>VT 690</td><td class="fpi-chg-down">↓ −4.2%</td><td>680</td><td>750</td></tr>
+                  <tr><td>Fish</td><td><span class="fpi-badge fpi-badge-protein">Protein</span></td><td>VT 520</td><td class="fpi-chg-flat">— 0%</td><td>480</td><td>560</td></tr>
+                  <tr><td>Beef</td><td><span class="fpi-badge fpi-badge-protein">Protein</span></td><td>VT 895</td><td class="fpi-chg-up">↑ +2.1%</td><td>860</td><td>920</td></tr>
+                  <tr><td>Tomato</td><td><span class="fpi-badge fpi-badge-veg">Vegetable</span></td><td>VT 200</td><td class="fpi-chg-up">↑ +11.1%</td><td>160</td><td>240</td></tr>
+                  <tr><td>Banana</td><td><span class="fpi-badge fpi-badge-fruit">Fruit</span></td><td>VT 160</td><td class="fpi-chg-flat">— 0%</td><td>120</td><td>200</td></tr>
+                  <tr><td>Eggs</td><td><span class="fpi-badge fpi-badge-protein">Protein</span></td><td>VT 280/doz</td><td class="fpi-chg-down">↓ −1.5%</td><td>260</td><td>300</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="fpi-footer">Developed by InnovatelHub Solutions Limited · MALFB Farm-to-Public Institution Food Supply Tracking System (FPIFSTS) · v1.0 · 2026</div>
+        </div>
+        <div class="fpi-page" id="view-nutrition-monitoring" hidden>
+          <div class="fpi-mod-head">
+            <h2><span aria-hidden="true">🥕</span> Nutrition Monitoring</h2>
+            <p>Indicators from food purchased for each institution. These are not meals eaten. Intake would need meal or consumption records.</p>
+          </div>
+          <div class="fpi-algo-row">
+            <div class="fpi-algo-card fpi-algo-green">
+              <h4>Protein per person</h4>
+              <code>Protein_Per_Person = Total_Protein (kg) / People_Served</code>
+              <p class="fpi-algo-target" id="fpi-nut-protein-target">Target: &gt; 0.5 kg per person per month</p>
+            </div>
+            <div class="fpi-algo-card fpi-algo-blue">
+              <h4>Purchased weight per person per day</h4>
+              <code>Daily_Purchased = Total_Food_Qty / (People × Days_in_Period)</code>
+              <p class="fpi-algo-target">Uses purchase quantity, not meals eaten</p>
+            </div>
+            <div class="fpi-algo-card fpi-algo-purple">
+              <h4>Food diversity score</h4>
+              <code>FDS = Types_Supplied / Total_Possible_Types</code>
+              <p class="fpi-algo-target" id="fpi-nut-diversity-target">Target: &gt; 50% for nutritional balance</p>
+            </div>
+          </div>
+          <div class="fpi-card-panel fpi-nut-calc">
+            <h3 class="fpi-panel-title">Live nutrition calculator</h3>
+            <div class="fpi-nut-grid">
+              <div class="fpi-rp-field">
+                <label for="fpi-nut-inst">Select institution</label>
+                <select id="fpi-nut-inst">
+                  <option value="1200" selected>Port Vila Central School (1,200 students)</option>
+                  <option value="450">Port Vila Correctional Centre (450)</option>
+                  <option value="850">Luganville Sec. School (850)</option>
+                  <option value="620">Vila Central Hospital (620)</option>
+                </select>
+              </div>
+              <div class="fpi-rp-field">
+                <label for="fpi-nut-protein">Protein foods purchased this month (kg)</label>
+                <input type="number" id="fpi-nut-protein" min="0" step="1" value="624">
+              </div>
+              <div class="fpi-rp-field">
+                <label for="fpi-nut-types">Food types currently supplied</label>
+                <input type="number" id="fpi-nut-types" min="0" max="20" step="1" value="12">
+              </div>
+            </div>
+            <div class="fpi-nut-out-row">
+              <div class="fpi-nut-out fpi-nut-out-ok">
+                <div class="lbl">Protein per person</div>
+                <div class="val" id="fpi-nut-out-pp">0.52 kg/mo</div>
+                <div class="sub" id="fpi-nut-out-pp-note">Above 0.5 kg target ✓</div>
+              </div>
+              <div class="fpi-nut-out">
+                <div class="lbl">Protein foods purchased per day</div>
+                <div class="val" id="fpi-nut-out-daily">17.3 g/day</div>
+                <div class="sub">Per person per day</div>
+              </div>
+              <div class="fpi-nut-out">
+                <div class="lbl">Food diversity score</div>
+                <div class="val" id="fpi-nut-out-fds">60%</div>
+                <div class="sub" id="fpi-nut-out-fds-note">12 of 20 food types</div>
+              </div>
+            </div>
+          </div>
+          <div class="fpi-card-panel">
+            <div class="fpi-panel-head-row">
+              <h3 class="fpi-panel-title">Purchase indicators by institution — March 2026</h3>
+              <button type="button" class="fpi-btn-primary fpi-btn-navy" id="fpi-nut-pdf" data-view-allow="true">Export PDF</button>
+            </div>
+            <table class="fpi-data-table fpi-table-zebra">
+              <thead>
+                <tr>
+                  <th>Institution</th><th>Pop.</th><th>Protein foods / person</th><th>Protein foods / day</th>
+                  <th>Veg / person</th><th>Fruit / person</th><th>Diversity</th><th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>PV Central School</td><td>1,200</td><td class="fpi-cell-ok">0.52 kg ✓</td><td>17.3 g</td><td>8.2 kg</td><td>4.1 kg</td><td>60%</td>
+                  <td><span class="fpi-status fpi-status-ok">Good</span></td>
+                </tr>
+                <tr>
+                  <td>PV Correctional Centre</td><td>450</td><td class="fpi-cell-bad">0.28 kg ⚠</td><td>9.3 g</td><td>3.1 kg</td><td>1.2 kg</td><td>40%</td>
+                  <td><span class="fpi-status fpi-status-alert">Critical</span></td>
+                </tr>
+                <tr>
+                  <td>Luganville Sec. School</td><td>850</td><td class="fpi-cell-warn">0.44 kg</td><td>14.7 g</td><td>6.5 kg</td><td>3.8 kg</td><td>55%</td>
+                  <td><span class="fpi-status fpi-status-risk">At risk</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="fpi-footer">Developed by InnovatelHub Solutions Limited · MALFB Farm-to-Public Institution Food Supply Tracking System (FPIFSTS) · v1.0 · 2026</div>
+        </div>
+        <div class="fpi-page" id="view-supply-forecasting" hidden>
+          <div class="fpi-mod-head">
+            <h2><span aria-hidden="true">📈</span> Supply Forecasting Module</h2>
+            <p>Predict future food demand and match with available farmer supply capacity.</p>
+          </div>
+          <div class="fpi-two-col fpi-sf-cols">
+            <div>
+              <div class="fpi-card-panel">
+                <h3 class="fpi-panel-title">Weekly demand forecast calculator</h3>
+                <div class="fpi-nut-grid">
+                  <div class="fpi-rp-field">
+                    <label for="fpi-sf-inst">Select institution</label>
+                    <select id="fpi-sf-inst">
+                      <option value="1200" selected>Port Vila Central School (1,200)</option>
+                      <option value="850">Luganville Sec. School (850)</option>
+                      <option value="450">PV Correctional (450)</option>
+                    </select>
+                  </div>
+                  <div class="fpi-rp-field">
+                    <label for="fpi-sf-item">Food item</label>
+                    <select id="fpi-sf-item">
+                      <option value="0.5" selected>Chicken (0.5 kg/person/week)</option>
+                      <option value="0.35">Fish (0.35 kg/person/week)</option>
+                      <option value="0.25">Vegetables (0.25 kg/person/week)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="fpi-sf-banner">
+                  <div class="fpi-sf-formula">Weekly_Demand = Population × Consumption_Rate</div>
+                  <div class="fpi-sf-results">
+                    <span>Weekly demand: <strong id="fpi-sf-weekly">600 kg</strong></span>
+                    <span>Monthly demand: <strong id="fpi-sf-monthly">2,400 kg</strong></span>
+                  </div>
+                </div>
+              </div>
+              <div class="fpi-card-panel">
+                <h3 class="fpi-panel-title">Farmer capacity matching</h3>
+                <ul class="fpi-sf-cap-list" id="fpi-sf-cap-list"></ul>
+                <div class="fpi-sf-cap-foot">
+                  <div>Total farmer capacity: <strong id="fpi-sf-cap-total">1,100 kg</strong></div>
+                  <div>Required monthly: <strong id="fpi-sf-req">2,400 kg</strong></div>
+                </div>
+                <div class="fpi-progress-wrap">
+                  <div class="fpi-progress-bar" id="fpi-sf-progress" style="width:45.8%"></div>
+                </div>
+                <div class="fpi-sf-alert" id="fpi-sf-gap-msg">
+                  <span aria-hidden="true">⚠</span> Supply gap of <strong id="fpi-sf-gap">1,300</strong> kg/month — additional farmers needed.
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="fpi-card-panel">
+                <h3 class="fpi-panel-title">3-month demand forecast — all institutions</h3>
+                <table class="fpi-data-table fpi-table-compact">
+                  <thead>
+                    <tr><th>Food item</th><th>May 2026</th><th>Jun 2026</th><th>Jul 2026</th><th>Trend</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Chicken</td><td>18.2t</td><td>18.8t</td><td>19.5t</td><td class="fpi-trend-up">↑ Rising</td></tr>
+                    <tr><td>Fish</td><td>12.1t</td><td>11.4t</td><td>11.9t</td><td class="fpi-trend-flat">— Stable</td></tr>
+                    <tr><td>Beef</td><td>4.2t</td><td>4.0t</td><td>4.1t</td><td class="fpi-trend-down">↓ Seasonal dip</td></tr>
+                    <tr><td>Cabbage</td><td>8.5t</td><td>9.2t</td><td>8.8t</td><td class="fpi-trend-flat">— Stable</td></tr>
+                    <tr><td>Banana</td><td>6.1t</td><td>5.8t</td><td>6.4t</td><td class="fpi-trend-down">↓ Seasonal dip</td></tr>
+                    <tr><td>Tomato</td><td>5.2t</td><td>5.6t</td><td>5.9t</td><td class="fpi-trend-up">↑ Rising</td></tr>
+                  </tbody>
+                </table>
+                <div class="fpi-warn-box">
+                  <strong>Protein demand rising:</strong> Chicken demand forecast to increase ~7% by July 2026 as school enrollments grow. Recommend pre-arranging supply with 3–5 more Shefa chicken farmers.
+                </div>
+              </div>
+              <div class="fpi-card-panel">
+                <h3 class="fpi-panel-title">Farmer capacity vs institutional demand</h3>
+                <div class="fpi-hbar-item">
+                  <div class="fpi-hbar-label">Chicken</div>
+                  <div class="fpi-hbar-track"><div class="fpi-hbar-fill fpi-hbar-bad" style="width:61%"></div></div>
+                  <div class="fpi-hbar-note fpi-hbar-deficit">⚠ Deficit: 700 kg/month</div>
+                </div>
+                <div class="fpi-hbar-item">
+                  <div class="fpi-hbar-label">Fish</div>
+                  <div class="fpi-hbar-track"><div class="fpi-hbar-fill fpi-hbar-ok" style="width:100%"></div></div>
+                  <div class="fpi-hbar-note fpi-hbar-surplus">✓ Surplus: 300 kg/month</div>
+                </div>
+                <div class="fpi-hbar-item">
+                  <div class="fpi-hbar-label">Vegetables (all)</div>
+                  <div class="fpi-hbar-track"><div class="fpi-hbar-fill fpi-hbar-ok" style="width:100%"></div></div>
+                  <div class="fpi-hbar-note fpi-hbar-surplus">✓ Surplus: 1,200 kg/month</div>
+                </div>
+                <div class="fpi-hbar-item">
+                  <div class="fpi-hbar-label">Fruits (all)</div>
+                  <div class="fpi-hbar-track"><div class="fpi-hbar-fill fpi-hbar-warn" style="width:72%"></div></div>
+                  <div class="fpi-hbar-note fpi-hbar-deficit">⚠ Deficit: 400 kg/month</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="fpi-footer">Developed by InnovatelHub Solutions Limited · MALFB Farm-to-Public Institution Food Supply Tracking System (FPIFSTS) · v1.0 · 2026</div>
+        </div>
+        <div class="fpi-page" id="view-local-sourcing" hidden>
+          <div class="fpi-mod-head">
+            <h2><span aria-hidden="true">✓</span> Local Sourcing Tracker</h2>
+            <p>Share of purchased weight recorded as grown in Vanuatu. Food origin is separate from where the supplier is based.</p>
+          </div>
+          <div class="fpi-ls-banner" id="fpi-ls-banner">
+            <strong id="fpi-ls-banner-text">82% of purchased weight is recorded as grown in Vanuatu</strong> (22,140 kg of 27,000 kg). That is 3 percentage points below the 85% target. Payments to suppliers based in Vanuatu are separate: <strong>VT 15.1M</strong> of <strong>VT 18.4M</strong>. A supplier in Vanuatu can sell imported food.
+          </div>
+          <div class="fpi-kpi-row fpi-kpi-5">
+            <div class="fpi-kpi fpi-kpi-greenb"><div class="fpi-kpi-val">82%</div><div class="fpi-kpi-lbl">Vanuatu-grown weight</div><div class="fpi-kpi-sub" id="fpi-sourcing-target">3 percentage points below the 85% target</div></div>
+            <div class="fpi-kpi fpi-kpi-blue"><div class="fpi-kpi-val">78%</div><div class="fpi-kpi-lbl">Protein foods grown in Vanuatu</div><div class="fpi-kpi-sub">Share of protein-food weight. Some beef is imported.</div></div>
+            <div class="fpi-kpi fpi-kpi-greenb"><div class="fpi-kpi-val">96%</div><div class="fpi-kpi-lbl">Vegetables grown in Vanuatu</div><div class="fpi-kpi-sub">Share of vegetable weight</div></div>
+            <div class="fpi-kpi fpi-kpi-orange"><div class="fpi-kpi-val">88%</div><div class="fpi-kpi-lbl">Fruit grown in Vanuatu</div><div class="fpi-kpi-sub">Share of fruit weight</div></div>
+            <div class="fpi-kpi fpi-kpi-teal"><div class="fpi-kpi-val">VT 15.1M</div><div class="fpi-kpi-lbl">Paid to Vanuatu suppliers</div><div class="fpi-kpi-sub">of VT 18.4M total monthly. Not the 82% rate.</div></div>
+          </div>
+          <div class="fpi-two-col">
+            <div class="fpi-card-panel">
+              <h3 class="fpi-panel-title">Vanuatu-grown weight by institution</h3>
+              <div class="fpi-ls-bars">
+                <div class="fpi-ls-bar-row"><span class="fpi-ls-name">Tanna Correctional <em>(96%)</em></span><div class="fpi-ls-track"><div class="fpi-ls-fill fpi-ls-ok" style="width:96%"></div></div></div>
+                <div class="fpi-ls-bar-row"><span class="fpi-ls-name">PV Central School <em>(91%)</em></span><div class="fpi-ls-track"><div class="fpi-ls-fill fpi-ls-ok" style="width:91%"></div></div></div>
+                <div class="fpi-ls-bar-row"><span class="fpi-ls-name">Malapoa Arts School <em>(88%)</em></span><div class="fpi-ls-track"><div class="fpi-ls-fill fpi-ls-ok" style="width:88%"></div></div></div>
+                <div class="fpi-ls-bar-row"><span class="fpi-ls-name">Vila Central Hospital <em>(85%)</em></span><div class="fpi-ls-track"><div class="fpi-ls-fill fpi-ls-ok" style="width:85%"></div></div></div>
+                <div class="fpi-ls-bar-row"><span class="fpi-ls-name">Luganville Sec. School <em>(76%)</em></span><div class="fpi-ls-track"><div class="fpi-ls-fill fpi-ls-warn" style="width:76%"></div></div></div>
+                <div class="fpi-ls-bar-row"><span class="fpi-ls-name">Lenakel Hospital <em>(74%)</em></span><div class="fpi-ls-track"><div class="fpi-ls-fill fpi-ls-warn" style="width:74%"></div></div></div>
+                <div class="fpi-ls-bar-row"><span class="fpi-ls-name">PV Correctional <em>(68%)</em> ⚠</span><div class="fpi-ls-track"><div class="fpi-ls-fill fpi-ls-bad" style="width:68%"></div></div></div>
+              </div>
+            </div>
+            <div class="fpi-card-panel">
+              <h3 class="fpi-panel-title">Top local farmer contributions — March 2026</h3>
+              <table class="fpi-data-table fpi-table-zebra fpi-table-compact">
+                <thead>
+                  <tr><th>Farmer / supplier</th><th>Province</th><th>Items</th><th>Volume (kg)</th><th>Value (VT)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Efate Beef Farmers Assoc.</td><td>Shefa</td><td>Beef</td><td>2,000</td><td>1,750,000</td></tr>
+                  <tr><td>James Nalau</td><td>Shefa</td><td>Chicken, eggs</td><td>1,200</td><td>864,000</td></tr>
+                  <tr><td>Santo Kava Cooperative</td><td>Sanma</td><td>Cabbage, tomato, banana</td><td>1,800</td><td>540,000</td></tr>
+                  <tr><td>Marie Vira</td><td>Tafea</td><td>Fish</td><td>800</td><td>352,000</td></tr>
+                  <tr><td>Thomas Bani</td><td>Malampa</td><td>Vegetables (mixed)</td><td>900</td><td>216,000</td></tr>
+                  <tr><td>Tafea Poultry Farmers</td><td>Tafea</td><td>Chicken</td><td>420</td><td>306,600</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="fpi-footer">Developed by InnovatelHub Solutions Limited · MALFB Farm-to-Public Institution Food Supply Tracking System (FPIFSTS) · v1.0 · 2026</div>
+        </div>
+        <div class="fpi-page" id="view-reports-export" hidden>
+          <div class="fpi-mod-head">
+            <h2>Reports &amp; Export</h2>
+            <p>Choose a report template, then download the registers and ledgers used by auditors, donors, and MALFB management.</p>
+          </div>
+          <div class="fpi-config-card">
+            <div class="fpi-form-grid">
+              <label>Report template
+                <select id="fpi-rep-template">
+                  <option value="auditor">Auditor pack — institutions and purchases</option>
+                  <option value="donor">Donor pack — farmers and sourcing</option>
+                  <option value="management">Management pack — purchases and nutrition</option>
+                </select>
+              </label>
+            </div>
+            <div class="fpi-form-actions">
+              <button type="button" id="fpi-rep-template-run" class="fpi-btn-primary fpi-btn-navy">Download template</button>
+            </div>
+            <div class="fpi-report-list">
+              <button type="button" id="fpi-rep-purchases" class="fpi-btn-primary fpi-btn-navy">Export purchase history (CSV)</button>
+              <button type="button" id="fpi-rep-institutions" class="fpi-btn-primary fpi-btn-green">Export institution register (CSV)</button>
+              <button type="button" id="fpi-rep-farmers" class="fpi-btn-primary fpi-btn-orange">Export farmer register (CSV)</button>
+              <button type="button" id="fpi-rep-nutrition" class="fpi-btn-primary">Print nutrition report</button>
+            </div>
+            <p id="fpi-rep-msg" class="fpi-form-msg" hidden></p>
+          </div>
+        </div>
+        <div class="fpi-page" id="view-farmer-registration" hidden>
+          <div class="fpi-mod-head">
+            <h2>Farmer Registration</h2>
+            <p>Onboard a supplier with products, bank details, a food-safety check, and an active status.</p>
+          </div>
+          <form id="fpi-reg-form" class="fpi-config-card">
+            <div class="fpi-form-grid">
+              <label>Name
+                <input id="fpi-reg-name" required maxlength="80" placeholder="Farmer or cooperative name">
+              </label>
+              <label>Type
+                <select id="fpi-reg-type" required>
+                  <option value="farmer">Local farmer</option>
+                  <option value="coop">Cooperative</option>
+                  <option value="vendor">Market vendor</option>
+                </select>
+              </label>
+              <label>Province
+                <select id="fpi-reg-province" required>
+                  <option value="shefa">Shefa</option>
+                  <option value="sanma">Sanma</option>
+                  <option value="tafea">Tafea</option>
+                  <option value="malampa">Malampa</option>
+                  <option value="torba">Torba</option>
+                </select>
+              </label>
+              <label>Island or area
+                <input id="fpi-reg-island" maxlength="40" placeholder="e.g. Efate">
+              </label>
+              <label>Products
+                <input id="fpi-reg-products" required maxlength="80" placeholder="e.g. Chicken, eggs">
+              </label>
+              <label>Capacity (kg / month)
+                <input id="fpi-reg-capacity" type="number" min="1" required placeholder="300">
+              </label>
+              <label>Indicative price (VT / kg)
+                <input id="fpi-reg-price" type="number" min="0" step="1" placeholder="720">
+              </label>
+              <label>Phone
+                <input id="fpi-reg-phone" maxlength="20" placeholder="e.g. +678 555 0101">
+              </label>
+              <label>Bank
+                <input id="fpi-reg-bank" maxlength="80" placeholder="e.g. National Bank of Vanuatu">
+              </label>
+              <label>Account number
+                <input id="fpi-reg-account" maxlength="40" placeholder="Account number">
+              </label>
+              <label>Food safety check
+                <select id="fpi-reg-safety" required>
+                  <option value="passed">Passed</option>
+                  <option value="pending">Pending</option>
+                </select>
+              </label>
+              <label>Status
+                <select id="fpi-reg-status" required>
+                  <option value="active">Active</option>
+                  <option value="pending">Pending approval</option>
+                </select>
+              </label>
+            </div>
+            <div class="fpi-form-actions">
+              <button type="submit" class="fpi-btn-primary fpi-btn-green">Save registration</button>
+              <button type="button" id="fpi-reg-clear" class="fpi-btn-primary">Clear</button>
+              <button type="button" class="fpi-btn-primary" data-route="farmers-suppliers">View register</button>
+            </div>
+            <p id="fpi-reg-msg" class="fpi-form-msg" hidden></p>
+          </form>
+        </div>
+        <div class="fpi-page" id="view-settings" hidden>
+          <div class="fpi-mod-head">
+            <h2>Settings</h2>
+            <p>Thresholds for food purchase alerts and the Vanuatu-grown weight target, plus the VBS and customs reference for this workstation.</p>
+          </div>
+          <form id="fpi-set-form" class="fpi-config-card">
+            <div class="fpi-form-grid">
+              <label>Protein foods purchased (kg / person / month)
+                <input id="fpi-set-protein" type="number" min="0.1" max="5" step="0.01" required value="0.5">
+              </label>
+              <label>Food diversity target (%)
+                <input id="fpi-set-diversity" type="number" min="1" max="100" step="1" required value="50">
+              </label>
+              <label>Vanuatu-grown weight target (%)
+                <input id="fpi-set-sourcing" type="number" min="1" max="100" step="1" required value="85">
+              </label>
+              <label>VBS / customs reference
+                <input id="fpi-set-vbs" maxlength="40" placeholder="Optional integration reference">
+              </label>
+              <label>Signed-in role
+                <input id="fpi-set-role" readonly>
+              </label>
+            </div>
+            <div class="fpi-form-actions">
+              <button type="submit" class="fpi-btn-primary fpi-btn-navy">Save settings</button>
+            </div>
+            <p id="fpi-set-msg" class="fpi-form-msg" hidden></p>
+          </form>
+        </div>
+      </div>
     </div>
+  </div>
 
-    <script>
-        // Log page access
-        console.log('FSI Module accessed');
-        sessionStorage.setItem('currentModule', 'FSI');
-    </script>
+  <div id="fpi-detail" class="fpi-detail" hidden>
+    <div class="fpi-detail-card" role="dialog" aria-modal="true" aria-labelledby="fpi-detail-title">
+      <h3 id="fpi-detail-title">Details</h3>
+      <dl id="fpi-detail-body"></dl>
+      <div class="fpi-form-actions">
+        <button type="button" id="fpi-detail-open" class="fpi-btn-primary" hidden>Open record</button>
+        <button type="button" id="fpi-detail-close" class="fpi-btn-primary fpi-btn-navy">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data-sync.js"></script>
+  <script src="js/fsi.js"></script>
+  <script src="js/fpifsts-record-purchase.js"></script>
+  <script src="js/fpifsts-module-views.js"></script>
+  <script src="js/fpifsts-field.js"></script>
+  <script src="js/fpifsts-dashboard.js"></script>
 </body>
 
 </html>

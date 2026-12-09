@@ -1,0 +1,9 @@
+{
+  "name": "MALFB Field",
+  "short_name": "MALFB Field",
+  "start_url": "/field.html",
+  "display": "standalone",
+  "background_color": "#0f1f2e",
+  "theme_color": "#152a3d",
+  "lang": "en"
+}

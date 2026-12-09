@@ -88,6 +88,8 @@ document.addEventListener('DOMContentLoaded', function () {
             sessionStorage.setItem('userRole', user.role);
             sessionStorage.setItem('userDepartment', user.department);
             sessionStorage.setItem('userId', user.id);
+            sessionStorage.setItem('userAuthenticated', 'true');
+            sessionStorage.setItem('malfb_user_id', user.id);
             sessionStorage.setItem('userPermissions', JSON.stringify(user.permissions || []));
             sessionStorage.setItem('loginTime', new Date().toISOString());
 
@@ -124,26 +126,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 console.error('Failed to log login event:', e);
             }
 
-            // Redirect to appropriate module or dashboard
-            const module = sessionStorage.getItem('selectedModule');
-            let redirectUrl = '/dashboard.html'; // Default to dashboard
-
-            // Map module names to URLs if specific module was selected
-            if (module) {
-                const moduleRoutes = {
-                    'Project Management': '/project-management.html',
-                    'NFI Inventory': '/nfi-management-system.html',
-                    'NFI Management System': '/nfi-management-system.html',
-                    'Procurement': '/procurement.html',
-                    'Executive Tasks': '/malfb-executive-todo.html',
-                    'MALFB Executive Todo': '/malfb-executive-todo.html',
-                    'Annual Business Plan Tracker': '/annual-business-plan.html',
-                    'FSI': '/fsi.html'
-                };
-                redirectUrl = moduleRoutes[module] || '/dashboard.html';
-            }
-
-            window.location.href = redirectUrl;
+            sessionStorage.setItem('selectedModule', 'FPIFSTS');
+            window.location.href = '/fsi.html';
 
             // Reset form
             loginForm.reset();
@@ -212,36 +196,18 @@ document.addEventListener('DOMContentLoaded', function () {
         return emailRegex.test(email);
     }
 
-    // Add show/hide password toggle functionality
     const passwordInput = document.getElementById('password');
-    const togglePasswordBtn = document.createElement('button');
-    togglePasswordBtn.type = 'button';
-    togglePasswordBtn.className = 'toggle-password-btn';
-    togglePasswordBtn.textContent = '👁️';
-    togglePasswordBtn.style.position = 'absolute';
-    togglePasswordBtn.style.right = '10px';
-    togglePasswordBtn.style.top = '50%';
-    togglePasswordBtn.style.transform = 'translateY(-50%)';
-    togglePasswordBtn.style.background = 'none';
-    togglePasswordBtn.style.border = 'none';
-    togglePasswordBtn.style.cursor = 'pointer';
-    togglePasswordBtn.style.fontSize = '1.2rem';
-
-    // Only add toggle if we're using newer browsers
-    // Uncommenting the following will add a password toggle button
-    /*
-    const passwordGroup = passwordInput.parentElement;
-    passwordGroup.style.position = 'relative';
-    passwordGroup.appendChild(togglePasswordBtn);
-
-    togglePasswordBtn.addEventListener('click', function() {
-        if (passwordInput.type === 'password') {
-            passwordInput.type = 'text';
-            togglePasswordBtn.textContent = '🙈';
-        } else {
-            passwordInput.type = 'password';
-            togglePasswordBtn.textContent = '👁️';
-        }
-    });
-    */
+    const togglePwd = document.getElementById('togglePwd');
+    const togglePwdIcon = document.getElementById('togglePwdIcon');
+    if (togglePwd && passwordInput) {
+        togglePwd.addEventListener('click', function () {
+            const show = passwordInput.type === 'password';
+            passwordInput.type = show ? 'text' : 'password';
+            togglePwd.setAttribute('aria-label', show ? 'Hide password' : 'Toggle password visibility');
+            if (togglePwdIcon) {
+                togglePwdIcon.classList.toggle('bi-eye', !show);
+                togglePwdIcon.classList.toggle('bi-eye-slash', show);
+            }
+        });
+    }
 });

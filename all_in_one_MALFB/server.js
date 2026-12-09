@@ -39,28 +39,117 @@ app.get('/departments.html', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'departments.html'));
 });
 
-// API endpoint for login (placeholder)
+// API endpoint for login — same accounts as public/js/credentials.js
 app.post('/api/auth/login', (req, res) => {
-    const { email, password, remember } = req.body;
+    const { email, password } = req.body || {};
 
-    // TODO: Implement actual authentication logic
-    // For now, just return a success response
-    if (email && password) {
-        res.json({
-            success: true,
-            message: 'Login successful',
-            user: {
-                email: email,
-                id: Date.now()
-            },
-            token: 'sample-jwt-token'
-        });
-    } else {
-        res.status(400).json({
+    if (!email || !password) {
+        return res.status(400).json({
             success: false,
-            message: 'Invalid credentials'
+            message: 'Email and password are required'
         });
     }
+
+    let users;
+    try {
+        users = loadDefaultUsers();
+    } catch (err) {
+        console.error('Failed to load user directory', err);
+        return res.status(500).json({
+            success: false,
+            message: 'Login is unavailable'
+        });
+    }
+
+    const user = users.find((entry) =>
+        entry.email.toLowerCase() === String(email).trim().toLowerCase() &&
+        entry.password === password
+    );
+
+    if (!user) {
+        return res.status(401).json({
+            success: false,
+            message: 'Invalid email or password'
+        });
+    }
+
+    const { password: _password, ...safeUser } = user;
+    return res.json({
+        success: true,
+        message: 'Login successful',
+        user: safeUser
+    });
+});
+
+function loadDefaultUsers() {
+    const fs = require('fs');
+    const vm = require('vm');
+    const code = fs.readFileSync(path.join(__dirname, 'public', 'js', 'credentials.js'), 'utf8');
+    const sandbox = {
+        console,
+        window: {},
+        localStorage: {
+            getItem() { return null; },
+            setItem() {},
+            removeItem() {}
+        },
+        sessionStorage: {
+            getItem() { return null; }
+        }
+    };
+    vm.createContext(sandbox);
+    vm.runInContext(code + '\nthis.__DEFAULT_USERS = DEFAULT_USERS;', sandbox);
+    return sandbox.__DEFAULT_USERS;
+}
+
+// Field app inbox. The same entry id updates the existing record, so a retry does not add a second delivery.
+const fieldInbox = new Map();
+
+function fieldKey(entry) {
+    return [entry && entry.name, entry && entry.island, entry && entry.village]
+        .map(function (part) { return String(part || '').trim().toLowerCase().replace(/\s+/g, ' '); })
+        .join('|');
+}
+
+function fieldReviewStatus(entry) {
+    if (!entry || !entry.id) return 'needs-review';
+    if (entry.type === 'institution' && !entry.approved) return 'needs-review';
+    if (entry.weightPending) return 'needs-review';
+    if (entry.type === 'farmer') {
+        const key = fieldKey(entry);
+        const duplicate = Array.from(fieldInbox.values()).some(function (other) {
+            return other.id !== entry.id && other.type === 'farmer' && fieldKey(other) === key;
+        });
+        if (duplicate) return 'needs-review';
+    }
+    return 'synced';
+}
+
+app.post('/api/field/sync', (req, res) => {
+    const entries = Array.isArray(req.body && req.body.entries) ? req.body.entries : [];
+    const accepted = [];
+    entries.forEach(function (entry) {
+        if (!entry || !entry.id) return;
+        const previous = fieldInbox.get(entry.id) || {};
+        const status = fieldReviewStatus(entry);
+        const stored = Object.assign({}, previous, entry, {
+            status: status,
+            syncedAt: new Date().toISOString()
+        });
+        fieldInbox.set(entry.id, stored);
+        accepted.push({ id: entry.id, status: status, syncedAt: stored.syncedAt });
+    });
+    res.json({
+        ok: true,
+        accepted: accepted,
+        syncedAt: new Date().toISOString()
+    });
+});
+
+app.get('/api/field/sync', (req, res) => {
+    res.json({
+        entries: Array.from(fieldInbox.values())
+    });
 });
 
 // API endpoint for module list

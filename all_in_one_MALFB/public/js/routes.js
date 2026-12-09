@@ -166,51 +166,6 @@ const MALFB_ROUTES = {
 
     // Core Modules
     MODULES: {
-        PROJECT_MANAGEMENT: {
-            path: '/project-management.html',
-            name: 'Project Management',
-            display: 'Project Management',
-            icon: '📊',
-            description: 'Track projects and milestones',
-            requiresAuth: true,
-            department: 'Administration'
-        },
-        PROCUREMENT: {
-            path: '/procurement.html',
-            name: 'Procurement',
-            display: 'Procurement',
-            icon: '🛒',
-            description: 'Handle procurement requests and orders',
-            requiresAuth: true,
-            department: 'Operations'
-        },
-        NFI_MANAGEMENT_SYSTEM: {
-            path: '/nfi-management-system.html',
-            name: 'NFI Management System',
-            display: 'NFI Management System',
-            icon: '📋',
-            description: 'Comprehensive NFI program lifecycle management',
-            requiresAuth: true,
-            department: 'Supply Chain'
-        },
-        ANNUAL_BUSINESS_PLAN: {
-            path: '/annual-business-plan.html',
-            name: 'Annual Business Plan Tracker',
-            display: 'Annual Business Plan Tracker',
-            icon: '📈',
-            description: 'Track business plan progress',
-            requiresAuth: true,
-            department: 'Planning'
-        },
-        MALFB_EXECUTIVE_TODO: {
-            path: '/malfb-executive-todo.html',
-            name: 'MALFB Executive Todo',
-            display: 'MALFB Executive Todo',
-            icon: '📝',
-            description: 'Executive IMS with decision tracking',
-            requiresAuth: true,
-            department: 'Executive'
-        },
         FSI: {
             path: '/fsi.html',
             name: 'FPIFSTS',
@@ -219,16 +174,7 @@ const MALFB_ROUTES = {
             description: 'Farm-to-Public Institution Food Supply Tracking System',
             requiresAuth: true,
             department: 'Finance'
-        },
-        MALFB_TRADE_IMS: {
-            path: '/MALFB_Trade_IMS.html',
-            name: 'MALFB Trade IMS',
-            display: 'MALFB Trade IMS',
-            icon: '🌐',
-            description: 'Trade Information Management — import/export and trade program tracking',
-            requiresAuth: true,
-            department: 'Operations'
-        },
+        }
     }
 };
 

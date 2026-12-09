@@ -34,6 +34,8 @@
         sessionStorage.removeItem('userPermissions');
         sessionStorage.removeItem('userName');
         sessionStorage.removeItem('userRole');
+        sessionStorage.removeItem('userAuthenticated');
+        sessionStorage.removeItem('malfb_user_id');
         window.location.href = '/login.html';
     }
 
@@ -80,6 +82,24 @@
         return perms.includes('*') || perms.includes(moduleName);
     }
 
+    /**
+     * Module required by the current page, or null for shared pages.
+     * @returns {string|null}
+     */
+    function moduleForCurrentPage() {
+        var file = window.location.pathname.split('/').pop();
+        var pages = {
+            'project-management.html': 'Project Management',
+            'procurement.html': 'Procurement',
+            'nfi-management-system.html': 'NFI Management System',
+            'annual-business-plan.html': 'Annual Business Plan Tracker',
+            'malfb-executive-todo.html': 'MALFB Executive Todo',
+            'fsi.html': 'FPIFSTS',
+            'MALFB_Trade_IMS.html': 'MALFB Trade IMS'
+        };
+        return pages[file] || null;
+    }
+
     // ── Run checks immediately ────────────────────────────────────────────────
     if (!isUserAuthenticated()) {
         redirectToLogin();
@@ -90,6 +110,13 @@
         alert('Your session has expired. Please login again.');
         redirectToLogin();
         throw new Error('MALFB: Session expired');
+    }
+
+    var requiredModule = moduleForCurrentPage();
+    if (requiredModule && !canAccess(requiredModule)) {
+        var deniedUrl = '/dashboard.html?denied=' + encodeURIComponent(requiredModule);
+        window.location.href = deniedUrl;
+        throw new Error('MALFB: Module access denied');
     }
 
     // ── Activity-based session extension ─────────────────────────────────────
@@ -159,7 +186,8 @@
             }
 
             ['userEmail', 'userName', 'userRole', 'userDepartment',
-                'userId', 'userPermissions', 'loginTime'].forEach(function (k) {
+                'userId', 'userPermissions', 'loginTime',
+                'userAuthenticated', 'malfb_user_id'].forEach(function (k) {
                     sessionStorage.removeItem(k);
                 });
             window.location.href = '/login.html';

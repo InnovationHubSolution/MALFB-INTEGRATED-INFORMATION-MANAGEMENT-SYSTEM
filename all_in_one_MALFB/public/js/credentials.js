@@ -11,13 +11,7 @@
 
 // Module permission keys (must match MALFB_ROUTES.MODULES keys)
 const MODULE_KEYS = [
-    'Project Management',
-    'Procurement',
-    'NFI Management System',
-    'Annual Business Plan Tracker',
-    'MALFB Executive Todo',
-    'FPIFSTS',
-    'MALFB Trade IMS'
+    'FPIFSTS'
 ];
 
 // ─── Role Registry ────────────────────────────────────────────────────────────
@@ -245,6 +239,87 @@ const DEFAULT_USERS = [
         roleCode: 'ROLE_USER',
         department: 'Department of Agriculture',
         permissions: ['Project Management', 'NFI Management System']
+    },
+    // ── Department admins and officers (published demo accounts) ──────────────
+    {
+        id: 'u_bio_admin',
+        email: 'biosecurity.admin@malfb.gov.vu',
+        password: 'bio123',
+        name: 'Biosecurity Admin',
+        role: 'Department Admin',
+        roleCode: 'ROLE_DIRECTOR',
+        department: 'Department of Biosecurity',
+        permissions: ['Project Management', 'Annual Business Plan Tracker', 'MALFB Executive Todo', 'NFI Management System', 'Procurement', 'MALFB Trade IMS']
+    },
+    {
+        id: 'u_bio_officer',
+        email: 'biosecurity.officer@malfb.gov.vu',
+        password: 'bio123',
+        name: 'Biosecurity Officer',
+        role: 'Officer',
+        roleCode: 'ROLE_USER',
+        department: 'Department of Biosecurity',
+        permissions: ['Project Management', 'NFI Management System', 'Annual Business Plan Tracker']
+    },
+    {
+        id: 'u_for_admin',
+        email: 'forestry.admin@malfb.gov.vu',
+        password: 'forest123',
+        name: 'Forestry Admin',
+        role: 'Department Admin',
+        roleCode: 'ROLE_DIRECTOR',
+        department: 'Department of Forestry',
+        permissions: ['Project Management', 'Annual Business Plan Tracker', 'MALFB Executive Todo', 'NFI Management System', 'Procurement', 'MALFB Trade IMS']
+    },
+    {
+        id: 'u_for_officer',
+        email: 'forestry.officer@malfb.gov.vu',
+        password: 'forest123',
+        name: 'Forestry Officer',
+        role: 'Officer',
+        roleCode: 'ROLE_USER',
+        department: 'Department of Forestry',
+        permissions: ['Project Management', 'NFI Management System', 'Annual Business Plan Tracker']
+    },
+    {
+        id: 'u_agri_admin',
+        email: 'agriculture.admin@malfb.gov.vu',
+        password: 'agri123',
+        name: 'Agriculture Admin',
+        role: 'Department Admin',
+        roleCode: 'ROLE_DIRECTOR',
+        department: 'Department of Agriculture',
+        permissions: ['Project Management', 'Annual Business Plan Tracker', 'MALFB Executive Todo', 'NFI Management System', 'Procurement', 'MALFB Trade IMS']
+    },
+    {
+        id: 'u_agri_officer',
+        email: 'agriculture.officer@malfb.gov.vu',
+        password: 'agri123',
+        name: 'Agriculture Officer',
+        role: 'Officer',
+        roleCode: 'ROLE_USER',
+        department: 'Department of Agriculture',
+        permissions: ['Project Management', 'NFI Management System', 'Annual Business Plan Tracker']
+    },
+    {
+        id: 'u_live_admin',
+        email: 'livestock.admin@malfb.gov.vu',
+        password: 'live123',
+        name: 'Livestock Admin',
+        role: 'Department Admin',
+        roleCode: 'ROLE_DIRECTOR',
+        department: 'Department of Livestock',
+        permissions: ['Project Management', 'Annual Business Plan Tracker', 'MALFB Executive Todo', 'NFI Management System', 'Procurement', 'MALFB Trade IMS']
+    },
+    {
+        id: 'u_live_officer',
+        email: 'livestock.officer@malfb.gov.vu',
+        password: 'live123',
+        name: 'Livestock Officer',
+        role: 'Officer',
+        roleCode: 'ROLE_USER',
+        department: 'Department of Livestock',
+        permissions: ['Project Management', 'NFI Management System', 'Annual Business Plan Tracker']
     }
 ];
 
@@ -252,7 +327,7 @@ const DEFAULT_USERS = [
 
 // Bump this string whenever DEFAULT_USERS changes so stale localStorage
 // data is automatically discarded and fresh defaults are used.
-const USERS_STORE_VERSION = '2.4.0';
+const USERS_STORE_VERSION = '2.5.0';
 
 /**
  * Get the current user list.

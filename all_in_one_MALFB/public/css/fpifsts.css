@@ -101,6 +101,7 @@ body.fpi-body {
   width: calc(100% - 16px);
   text-align: left;
   font-family: inherit;
+  text-decoration: none;
   transition: background 0.15s;
 }
 
@@ -332,6 +333,234 @@ body.fpi-body {
   letter-spacing: 0.04em;
 }
 
+.fpi-hero-note {
+  margin: 14px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  max-width: 860px;
+  opacity: 0.92;
+}
+
+.fpi-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  align-items: flex-end;
+  margin-bottom: 12px;
+}
+
+.fpi-filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--fp-navy);
+}
+
+.fpi-filters select {
+  min-width: 150px;
+  height: 36px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--fp-navy);
+  font: inherit;
+  padding: 0 8px;
+}
+
+.fpi-dash {
+  display: flex;
+  flex-direction: column;
+}
+
+.fpi-dash-top { order: 1; }
+.fpi-dash-scope { order: 2; }
+.fpi-summary { order: 3; }
+.fpi-dash-charts { order: 4; }
+.fpi-dash-issues { order: 5; }
+.fpi-dash-foods { order: 6; }
+
+.fpi-dash-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  min-height: 36px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--fp-muted);
+}
+
+.fpi-demo-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: #e0e7ff;
+  color: #1e3a5f;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.fpi-summary {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 16px;
+}
+
+.fpi-summary .fpi-metric .v {
+  font-size: 1.2rem;
+}
+
+.fpi-metric.is-alert .v {
+  color: #b91c1c;
+}
+
+.fpi-dash .fpi-hbar-note {
+  color: var(--fp-muted);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+@media (max-width: 1100px) {
+  .fpi-summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .fpi-dash-issues { order: 4; }
+  .fpi-dash-charts { order: 5; }
+  .fpi-summary {
+    grid-template-columns: 1fr 1fr;
+  }
+  .fpi-dash-meta {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+
+.fpi-order-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.fpi-order-metrics-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.fpi-order-metrics .v {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--fp-navy);
+}
+
+.fpi-order-metrics .l {
+  font-size: 0.7rem;
+  color: var(--fp-muted);
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+.fpi-cell-sub {
+  font-size: 0.68rem;
+  color: var(--fp-muted);
+  margin-top: 2px;
+}
+
+.fpi-var-below {
+  color: #b91c1c;
+  font-weight: 700;
+}
+
+.fpi-var-above {
+  color: #166534;
+  font-weight: 700;
+}
+
+#fpi-order-body tr {
+  cursor: pointer;
+}
+
+.fpi-issue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fpi-issue {
+  display: grid;
+  grid-template-columns: 1.1fr 1.6fr 0.9fr 0.7fr auto;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 10px 12px;
+  cursor: pointer;
+  color: var(--fp-navy);
+}
+
+.fpi-issue:hover {
+  border-color: var(--fp-navy);
+}
+
+.fpi-issue-inst {
+  font-weight: 700;
+}
+
+.fpi-trend-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.fpi-trend-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  font-size: 0.75rem;
+  color: var(--fp-muted);
+  margin: 8px 0 0;
+}
+
+.fpi-key-dot,
+.fpi-key-line {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #1e3a5f;
+  display: inline-block;
+}
+
+.fpi-key-dot.is-incomplete {
+  background: #b91c1c;
+}
+
+.fpi-key-line {
+  width: 18px;
+  height: 0;
+  border-top: 2px dashed #64748b;
+  border-radius: 0;
+  background: none;
+}
+
+@media (max-width: 800px) {
+  .fpi-order-metrics,
+  .fpi-order-metrics-4,
+  .fpi-issue {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 /* Metric cards */
 .fpi-grid-6 {
   display: grid;
@@ -378,6 +607,25 @@ body.fpi-body {
   color: var(--fp-muted);
   margin-top: 8px;
   line-height: 1.4;
+}
+
+button.fpi-metric {
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+  color: inherit;
+}
+
+button.fpi-metric:hover {
+  border-color: var(--fp-navy);
+}
+
+.fpi-panel-note {
+  font-size: 0.78rem;
+  color: var(--fp-muted);
+  margin: -4px 0 12px;
+  line-height: 1.45;
 }
 
 /* Charts row */
@@ -514,7 +762,7 @@ body.fpi-body {
   color: var(--fp-muted);
   line-height: 1.5;
   text-align: center;
-  max-width: 320px;
+  max-width: 420px;
 }
 
 .fpi-alert {
@@ -546,6 +794,13 @@ body.fpi-body {
 .fpi-alert strong {
   display: block;
   color: var(--fp-navy);
+  margin-bottom: 2px;
+}
+
+.fpi-alert .meta {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--fp-muted);
   margin-bottom: 2px;
 }
 
@@ -625,6 +880,117 @@ body.fpi-body {
   color: var(--fp-muted);
   line-height: 1.55;
   font-size: 0.88rem;
+}
+
+.fpi-inline-form,
+.fpi-config-card {
+  background: var(--fp-card);
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+}
+
+.fpi-inline-form h3,
+.fpi-config-card h3 {
+  margin: 0 0 12px;
+  font-size: 1rem;
+  color: var(--fp-navy);
+}
+
+.fpi-inline-form[hidden] {
+  display: none !important;
+}
+
+.fpi-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.fpi-form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--fp-navy);
+}
+
+.fpi-form-grid input,
+.fpi-form-grid select {
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.fpi-form-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.fpi-form-msg {
+  margin: 10px 0 0;
+  font-size: 0.82rem;
+  color: var(--fp-green);
+}
+
+.fpi-form-msg.is-error {
+  color: var(--fp-danger);
+}
+
+.fpi-report-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.fpi-detail {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 31, 46, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 20px;
+}
+
+.fpi-detail[hidden] {
+  display: none !important;
+}
+
+.fpi-detail-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 20px;
+  width: min(480px, 100%);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+.fpi-detail-card h3 {
+  margin: 0 0 8px;
+  color: var(--fp-navy);
+}
+
+.fpi-detail-card dl {
+  margin: 0;
+}
+
+.fpi-detail-card dt {
+  font-size: 0.7rem;
+  color: var(--fp-muted);
+  margin-top: 8px;
+}
+
+.fpi-detail-card dd {
+  margin: 2px 0 0;
+  font-weight: 600;
 }
 
 /* ── Record Food Purchase (#record-purchase) ─────────────────────────────── */
@@ -882,6 +1248,10 @@ body.fpi-body {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 6px;
+}
+
+.fpi-farmer-card .actions {
+  margin-top: 10px;
 }
 
 .fpi-tag-near {
@@ -1197,6 +1567,12 @@ body.fpi-body {
 .fpi-badge-local {
   background: #dcfce7;
   color: #166534;
+  font-size: 0.65rem;
+}
+
+.fpi-badge-import {
+  background: #ffedd5;
+  color: #c2410c;
   font-size: 0.65rem;
 }
 

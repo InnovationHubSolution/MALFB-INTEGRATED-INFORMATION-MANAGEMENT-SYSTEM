@@ -176,29 +176,6 @@
             transform: translateY(0);
         }
 
-        .btn-manual {
-            background: rgba(255, 193, 7, 0.15);
-            border: 1px solid rgba(255, 193, 7, 0.45);
-            color: #ffe082;
-            border-radius: 8px;
-            padding: 7px 14px;
-            font-size: 0.82rem;
-            cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            text-decoration: none;
-            white-space: nowrap;
-        }
-
-        .btn-manual:hover {
-            background: rgba(255, 193, 7, 0.28);
-            color: #fff;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-        }
-
         /* ── Page Body ─────────────────────────────────────── */
         .page-body {
             padding: 32px 24px 60px;
@@ -327,53 +304,6 @@
             align-items: center;
             gap: 6px;
             white-space: nowrap;
-        }
-
-        .admin-bar {
-            background: #fff3cd;
-            border: 1.5px solid #ffc107;
-            border-radius: 12px;
-            padding: 14px 20px;
-            margin-bottom: 24px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .admin-bar p {
-            margin: 0;
-            font-size: 0.85rem;
-            font-weight: 500;
-            color: #5a3e00;
-        }
-
-        .btn-admin {
-            background: #ffc107;
-            color: #1a3a52;
-            border: none;
-            border-radius: 8px;
-            padding: 9px 20px;
-            font-weight: 600;
-            font-size: 0.85rem;
-            cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            text-decoration: none;
-            box-shadow: 0 2px 8px rgba(255, 193, 7, 0.3);
-        }
-
-        .btn-admin:hover {
-            background: #e6ac00;
-            transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(255, 193, 7, 0.4);
-        }
-
-        .btn-admin:active {
-            transform: translateY(-1px);
         }
 
         /* Section heading */
@@ -514,22 +444,6 @@
             color: #aab4be;
         }
 
-        .footer-sep {
-            margin: 0 0.35rem;
-            opacity: 0.7;
-        }
-
-        .footer-manual-link {
-            color: #ffc107;
-            text-decoration: none;
-            font-weight: 500;
-        }
-
-        .footer-manual-link:hover {
-            text-decoration: underline;
-            color: #ffd54f;
-        }
-
         /* ══════════════════════════════════════════════════════════════════════
            MOBILE RESPONSIVE STYLES
            ══════════════════════════════════════════════════════════════════════ */
@@ -605,8 +519,7 @@
                 display: none;
             }
 
-            .btn-logout,
-            .btn-manual {
+            .btn-logout {
                 padding: 6px 12px;
                 font-size: 0.75rem;
             }
@@ -644,22 +557,13 @@
                 display: none !important;
             }
 
-            .admin-bar,
             .minister-bar {
                 padding: 12px 16px;
                 gap: 10px;
             }
 
-            .admin-bar p,
             .minister-bar p {
                 font-size: 0.8rem;
-            }
-
-            .btn-admin {
-                padding: 8px 16px;
-                font-size: 0.8rem;
-                width: 100%;
-                justify-content: center;
             }
 
             .view-only-badge {
@@ -753,8 +657,7 @@
                 transition: transform 0.1s;
             }
 
-            .btn-logout:active,
-            .btn-admin:active {
+            .btn-logout:active {
                 transform: scale(0.95);
             }
 
@@ -786,10 +689,6 @@
                     <div class="role" id="userRoleDisplay">—</div>
                 </div>
             </div>
-            <a href="docs/MALFB_User_Manual.pdf" class="btn-manual" target="_blank" rel="noopener noreferrer"
-                title="MALFB User Manual (PDF)">
-                <i class="bi bi-file-earmark-pdf"></i> User Manual
-            </a>
             <button class="btn-logout" onclick="doLogout()">
                 <i class="bi bi-box-arrow-right"></i> Logout
             </button>
@@ -832,17 +731,6 @@
             <span class="view-only-badge"><i class="bi bi-lock-fill"></i> View Only</span>
         </div>
 
-        <!-- Admin Action Bar (visible to System Admin only) -->
-        <div class="admin-bar d-none" id="adminBar">
-            <p><i class="bi bi-shield-check me-2"></i>
-                You are logged in as <strong>System Administrator</strong>. You can manage users, roles, and permissions
-                from the Admin Panel.
-            </p>
-            <a href="admin.html" class="btn-admin">
-                <i class="bi bi-gear-fill"></i> Open Admin Panel
-            </a>
-        </div>
-
         <!-- Accessible Modules -->
         <div class="section-heading">Your Modules</div>
         <div class="modules-grid" id="modulesGrid">
@@ -854,9 +742,6 @@
     <!-- Footer -->
     <div class="page-footer">
         &copy; 2026 MALFB &mdash; Integrated Information Management System &mdash; Republic of Vanuatu
-        <span class="footer-sep">·</span>
-        <a href="docs/MALFB_User_Manual.pdf" target="_blank" rel="noopener noreferrer" class="footer-manual-link">User
-            manual (PDF)</a>
     </div>
 
     <!-- Scripts -->

@@ -76,28 +76,37 @@
     }
 
     function registerAll(router) {
-        var paths = [
-            'national-dashboard',
-            'institutions',
-            'farmers-suppliers',
-            'record-purchase',
-            'purchase-history',
-            'market-prices',
-            'nutrition-monitoring',
-            'supply-forecasting',
-            'local-sourcing',
-            'reports-export',
-            'farmer-registration',
-            'settings'
-        ];
+        var configured = (typeof MALFB_SUB_ROUTES !== 'undefined' && MALFB_SUB_ROUTES.FSI)
+            ? Object.keys(MALFB_SUB_ROUTES.FSI).map(function (key) { return MALFB_SUB_ROUTES.FSI[key]; })
+            : [];
+        var paths = configured.length
+            ? configured.map(function (route) { return route.path; })
+            : [
+                'national-dashboard',
+                'institutions',
+                'farmers-suppliers',
+                'record-purchase',
+                'purchase-history',
+                'market-prices',
+                'nutrition-monitoring',
+                'supply-forecasting',
+                'local-sourcing',
+                'reports-export',
+                'farmer-registration',
+                'settings'
+            ];
+        var seen = {};
 
         paths.forEach(function (path) {
+            if (!path || seen[path]) return;
+            seen[path] = true;
+            var configuredRoute = configured.filter(function (route) { return route.path === path; })[0];
             router.register(
                 path,
                 function () {
                     showView(path);
                 },
-                { requiresAuth: false, title: TITLE_MAP[path] }
+                { requiresAuth: false, title: (configuredRoute && configuredRoute.display) || TITLE_MAP[path] || path }
             );
         });
 

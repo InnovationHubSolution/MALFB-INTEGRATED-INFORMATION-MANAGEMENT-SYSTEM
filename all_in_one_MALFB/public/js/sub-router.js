@@ -203,10 +203,13 @@ class SubRouter {
      * @returns {boolean} Authentication status
      */
     isAuthenticated() {
-        // Check if user session exists
-        return sessionStorage.getItem('userAuthenticated') === 'true' ||
-            sessionStorage.getItem('malfb_user_id') ||
-            localStorage.getItem('malfb_user_id');
+        if (window.MALFB_AUTH && typeof window.MALFB_AUTH.isAuthenticated === 'function') {
+            return window.MALFB_AUTH.isAuthenticated();
+        }
+        const userEmail = sessionStorage.getItem('userEmail');
+        const loginTime = sessionStorage.getItem('loginTime');
+        const userDepartment = sessionStorage.getItem('userDepartment');
+        return !!(userEmail && loginTime && userDepartment);
     }
 
     /**

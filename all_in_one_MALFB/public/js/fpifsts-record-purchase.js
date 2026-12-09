@@ -73,6 +73,7 @@
         var d = $('rp-date');
         if (d) d.value = new Date().toISOString().slice(0, 10);
         $('rp-source').value = 'local';
+        if ($('rp-origin')) $('rp-origin').value = 'vanuatu';
         $('rp-province').value = 'shefa';
         $('rp-unit').value = 'kg';
         syncItems();
@@ -107,6 +108,33 @@
         var body = $('rp-today-body');
         if (body) body.appendChild(tr);
         recalcTodaySum();
+        if (window.FPIFSTS && typeof window.FPIFSTS.recordPurchase === 'function') {
+            var instSel = $('rp-institution');
+            var cat = $('rp-category').value;
+            var catMap = { protein: 'protein', vegetables: 'vegetable', fruits: 'fruit', staples: 'staple' };
+            var alias = { 'pvc-school': 'pv-school', 'lug-school': 'lug', 'lenakel-hosp': 'lenakel', 'pv-prison': 'pv-corr' };
+            var instValue = instSel.value;
+            var dateValue = $('rp-date').value || new Date().toISOString().slice(0, 10);
+            var dateObj = new Date(dateValue + 'T00:00:00');
+            var monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            var originMap = { vanuatu: 'Grown in Vanuatu', imported: 'Imported' };
+            var originEl = $('rp-origin');
+            var farmerSel = $('rp-farmer-id');
+            window.FPIFSTS.recordPurchase({
+                date: dateObj.getDate() + ' ' + monthNames[dateObj.getMonth()],
+                inst: alias[instValue] || instValue,
+                instLabel: instSel.options[instSel.selectedIndex].text,
+                cat: catMap[cat] || cat,
+                month: dateValue.slice(0, 7),
+                item: item,
+                qty: qty,
+                price: pu,
+                total: lineTotal,
+                supplier: supplier,
+                source: originMap[originEl ? originEl.value : 'vanuatu'] || 'Grown in Vanuatu',
+                farmerId: farmerSel ? farmerSel.value : ''
+            });
+        }
         $('rp-qty').value = '0';
         $('rp-price-unit').value = '0';
         recalcLineTotal();
